@@ -572,3 +572,16 @@ loader extraction by byte-identical replay of historical comparison results.
   assigned a valid but wrong noun POS, and „cât despre…” without its local sense.
   Keep semantic review judgments/provenance explicit; programmatic validation
   cannot certify semantic correctness. Frozen lexical gaps are not rarity evidence.
+
+**[2026-11-08]** Usage-evidence ablations need a fresh matched lexical control.
+Historical v2/A used different evidence; matched v2/B already had59/150 severe
+errors, versus60 for the new common-instruction control. Raw corpus fields moved
+28 forms toward rarer and2 toward common, improving some true5 while worsening
+true1. A net severe gain can still fail the protected-class gate. Keep same-info
+representation and monotonicity as hypotheses to test, not assumed fixes.
+
+**[2026-11-08]** Omit the context addition entirely when unavailable. In the
+usage experiment, all109 no-context B/C requests, distributions and decoded levels
+were identical; observed changes could then be localized to real context additions.
+Verify subset flags and historical controls against source artifacts separately;
+a comparison CSV can have complete IDs but incorrectly supplied strata.

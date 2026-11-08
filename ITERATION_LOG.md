@@ -1787,3 +1787,40 @@ model inference, DB changes or human evaluations. Advice only; no experiment run
 - Plan/report updated; package remains local under existing CoRoLa noncommercial
   research regime. Next: fixed A lexical/B+frequencies/C+eligible-context experiment
   with context-budget preflight, no retuning50; model run not part of this task.
+
+## 2026-11-08 — Three-arm D1 usage comparison,600 sequential requests
+
+- User authorized TDD + fresh A lexical, B +frequency/dispersion, C +eligible
+  contexts on existing150/50; no human scores in prompts, no DB writes.
+  Reused prior approved CSV/transport seams and planner review; no new ratings.
+- Added strict usage-pack collector on D1Scorer/run_campaign; preserves lexical
+  evidence in all arms, omits context key when unavailable. Common question and
+  native Score/median fixed before inference. Extended existing runner/comparator
+  via explicit usage-v1 path; legacy v2 tests retained. Reusable preparation script.
+- TDD red/green for projection, malformed inputs, bool-as-count, runner routing,
+  absent-generator connection refusal, and true1 regression detection; additional
+  freeze/budget/resume regressions.17 new tests, full1118passed/78skipped/
+  479subtests; Ruff PASS. No model inference in tests.
+- Frozen600 calls completed, zero failures/retries/overlap; original D1 F16 hash,
+  context16384,parallel1. Historical same-lexical token receipts + ASCII additions
+  +2048 reserve yielded bound10332; actual maximum6759. RAM proxy22.42GiB pre-load,
+  minimum13.57GiB. External Qwen reappeared:5 authorized unloads. Own D1 unloaded.
+- Audit independently checked every request/probability/native median/token count,
+  protected229 source files, strata/native control joins and all metrics/paired
+  effects.109 no-context forms had identical B/C requests, probabilities and levels.
+  Human references entered only post-inference analysis; original scores intact.
+- Severe150/50: baseline11/13,native historical43/7,constant3 73/6,A60/6,B58/5,C56/5.
+  B−A avoids8/1,introduces6/0; C−B avoids3/0,introduces1/0. True1 severe40→45→43
+  of51; true5 18→12→12 of22, and5→4→4 of6. No1/5 predictions in any new arm.
+  Both acceptance gates FAIL; no promotion or full-inventory extension.
+- Surprise: frequencies shifted28 forms toward rarer and only2 toward common;
+  overall mild gains conceal true1 regression. Prior same-lexical v2/B already
+  had59/6 severe errors, so fresh A's60/6 cannot be blamed entirely on new corpus
+  instructions. Contexual additions helped3 common forms but harmed cât; excluded
+  cât-despre context remained excluded. Context availability only7/50.
+- Reports/plans updated; corpus-containing requests stay local. Next recommendation:
+  small representation/monotonicity diagnostic before another200-run, no label-derived
+  bins, no new user work. No extra inference beyond600, no database connections/writes.
+- Final independent review recomputed all reported counts/examples/directional
+  changes and resource figures; no substantive issues. Offline comparator replay
+  byte-identical (CSV/report/manifest); published artifact hashes verified.

@@ -73,3 +73,8 @@ testele și raportul agregat, fără redistribuirea pachetului de surse.
    fără scoruri în prompt.150/50 separat,≥2/exces/MAE și1/4/5, control baseline/nativ,
    cu/fără contexte, erori evitate/introduse. Fără reglaje pe50; lot exploratoriu,
    nu validare independentă. Nicio încărcare sau rulare D1 în etapa curentă.
+
+2026-11-08: [Comparația A/B/C executată](2026-11-08-d1-usage-comparison.md)
+în etapa autorizată următoare:600 apeluri secvențiale. Erori≥2 A60/6,B58/5,C56/5
+pe150/50; baseline11/13. Regresia true1 împiedică acceptarea, true5 rămâne slab.
+Pachetul de dovezi neschimbat; nicio promovare sau modificare DB.

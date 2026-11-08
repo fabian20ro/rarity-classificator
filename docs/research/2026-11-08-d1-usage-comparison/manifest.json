@@ -1,0 +1,15 @@
+{
+  "local_campaign": "/Users/fabian/git/word-rarity-classifier/build/d1/usage-comparison-2026-11-08",
+  "artifacts": {
+    "audit.json": "005aaf6bc05ee90c5536589e5c3ea8a0baae4381c450a147c98e629cb7e68acc",
+    "comparison.csv": "5b65bd341aa9417090565ac9fd6e3c00572006dca13facc8fc4b1d613ebcd1dd",
+    "distributions.csv": "a7313f1ab73513391ed111dd37ceaaa4343ea4146d75028971b5093680e0324c",
+    "matched-lexical-control.json": "84421179789dc3af59f4af34cf8d17149e10fdb5550ce01f35513976aff50f76",
+    "protocol.json": "67685b7c7bee7d517302b52de7548b4f000db788000ccd2843a2f8733d40969e",
+    "question.json": "ecea1b03eff42ef67af0f20a3469b318fde3a4f2ae5f5c4bcbc6214a70fd9b1c",
+    "reference-provenance.json": "d7f5083ac60afc77f4a64a6ea04ef2ed95b91820e2995d5a07b14a5ec92a82fc",
+    "report.json": "9f6b73e41a5ec753d30c652c0033d47980e3b1ac1cc3763ab2d93b5fee63a343"
+  },
+  "source_comparison_manifest_sha256": "15ccee84090a0775cde01493466ad56f0c35742d637d727d5459cb90d8567c6e",
+  "scope": "Aggregate reports and model predictions only; raw corpus evidence and requests remain local."
+}
