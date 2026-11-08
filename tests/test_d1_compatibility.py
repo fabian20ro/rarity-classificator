@@ -167,8 +167,10 @@ def test_report_joins_reference_only_after_collection_and_checks_receipts(tmp_pa
     assert not (tmp_path / "bad/report.json").exists()
 
 
-@pytest.mark.parametrize("axes", [False, True])
-def test_prepare_freezes_all_contexts_and_fails_before_run_if_token_budget_exceeded(tmp_path, axes):
+@pytest.mark.parametrize("axes, observed", [(False, False), (True, False), (False, True)])
+def test_prepare_freezes_all_contexts_and_fails_before_run_if_token_budget_exceeded(
+    tmp_path, axes, observed
+):
     import importlib.util
     from pathlib import Path
     from classificator.evaluation.d1_usage import usage_inputs
@@ -213,7 +215,7 @@ def test_prepare_freezes_all_contexts_and_fails_before_run_if_token_budget_excee
         )
     )
     baseline_dir = tmp_path / "baseline"
-    if axes:
+    if axes or observed:
         (baseline_dir / "inputs/all").mkdir(parents=True)
         copyfile(vocab, baseline_dir / "inputs/all/vocabulary.csv")
         http = session()
@@ -221,25 +223,31 @@ def test_prepare_freezes_all_contexts_and_fails_before_run_if_token_budget_excee
         collect_compatibility_csv(
             baseline_dir / "inputs/all/vocabulary.csv",
             pack,
-            baseline_dir / "campaigns/all/semantic",
+            baseline_dir / ("campaigns/all/spelling" if observed else "campaigns/all/semantic"),
             model="d1-3b",
             http=http,
         )
         (baseline_dir / "protocol.json").write_text(
             json.dumps(
-                dict(json.loads((prior / "protocol.json").read_text()), kind="compatibility-v1")
+                dict(
+                    json.loads((prior / "protocol.json").read_text()),
+                    kind="context-axes-v1" if observed else "compatibility-v1",
+                )
             )
         )
     opts = dict(
         axes=axes,
-        baseline_dir=baseline_dir if axes else None,
-        baseline_revision="abcdef0" if axes else None,
+        observed=observed,
+        baseline_dir=baseline_dir if axes or observed else None,
+        baseline_revision="abcdef0" if axes or observed else None,
     )
     result = module.prepare(prior, pack, tmp_path / "run", **opts)
     assert result["max_requests"] == (3 if axes else 1)
-    assert result["kind"] == ("context-axes-v1" if axes else "compatibility-v1")
+    assert result["kind"] == (
+        "observed-pos-v1" if observed else "context-axes-v1" if axes else "compatibility-v1"
+    )
     assert result["context_budget_max"] < 16384
-    if axes:
+    if axes or observed:
         protocol_path = baseline_dir / "protocol.json"
         original = protocol_path.read_text()
         changed = json.loads(original)

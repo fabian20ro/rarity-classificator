@@ -616,3 +616,13 @@ aggregate uncertainty can disappear without new semantic support. Both otel/stee
 witnesses passed all three axes against hotel evidence: correlated model agreement
 is not independent validation. Next hypothesis: observe POS first, compare metadata
 in code; preserve restrictions and test before introducing any automatic veto.
+
+**[2026-11-08]** Allowed-category membership can mask a wrong contextual POS.
+Observed D1POS matched57/129 selected clear audit categories (nounconstant81/129);
+`other` absorbed104/321. In five mismatches another allowedPOS still matched;
+`nordic`noun vs observedadjective and `idiot`adjective vs observednoun were accepted
+by the combined candidate. Compatible context counts are not correct POS analysis
+counts. Report direct POSagreement, subset selection and same-occurrence alignment
+separately. Preserve morphology as notinferred; a category matcher cannot certify
+number/gender or resolve source-bounded sense gaps. Dedicated POSbaseline is an
+experiment to verify, not an assumed improvement.

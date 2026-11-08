@@ -75,3 +75,11 @@ sau noi evaluări umane. Nu este încă implementat/rulat.
 Leftovers: distincția grafie exactă/diacritice, compatibilitatea sensului, POS ambiguu
 sau absent, corpusuri cu fragmente trunchiate; validare independentă pentru orice
 acceptare/respingere automată. Scoruri/counturi/DB/upload rămân neschimbate.
+
+### Continuare: POS observat,2026-11-08
+
+[Pilotul POS observat](2026-11-08-d1-observed-pos.md) a fost implementat/rulat:
+321 cereri word/context, apoi apartenență deterministă de categorie. Eligibile
+acceptate38→47, respinse101→56, dar lotul50 ajunge la0/12 acceptări eligibile.
+POS explicit57/129, sub constant noun81/129. Fără promovare; următorul baseline
+propus este un tagger POS românesc dedicat, cu aceleași referințe și fără evaluări noi.

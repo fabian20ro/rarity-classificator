@@ -1048,3 +1048,13 @@ acceptances40→38. POS is the dominant failing axis. Both otel/steel witnesses
 remain accepted against hotel evidence. No automatic semantic veto/promotion.
 Next proposed: observed POS recognition followed by deterministic comparison,
 with original source/restrictions retained. No new human ratings, scores orDBchanges.
+
+### Context-only POS recognition — 2026-11-08
+
+[Observed-POS pilot](2026-11-08-d1-observed-pos.md):321sequential calls; deterministic
+category matching replaces only POS, retaining saved spelling/sense. Eligible
+acceptances38→47, false rejections101→56, but50cohort loses all5 eligible acceptances.
+POS agreement57/129 on selected clear references; noun constant81/129 post-hoc.
+No promotion. Next proposed: dedicated Romanian POS tagger baseline, pinned isolated
+runtime, exact-token alignment and same references; no new human annotations.
+Morphology and same-occurrence POS/sense alignment remain unresolved. NoDBchanges.

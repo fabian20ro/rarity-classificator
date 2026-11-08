@@ -31,14 +31,16 @@ def compare(run_dir, output_dir, *, baseline_run=None, implementation_revision=N
     from classificator.evaluation.d1_context_questions import AXES
 
     axes = protocol["kind"] == "context-axes-v1"
-    variants = list(AXES) if axes else ["joint"]
-    schedule = [["all", v] for v in AXES] if axes else [["all", "semantic"]]
+    observed = protocol["kind"] == "observed-pos-v1"
+    named = axes or observed
+    variants = ["observed_pos"] if observed else list(AXES) if axes else ["joint"]
+    schedule = [["all", v] for v in variants] if named else [["all", "semantic"]]
     if (
-        protocol["kind"] not in {"compatibility-v1", "context-axes-v1"}
+        protocol["kind"] not in {"compatibility-v1", "context-axes-v1", "observed-pos-v1"}
         or protocol["schedule"] != schedule
     ):
         raise ValueError("Unexpected semantic protocol")
-    if axes:
+    if named:
         frozen_baseline = Path(protocol["baseline_run"]).resolve()
         if baseline_run is not None and Path(baseline_run).resolve() != frozen_baseline:
             raise ValueError("Baseline differs from frozen protocol")
@@ -70,7 +72,9 @@ def compare(run_dir, output_dir, *, baseline_run=None, implementation_revision=N
         for r in _read_csv(run / "context-budget.csv", {"context_id", "bound"})
     }
     vocabulary = run / "inputs/all/vocabulary.csv"
-    projected = compatibility_inputs(vocabulary, protocol["package_dir"])
+    projected = compatibility_inputs(
+        vocabulary, protocol["package_dir"], variant="observed_pos" if observed else "joint"
+    )
     if len(projected) * len(variants) != protocol["max_requests"] or set(budget) != {
         r["context_id"] for r in projected
     }:
@@ -82,7 +86,7 @@ def compare(run_dir, output_dir, *, baseline_run=None, implementation_revision=N
     tokens = []
     identity = None
     for variant, row in grid:
-        campaign = run / "campaigns/all" / (variant if axes else "semantic")
+        campaign = run / "campaigns/all" / (variant if named else "semantic")
         receipt = json.loads(read(campaign / "records" / (row["context_id"] + ".json")))
         expected = dict(
             model=load["instance_id"],
@@ -164,7 +168,7 @@ def compare(run_dir, output_dir, *, baseline_run=None, implementation_revision=N
     out.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=out.parent, prefix=".semantic-report-") as temp:
         staged = Path(temp) / "result"
-        if axes:
+        if named:
             from classificator.evaluation.d1_context_axes import compare_context_axes_csv
 
             baseline_run = Path(baseline_run).resolve()
@@ -172,7 +176,7 @@ def compare(run_dir, output_dir, *, baseline_run=None, implementation_revision=N
                 if path.is_file():
                     sources[str(path)] = _sha256(path)
             baseline_protocol = json.loads((baseline_run / "protocol.json").read_text())
-            if baseline_protocol["kind"] != "compatibility-v1":
+            if baseline_protocol["kind"] != ("context-axes-v1" if observed else "compatibility-v1"):
                 raise ValueError("Require joint semantic baseline")
             # Explicit historical revision verifies original code bytes without rewriting manifests.
             compare(
@@ -180,14 +184,29 @@ def compare(run_dir, output_dir, *, baseline_run=None, implementation_revision=N
                 Path(temp) / "baseline-verification",
                 implementation_revision=protocol["baseline_revision"],
             )
-            report = compare_context_axes_csv(
-                vocabulary,
-                protocol["package_dir"],
-                {v: run / "campaigns/all" / v for v in variants},
-                baseline_run / "inputs/all/vocabulary.csv",
-                baseline_run / "campaigns/all/semantic",
-                staged,
-            )
+            if observed:
+                from classificator.evaluation.d1_observed_pos import compare_observed_pos_csv
+
+                joint = Path(baseline_protocol["baseline_run"])
+                report = compare_observed_pos_csv(
+                    vocabulary,
+                    protocol["package_dir"],
+                    run / "campaigns/all/observed_pos",
+                    baseline_run / "inputs/all/vocabulary.csv",
+                    {v: baseline_run / "campaigns/all" / v for v in AXES},
+                    joint / "inputs/all/vocabulary.csv",
+                    joint / "campaigns/all/semantic",
+                    staged,
+                )
+            else:
+                report = compare_context_axes_csv(
+                    vocabulary,
+                    protocol["package_dir"],
+                    {v: run / "campaigns/all" / v for v in variants},
+                    baseline_run / "inputs/all/vocabulary.csv",
+                    baseline_run / "campaigns/all/semantic",
+                    staged,
+                )
         else:
             report = compare_compatibility_csv(
                 vocabulary, protocol["package_dir"], run / "campaigns/all/semantic", staged

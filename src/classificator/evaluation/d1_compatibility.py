@@ -41,12 +41,16 @@ QUESTION = {
 def compatibility_question(variant="joint"):
     if variant == "joint":
         return QUESTION
+    if variant == "observed_pos":
+        from .d1_observed_pos import QUESTION as POS_QUESTION
+
+        return POS_QUESTION
     if variant not in QUESTIONS:
         raise ValueError("Unknown semantic variant")
     return QUESTIONS[variant]
 
 
-def compatibility_inputs(vocabulary_csv, package_dir):
+def compatibility_inputs(vocabulary_csv, package_dir, *, variant="joint"):
     """All witnesses, including rejected/unresolved; audit fields never projected."""
     items, lexical = usage_inputs(vocabulary_csv, package_dir, "A")
     identities = {i.word_id: i.word for i in items}
@@ -72,17 +76,20 @@ def compatibility_inputs(vocabulary_csv, package_dir):
         or any(not re.fullmatch(r"[a-zA-Z0-9_-]+", r["context_id"]) for r in result)
     ):
         raise ValueError("Empty or duplicate context IDs")
+    if variant == "observed_pos":
+        for row in result:
+            row["state"] = {k: row["state"][k] for k in ("word", "context")}
     return sorted(result, key=lambda r: r["context_id"])
 
 
-def decode_compatibility(raw):
+def decode_compatibility(raw, *, labels=LABELS):
     value = json.loads(raw, object_pairs_hook=_unique_object)
     if set(value["answers"]) != {"compatibility"}:
         raise ValueError("Expected only compatibility answer")
     answer = value["answers"]["compatibility"]
     probs = answer["probabilities"]
-    if answer.get("type") != "choice" or set(probs) != set(LABELS):
-        raise ValueError("Expected three Choice probabilities")
+    if answer.get("type") != "choice" or set(probs) != set(labels):
+        raise ValueError("Expected configured Choice probabilities")
     if any(
         type(p) not in (int, float) or not math.isfinite(p) or not 0 <= p <= 1
         for p in probs.values()
@@ -91,7 +98,7 @@ def decode_compatibility(raw):
     if not math.isclose(sum(probs.values()), 1, abs_tol=1e-6):
         raise ValueError("Probabilities must sum to one")
     choice = answer["choice"]
-    if choice not in LABELS or probs[choice] != max(probs.values()):
+    if choice not in labels or probs[choice] != max(probs.values()):
         raise ValueError("Choice must be a maximal-probability label")
     # Conservative deterministic tie policy: abstain even if API picks a tied class.
     predicted = choice if sum(p == probs[choice] for p in probs.values()) == 1 else "unclear"
@@ -129,7 +136,7 @@ def collect_compatibility_csv(
 ):
     question = compatibility_question(variant)
     hashes = _input_hashes(vocabulary_csv, package_dir)
-    rows = compatibility_inputs(vocabulary_csv, package_dir)
+    rows = compatibility_inputs(vocabulary_csv, package_dir, variant=variant)
     out = Path(output_dir)
     (out / "records").mkdir(parents=True, exist_ok=True)
     config = dict(
@@ -165,7 +172,9 @@ def collect_compatibility_csv(
                 or receipt["request"]["questions"] != dict(compatibility=question)
             ):
                 raise ValueError("Changed checkpoint")
-            predicted, probs = decode_compatibility(receipt["response"])
+            predicted, probs = decode_compatibility(
+                receipt["response"], labels=question["criteria"]
+            )
             if receipt["prediction"] != predicted:
                 raise ValueError("Changed checkpoint prediction")
         else:
@@ -185,7 +194,7 @@ def collect_compatibility_csv(
                 )
                 receipt["response"] = response.text
                 response.raise_for_status()
-                predicted, probs = decode_compatibility(response.text)
+                predicted, probs = decode_compatibility(response.text, labels=question["criteria"])
             except (ValueError, KeyError, TypeError, requests.RequestException) as exc:
                 receipt.update(status="failed", error=str(exc))
                 _save(path, receipt)
@@ -198,7 +207,7 @@ def collect_compatibility_csv(
                 word_id=row["word_id"],
                 word=row["state"]["word"],
                 prediction=predicted,
-                **{"p_" + k: probs[k] for k in LABELS},
+                **{"p_" + k: probs[k] for k in question["criteria"]},
             )
         )
     _check_hashes(hashes)
@@ -230,7 +239,10 @@ def compare_compatibility_csv(
         or config["schema"] != "semantic-choice-v1"
     ):
         raise ValueError("Changed semantic protocol")
-    projected = compatibility_inputs(vocabulary_csv, pack)
+    projected = compatibility_inputs(vocabulary_csv, pack, variant=variant)
+    lexical_by_id = {
+        r["context_id"]: r["state"]["lexical"] for r in compatibility_inputs(vocabulary_csv, pack)
+    }
     expected = {r["context_id"] for r in projected}
     saved = _read_csv(campaign / "predictions.csv", {"context_id", "word_id", "word", "prediction"})
     if len(saved) != len(expected) or {r["context_id"] for r in saved} != expected:
@@ -267,7 +279,7 @@ def compare_compatibility_csv(
             or request["questions"] != dict(compatibility=question)
         ):
             raise ValueError("Receipt request differs from frozen inputs")
-        predicted, probs = decode_compatibility(receipt["response"])
+        predicted, probs = decode_compatibility(receipt["response"], labels=question["criteria"])
         prediction = dict(
             context_id=cid,
             word_id=str(row["word_id"]),
@@ -277,10 +289,10 @@ def compare_compatibility_csv(
         if (
             receipt["prediction"] != predicted
             or any(saved[cid][k] != v for k, v in prediction.items())
-            or any(float(saved[cid]["p_" + k]) != probs[k] for k in LABELS)
+            or any(float(saved[cid]["p_" + k]) != probs[k] for k in question["criteria"])
         ):
             raise ValueError("Changed prediction")
-        lexical = row["state"]["lexical"]
+        lexical = lexical_by_id[cid]
         output.append(
             dict(
                 **prediction,
@@ -288,28 +300,38 @@ def compare_compatibility_csv(
                 reference=mapping[refs[cid]["decision"]],
                 no_definitions=not lexical["senses"],
                 incomplete_pos=bool(lexical["missing_definition_pos"]),
-                **{"p_" + k: probs[k] for k in LABELS},
+                **{"p_" + k: probs[k] for k in question["criteria"]},
             )
         )
 
-    report = dict(
-        schema="semantic-choice-audit-v1",
-        reference="previous_assistant_audit_not_independent_human_gold",
-        all=compatibility_metrics(output),
-        cohorts={
-            c: compatibility_metrics([r for r in output if r["cohort"] == c])
-            for c in sorted(set(cohorts.values()))
-        },
-        strata={
-            name: compatibility_metrics([r for r in output if r[name]])
-            for name in ["no_definitions", "incomplete_pos"]
-        },
-        constant_baselines={
-            k: sum(r["reference"] == k for r in output) / len(output) for k in LABELS
-        },
-        promotion="none_diagnostic_only",
-        inputs=hashes,
-    )
+    if variant != "observed_pos":
+        report = dict(
+            schema="semantic-choice-audit-v1",
+            reference="previous_assistant_audit_not_independent_human_gold",
+            all=compatibility_metrics(output),
+            cohorts={
+                c: compatibility_metrics([r for r in output if r["cohort"] == c])
+                for c in sorted(set(cohorts.values()))
+            },
+            strata={
+                name: compatibility_metrics([r for r in output if r[name]])
+                for name in ["no_definitions", "incomplete_pos"]
+            },
+            constant_baselines={
+                k: sum(r["reference"] == k for r in output) / len(output)
+                for k in question["criteria"]
+            },
+            promotion="none_diagnostic_only",
+            inputs=hashes,
+        )
+    if variant == "observed_pos":
+        from collections import Counter
+
+        report = dict(
+            schema="observed-pos-native-v1",
+            category_counts=dict(Counter(r["prediction"] for r in output)),
+            inputs=hashes,
+        )
     _check_hashes(hashes)
     out.mkdir(parents=True, exist_ok=True)
     _write_csv(out / "comparison.csv", list(output[0]), output)

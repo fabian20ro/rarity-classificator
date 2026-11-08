@@ -1907,3 +1907,26 @@ model inference, DB changes or human evaluations. Advice only; no experiment run
 - Independent receipt audit and byte-identical offline replay. No labels/scores/
   counts/DB changes, no new evaluations requested. No promotion. Nextproposed:
   observedPOS category recognition then deterministicmetadata comparison, notyet run.
+
+## 2026-11-08 — D1 observed POS with deterministic category membership
+
+- User authorized TDD, sequential existingcontexts, audit-free prompts, noDB.
+  Reused confirmed CSV/HTTP/report seams and planner review perAGENTS.
+- ObservedPOS variant sends onlyword/context,19Choicecategories. Deterministic
+  category-only matcher preserves rawPOS and per-sense restrictions/provenance;
+  morphology explicitlynotinferred. Reuses saved spelling/sense, no new callsforaxes.
+- RED/GREEN observation/CSVreport, mixedlabel→unclear, standalonegender→unknown,
+  preparationmode; ties/schema/replay regressions.20newtests;1181passed78skipped
+  479subtests,RuffPASS. Historical hashes validated d8694d0/f3f1f08.
+-321/321successes,81.3sec, no overlap/retries; max798tokens<11859bound/16384ctx.
+  RAM21.51GiBpre/min11.86GiB; Qwenunload2authorized, ownedD1unloaded.
+ 1398protectedinputshashes unchanged; rawcorpusrequests remainlocal; noDBwrites.
+- Newmatrix [47,56,50],[1,74,22],[5,45,21].25eligibleacceptances gained16lost
+  vs prioraxes.50cohort losesall5, now0/12eligibleaccepted. Remainingfalseacceptotel.
+- ExplicitPOS reference153available/129unambiguous, allselectedeligible:57/129match;
+  constantnoun81/129posthoc. Other104; median native maxprob0.184; only1above0.5.
+- Surprise flagged: allowedPOS can mask wrongobservation (nordicnoun vsadj,
+  idiotadj vsnoun), bothfinallyaccepted.47eligibleacceptances !=47correctPOSanalyses.
+- Independent native audit and byte-identical offline replay. No humanlabels/scores/
+  counts changed. No promotion. Verified official spaCy Romanianmodel docs/card
+  for proposed dedicatedPOSbaseline; no install/download/inference of that model.

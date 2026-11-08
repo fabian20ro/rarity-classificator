@@ -278,3 +278,23 @@ weights/runtime and identical context states. Historical verification reads Git
 blobs at that explicit revision and checks every frozen implementation digest;
 it never rewrites old protocol hashes to match new code. The verifier version is
 recorded separately. No model/corpus score/database/upload policy changes.
+
+### 2026-11-08: observed POS before deterministic category comparison
+
+Add observed_pos as a fixed semantic campaign variant. Its state contains only
+word/context; the permitted POS set and lexical senses are excluded. The same
+collector validates the configured Choice keys (19 here, unchanged3 for prior
+variants), persists native distributions and resumes without repeated inference.
+Model/RAM/generator ownership remains in the existing sequential runner.
+
+A separate CSV matcher normalizes known source POS prefixes, preserves mixed or
+unknown alternatives and retains original labels plus per-sense grammar/number/
+form-relation provenance. Its result is category_compatibility, explicitly scoped
+to pos_category_only with morphology_status=not_inferred. It does not certify
+number, gender, transitivity, spelling or sense. No per-word exception table.
+
+The experimental comparator replaces only POS and reuses saved spelling/sense.
+The prior sense question still includes same-use POS/restrictions, but neither
+that answer nor category membership is independent validation. Audit POS labels
+are read after inference; only their unambiguous selected subset is suitable for
+a category-agreement diagnostic. No production veto, rarity or upload changes.

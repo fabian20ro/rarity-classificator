@@ -16,16 +16,26 @@ from classificator.evaluation.d1_compatibility import (
 
 
 def prepare(
-    prior_dir, package_dir, output_dir, *, axes=False, baseline_dir=None, baseline_revision=None
+    prior_dir,
+    package_dir,
+    output_dir,
+    *,
+    axes=False,
+    observed=False,
+    baseline_dir=None,
+    baseline_revision=None,
 ):
     from classificator.evaluation.d1_context_questions import AXES
 
-    variants = list(AXES) if axes else ["joint"]
+    if axes and observed:
+        raise ValueError("Select one experiment mode")
+    named = axes or observed
+    variants = ["observed_pos"] if observed else list(AXES) if axes else ["joint"]
     questions = {v: compatibility_question(v) for v in variants}
     prior_dir, package_dir, output_dir = map(
         lambda p: Path(p).resolve(), (prior_dir, package_dir, output_dir)
     )
-    if axes and (baseline_dir is None or baseline_revision is None):
+    if named and (baseline_dir is None or baseline_revision is None):
         raise ValueError("Axes require a frozen baseline directory and explicit code revision")
     if output_dir.exists():
         raise FileExistsError(output_dir)
@@ -36,7 +46,7 @@ def prepare(
     if prior["kind"] != "usage-v1":
         raise ValueError("Require matched lexical usage experiment")
     protected.update({str(prior_dir / k): v for k, v in prior["inputs"].items()})
-    if axes:
+    if named:
         baseline_dir = Path(baseline_dir).resolve()
         protected.update({str(p): _sha256(p) for p in baseline_dir.rglob("*") if p.is_file()})
         baseline = json.loads((baseline_dir / "protocol.json").read_text())
@@ -44,8 +54,8 @@ def prepare(
             raise ValueError("Require explicit hexadecimal baseline revision")
         if any(baseline.get(k) != prior[k] for k in ["model", "model_file_sha256", "runtime"]):
             raise ValueError("Baseline model/runtime configuration differs")
-        if baseline["kind"] != "compatibility-v1":
-            raise ValueError("Require joint semantic baseline")
+        if baseline["kind"] != ("context-axes-v1" if observed else "compatibility-v1"):
+            raise ValueError("Require matching semantic baseline kind")
     _check_hashes(protected)
     vocabulary = []
     cohorts = {}
@@ -66,8 +76,10 @@ def prepare(
         sources = _input_hashes(vocab, package_dir)
         protected.update({k: v for k, v in sources.items() if k != str(vocab)})
         rows = compatibility_inputs(vocab, package_dir)
-        if axes:
-            saved = baseline_dir / "campaigns/all/semantic/records"
+        if named:
+            saved = baseline_dir / (
+                "campaigns/all/spelling/records" if observed else "campaigns/all/semantic/records"
+            )
             if {p.stem for p in saved.glob("*.json")} != {r["context_id"] for r in rows}:
                 raise ValueError("Baseline context grid differs")
             for row in rows:
@@ -109,7 +121,7 @@ def prepare(
             )
         (staged / "questions").mkdir()
         for variant, question in questions.items():
-            name = variant if axes else "semantic"
+            name = variant if named else "semantic"
             (staged / "questions" / (name + ".json")).write_text(
                 json.dumps(question, ensure_ascii=False, indent=2) + "\n"
             )
@@ -124,8 +136,12 @@ def prepare(
         ]
         protocol = dict(
             schema=1,
-            kind="context-axes-v1" if axes else "compatibility-v1",
-            schedule=[["all", v] for v in variants] if axes else [["all", "semantic"]],
+            kind="observed-pos-v1"
+            if observed
+            else "context-axes-v1"
+            if axes
+            else "compatibility-v1",
+            schedule=[["all", v] for v in variants] if named else [["all", "semantic"]],
             max_requests=len(rows) * len(variants),
             model=prior["model"],
             model_file=prior["model_file"],
@@ -142,7 +158,7 @@ def prepare(
             },
             implementation={str(p): _sha256(p) for p in code},
         )
-        if axes:
+        if named:
             protocol.update(
                 baseline_run=str(baseline_dir),
                 baseline_revision=baseline_revision,
@@ -159,7 +175,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ["prior", "package", "output"]:
         parser.add_argument(name, type=Path)
-    parser.add_argument("--axes", action="store_true")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--axes", action="store_true")
+    modes.add_argument("--observed-pos", action="store_true")
     parser.add_argument("--baseline", type=Path)
     parser.add_argument("--baseline-revision")
     args = parser.parse_args()
@@ -168,6 +186,7 @@ if __name__ == "__main__":
         args.package,
         args.output,
         axes=args.axes,
+        observed=args.observed_pos,
         baseline_dir=args.baseline,
         baseline_revision=args.baseline_revision,
     )

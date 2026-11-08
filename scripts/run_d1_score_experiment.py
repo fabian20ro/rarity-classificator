@@ -29,7 +29,8 @@ def main(out):
     usage = protocol.get("kind") == "usage-v1"
     numeric = protocol.get("kind") == "numeric-v1"
     axes = protocol.get("kind") == "context-axes-v1"
-    semantic = protocol.get("kind") == "compatibility-v1" or axes
+    observed = protocol.get("kind") == "observed-pos-v1"
+    semantic = protocol.get("kind") == "compatibility-v1" or axes or observed
 
     def sha(path):
         with Path(path).open("rb") as stream:
@@ -173,11 +174,15 @@ def main(out):
                 compatibility_question,
             )
 
-            rows = compatibility_inputs(inputs / "vocabulary.csv", protocol["package_dir"])
+            rows = compatibility_inputs(
+                inputs / "vocabulary.csv",
+                protocol["package_dir"],
+                variant=arm if axes or observed else "joint",
+            )
             assert len(rows) * len(protocol["schedule"]) == protocol["max_requests"]
             assert json.loads(
                 (out / "questions" / f"{arm}.json").read_text()
-            ) == compatibility_question(arm if axes else "joint")
+            ) == compatibility_question(arm if axes or observed else "joint")
         elif numeric:
             from classificator.evaluation.d1_numeric import numeric_inputs
 
@@ -235,7 +240,7 @@ def main(out):
                         model=model,
                         http=session,
                         runtime=runtime,
-                        variant=arm if axes else "joint",
+                        variant=arm if axes or observed else "joint",
                     )
                 elif numeric:
                     from classificator.evaluation.d1_numeric import collect_d1_numeric_csv
