@@ -91,3 +91,10 @@ Rezultate raw→ppm:
 4. Un verdict lexical nu devine direct scor de raritate și nu corectează toate
    counts brute din două fragmente. Nicio integrare automată înainte de validare.
 5. D1 simplu rămâne amânat; nicio inferență suplimentară după cele144 cereri.
+
+### Continuare2026-11-08
+
+[Pilotul semantic321 a fost implementat și rulat](2026-11-08-d1-context-compatibility.md).
+81% neclar;40/48 acceptări confirmate în audit,4 contrazic respingeri și4 sunt
+nerezolvate. Nu promovăm. Recomandarea următoare: descompunerea verdictului în
+axe grafie/POS/sens/coerență, cu neclar separat; experiment neexecutat încă.

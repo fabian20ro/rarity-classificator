@@ -1859,3 +1859,27 @@ model inference, DB changes or human evaluations. Advice only; no experiment run
 - Final independent review verified all report figures and post-hoc limits;
  clarified raw comparison gate applies to material CDF violations specifically.
  Published artifact hashes verified; corpus-containing requests remain local.
+
+## 2026-11-08 — D1 context form/sense/POS compatibility pilot
+
+- User authorized TDD implementation + sequential D1 pilot on existing audited
+  witnesses, unclear option, no audit labels in prompt, no DB changes.
+- Added semantic Choice3 CSV seam, durable per-context receipts/replay, strict
+  probability/source/model validation and offline comparator. Reused existing
+  model/RAM/generator lifecycle; no fake rarity scores or production changes.
+- RED/GREEN slices: missing collector; duplicate replay; absent comparator;
+  absent freeze preparation; misattributed manifest/model provenance.14 newtests;
+  full offline suite1149passed78skipped479subtests, RuffPASS.
+- Frozen321contexts166forms, all decisions included.321successes, zero retries,
+  max6090tokens vs10522bound/16384context. RAM21.85GiB before/min13.16GiB;
+  Qwen unloaded3 times under prior authorization; ownedD1unloaded;403protected
+  inputs unchanged. Offline replay byte-identical; independent receipt audit.
+- Matrix rows audit compatible/incompatible/unclear: [40,2,111],[4,11,82],
+  [4,0,67].260/321unclear;40/48acceptances agree,recall40/153.4clear false
+  acceptances vs audit: otel×2,pag,dorian.4audit-unclear accepted;2eligible rejected.
+- Surprise: even167/228contexts WITH definitions unclear; missing definitions
+  alone do not explain abstention. Both otel/steel snippets accepted despite hotel
+  evidence and explicit exact-diacritic instruction. Flagged to user.
+- No scores/audit/counts changed, no human evaluations requested, noDB. Updated
+  plan/research/ADR; next proposed experiment: independent semantic axes, same
+  inputs, frozen aggregation. Dataset is development, not fresh validation.

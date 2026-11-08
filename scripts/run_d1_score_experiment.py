@@ -28,6 +28,7 @@ def main(out):
     model = protocol["model"]
     usage = protocol.get("kind") == "usage-v1"
     numeric = protocol.get("kind") == "numeric-v1"
+    semantic = protocol.get("kind") == "compatibility-v1"
 
     def sha(path):
         with Path(path).open("rb") as stream:
@@ -165,7 +166,13 @@ def main(out):
             BaseWordRow(int(r["word_id"]), r["word"], r["type"])
             for r in _vocabulary(inputs / "vocabulary.csv")
         ]
-        if numeric:
+        if semantic:
+            from classificator.evaluation.d1_compatibility import compatibility_inputs, QUESTION
+
+            rows = compatibility_inputs(inputs / "vocabulary.csv", protocol["package_dir"])
+            assert len(rows) == protocol["max_requests"]
+            assert json.loads((out / "questions" / f"{arm}.json").read_text()) == QUESTION
+        elif numeric:
             from classificator.evaluation.d1_numeric import numeric_inputs
 
             numeric_inputs(inputs / "vocabulary.csv", protocol["package_dir"], arm)
@@ -212,7 +219,18 @@ def main(out):
                 inputs = out / "inputs" / cohort
                 print(f"Start cohort={cohort} arm={arm}", flush=True)
                 question = json.loads((out / "questions" / f"{arm}.json").read_text())
-                if numeric:
+                if semantic:
+                    from classificator.evaluation.d1_compatibility import collect_compatibility_csv
+
+                    collect_compatibility_csv(
+                        inputs / "vocabulary.csv",
+                        protocol["package_dir"],
+                        out / "campaigns" / cohort / arm,
+                        model=model,
+                        http=session,
+                        runtime=runtime,
+                    )
+                elif numeric:
                     from classificator.evaluation.d1_numeric import collect_d1_numeric_csv
 
                     collect_d1_numeric_csv(

@@ -597,3 +597,12 @@ Same-information unit changes are not corrections without reference evidence.
 Hashing only after metrics are calculated can bind old metrics to new file bytes;
 a filesystem-boundary mutation test reproduced it. Native campaign receipts use
 rarity_level; explicit receipt-to-prediction integration tests catch schema drift.
+
+**[2026-11-08]** An explicit unclear option does not establish reliable abstention.
+D1 semantic Choice abstained260/321 times, including167/228 witnesses with local
+meanings, yet accepted both otel-as-steel contexts against hotel evidence. Report
+acceptance precision AND recall/coverage, plus rejected→accepted and unresolved→
+accepted separately. The89.5% agreement on57 mutually decisive cases excludes
+264 contexts and is not accuracy on321. Source-bounded assistant audits are not
+independent human gold; do not relabel disagreements or tune a threshold and
+claim validation. Separate diagnostic axes are a hypothesis, not a proven fix.

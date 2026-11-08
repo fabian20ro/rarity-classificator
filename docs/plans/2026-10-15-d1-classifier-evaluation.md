@@ -1023,3 +1023,19 @@ no LLM community naming. Actual Graphify JSON/interactive HTML/report generated:
 receipt and incremental manifests retained. D1Scorer query and graph integrity checks
 passed. Hosted-plugin connectivity remains separate; local generation is unblocked.
 No score/model/database changes. [Workflow](../code-graph.md).
+
+## D1 semantic context diagnostic — 2026-11-08
+
+Following the unsuccessful numeric monotonicity diagnostic, implemented and ran
+native Choice form/sense/POS compatibility on all321 existing audited contexts
+(166 forms). Audit annotations excluded from prompts; no new human ratings orDB.
+Result:260unclear,48compatible,13incompatible.40/48 acceptances match the prior
+assistant audit;4 contradict rejections and4 exceed unresolved references.
+Recall40/153; no promotion. This is audit agreement, not independent human accuracy.
+
+[Plan/results/leftovers](2026-11-08-d1-context-compatibility.md): next proposed
+experiment splits spelling, POS, sense/restrictions and textual coherence into
+explicit judgments with unclear on each axis. Freeze aggregation before inference;
+retain deterministic numeric baseline, existing scores/counts and upload controls.
+No further annotation burden requested.321 sequential calls verified, ownedD1
+unloaded,403 protected inputs unchanged;1149tests+479subtests,78skipped.

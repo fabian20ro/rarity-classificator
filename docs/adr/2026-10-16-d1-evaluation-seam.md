@@ -239,3 +239,22 @@ fallback. Risk is ordinal/unknown, not inherited scalar confidence. The immutabl
 review pack contains at most50 forms, real source senses or explicit missingness,
 and no model estimates; a distinct storage namespace preserves previous rounds.
 The1,000-run evidence supports orchestration/coverage, not population accuracy.
+
+## 2026-11-08: context compatibility is a semantic result, not a rarity score
+
+The semantic pilot uses a separate CSV boundary in `evaluation/d1_compatibility.py`.
+Native Choice returns compatible/incompatible/unclear for one context and the
+complete source-bounded lexical evidence. Do not coerce these outcomes into the
+five-level `Outcome`/Step2 contract. No production scorer or upload semantics change.
+
+Reuse D1's read-only instance preflight and the existing experiment runner's model,
+RAM, generator and sequential HTTP lifecycle. A small semantic collector owns durable
+per-context intent/response receipts, validated replay and CSV projection. Failed or
+uncertain transports stop; they never become semantic abstentions. Recovery requires
+explicit review of the checkpoint and frozen request budget; no automatic retry.
+
+Audit decisions/reasons/observed POS are excluded from inference. Comparison joins
+the existing assistant audit only after inference and validates source/model/request
+provenance. This measures agreement with a source-bounded audit, not human accuracy
+or corpus-wide semantic precision. Raw witnesses/requests remain in local build
+artifacts; versioned reports contain predictions and aggregate diagnostics.
