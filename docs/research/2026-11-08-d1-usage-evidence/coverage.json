@@ -1,0 +1,49 @@
+{
+  "policy": "local-usage-evidence-v1",
+  "cohorts": {
+    "150": {
+      "n": 150,
+      "wordfreq_observed": 101,
+      "fineweb_observed": 125,
+      "corola_observed": 144,
+      "any_frequency": 144,
+      "with_retained_context": 125,
+      "with_eligible_context": 84,
+      "retained_contexts": 242,
+      "eligible_contexts": 141
+    },
+    "50": {
+      "n": 50,
+      "wordfreq_observed": 5,
+      "fineweb_observed": 41,
+      "corola_observed": 49,
+      "any_frequency": 49,
+      "with_retained_context": 41,
+      "with_eligible_context": 7,
+      "retained_contexts": 79,
+      "eligible_contexts": 12
+    },
+    "all": {
+      "n": 200,
+      "wordfreq_observed": 106,
+      "fineweb_observed": 166,
+      "corola_observed": 193,
+      "any_frequency": 193,
+      "with_retained_context": 166,
+      "with_eligible_context": 91,
+      "retained_contexts": 321,
+      "eligible_contexts": 153
+    }
+  },
+  "context_decisions": {
+    "eligible": 153,
+    "rejected": 97,
+    "unresolved": 71
+  },
+  "review_decisions": {
+    "rejected": 97,
+    "eligible": 153,
+    "unresolved": 71
+  },
+  "automatic_exclusions": {}
+}

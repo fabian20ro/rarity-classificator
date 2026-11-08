@@ -560,3 +560,15 @@ than extend nested evaluator/artifact chains. Bind source hashes and exact
 IDs/forms/partitions/probabilities/references, reuse the common input validator,
 recompute metrics, and export only new decisions/costs plus provenance. Validate
 loader extraction by byte-identical replay of historical comparison results.
+
+## 2026-11-08 — Usage evidence: counts and context eligibility are separate
+
+- Existing FineWeb run retains first two casefolded snippets/form, not a random
+  sample; document SHA hashes full normalized document, not displayed snippet.
+  Preserve a separate snippet SHA. A rejected witness cannot relabel all counts.
+- CoRoLa local export has counts only: no document frequency or concordances.
+  Missing source fields must remain unavailable, never fabricated zeroes.
+- POS membership alone cannot establish sense agreement: review found „mai ales”
+  assigned a valid but wrong noun POS, and „cât despre…” without its local sense.
+  Keep semantic review judgments/provenance explicit; programmatic validation
+  cannot certify semantic correctness. Frozen lexical gaps are not rarity evidence.

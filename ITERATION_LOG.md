@@ -1747,3 +1747,43 @@ Rechecked all three artifact manifests and auditPASS; prior1088passed/78skipped/
 479subtests remains applicable: no runtime code changes during publication.
 Diff whitespace check accepts CSV CRLF via command-local cr-at-eol; frozen CSV
 bytes and hashes preserved. No model calls, DB changes, inference or new labels.
+
+## 2026-11-08 — Next-step recommendation after PR91 merge
+
+Confirmed PR91 merged at1696998. Reviewed negative v2 and postprocessing results,
+local lexical schema and existing FineWeb/CoRoLa artifacts. Recommendation for
+remaining Omni work: bounded evidence-grounded input experiment, not another
+postprocessor; separate raw exact-form corpus counts from vetted usage contexts,
+retain no-D1 comparator using same evidence, no human/predicted rarity in prompts.
+Prepare coverage/provenance first, then predeclare at most three Score arms on
+existing150/50; new inference requires a subsequent execution request. Local
+concordances may be noisy or unavailable; do not infer level5 from non-occurrence.
+Checked publisher card: Romanian not listed; publisher recommends d1-2B for
+non-audio tasks. Text-only switch remains deferred per user preference. No new
+model inference, DB changes or human evaluations. Advice only; no experiment run.
+
+## 2026-11-08 — Offline usage-evidence package for200 forms
+
+- Task: TDD local wordfreq/FineWeb/CoRoLa evidence pack and context/coverage audit;
+  no D1 loading, new human ratings or DB operations. Worked in existing isolated
+  d1-score-v3-code checkout, new branch codex/d1-usage-evidence; root checkout untouched.
+- Reused strict source/lexical loaders, pre-agreed CSV seam.13 red/green tests;
+  offline CLI, explicit missingness, source-bound identities/hash manifests,
+  all-context audit and eligible-only payload, deterministic replay, no scores.
+- Existing FineWeb retains321 snippets/166 forms, first two casefolded witnesses;
+  CoRoLa has counts but no local concordances. Source counts pool senses/POS/names;
+  never corrected total counts from a two-snippet audit.
+- Initial semantic review154 eligible/97 rejected/70 unresolved. Second review
+  corrected two „mai ales” POS labels and changed unsupported „cât despre…” to
+  unresolved. Final153 eligible/97 rejected/71 unresolved,91 forms (84/150,7/50).
+  Draft inputs/package retained locally; final inputs-reviewed/package distinct.
+- Numerical support wordfreq106, FineWeb166, CoRoLa193; union193/200. No local
+  definition for57 forms (19/150,38/50). This limits evidence readiness on50;
+  missing definitions/contexts are not proof of rarity. User scores unchanged.
+- Verification:1101passed,78skipped,479subtests; Ruff; all6 artifacts replay
+  byte-identical,15 input hashes unchanged; independent local audit. Audit script
+  initially assumed numeric strings everywhere; corrected to account for original
+  FineWeb empty frequency at count0 and frozen wordfreq missing cells.
+- Plan/report updated; package remains local under existing CoRoLa noncommercial
+  research regime. Next: fixed A lexical/B+frequencies/C+eligible-context experiment
+  with context-budget preflight, no retuning50; model run not part of this task.

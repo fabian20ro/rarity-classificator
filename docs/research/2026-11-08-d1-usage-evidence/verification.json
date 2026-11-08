@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "forms": 200,
+  "reviewed_contexts": 321,
+  "source_files_unchanged": 15,
+  "package_manifest_sha256": "e2a493310c456dc6af06008bd4e67f066833775a6148473137731839062ad7b9",
+  "audit_script_sha256": "10ccf9869aee03054688198d03f69b4dd608aa507902c333c673fb7cf4e0073c",
+  "checks": [
+    "artifact and input hashes",
+    "200 exact identities and cohorts",
+    "wordfreq matches frozen features",
+    "raw corpus counts/status/denominators unchanged",
+    "all 321 witnesses and reviews bound",
+    "document vs snippet SHA",
+    "strict model fields; no scores or reference input",
+    "eligible-only contexts and supported POS",
+    "lexical evidence unchanged",
+    "coverage independently recomputed",
+    "all six artifacts byte-identical on replay"
+  ],
+  "definition_gaps": {
+    "150": {
+      "no_senses": 19,
+      "some_pos_missing": 27
+    },
+    "50": {
+      "no_senses": 38,
+      "some_pos_missing": 38
+    }
+  }
+}
