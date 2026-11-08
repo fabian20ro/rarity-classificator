@@ -1,0 +1,13 @@
+word_id,word,cohort,stratum
+100539,embrion,150,observed
+130484,plastic,150,observed
+115283,la,150,observed
+90576,clevetitor,150,censored
+152427,văietare,150,censored
+141562,sezisa,150,censored
+136544,recăpăta,50,observed
+104854,furnică,50,observed
+126508,otel,50,observed
+121780,muls,50,censored
+112520,împrejurare,50,censored
+135827,rănire,50,censored

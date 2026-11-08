@@ -585,3 +585,15 @@ usage experiment, all109 no-context B/C requests, distributions and decoded leve
 were identical; observed changes could then be localized to real context additions.
 Verify subset flags and historical controls against source artifacts separately;
 a comparison CSV can have complete IDs but incorrectly supplied strata.
+
+**[2026-11-08]** Monotonic medians can hide non-monotonic distributions. In the
+12-form D1 diagnostic, all ppm synthetic medians stayed fixed while every mean
+increased from10 to100ppm. Material CDF violations remained9/24 on frequency;
+report CDF crossings/tails and useful sensitivity separately from weak monotonicity.
+Fixed-dispersion frequency changes need a behavioral caveat, not an accuracy claim.
+Same-information unit changes are not corrections without reference evidence.
+
+**[2026-11-08]** Capture input digests before parsing, then recheck before publishing.
+Hashing only after metrics are calculated can bind old metrics to new file bytes;
+a filesystem-boundary mutation test reproduced it. Native campaign receipts use
+rarity_level; explicit receipt-to-prediction integration tests catch schema drift.

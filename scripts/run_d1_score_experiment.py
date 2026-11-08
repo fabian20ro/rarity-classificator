@@ -27,6 +27,7 @@ def main(out):
     protocol = json.loads((out / "protocol.json").read_text())
     model = protocol["model"]
     usage = protocol.get("kind") == "usage-v1"
+    numeric = protocol.get("kind") == "numeric-v1"
 
     def sha(path):
         with Path(path).open("rb") as stream:
@@ -164,7 +165,11 @@ def main(out):
             BaseWordRow(int(r["word_id"]), r["word"], r["type"])
             for r in _vocabulary(inputs / "vocabulary.csv")
         ]
-        if usage:
+        if numeric:
+            from classificator.evaluation.d1_numeric import numeric_inputs
+
+            numeric_inputs(inputs / "vocabulary.csv", protocol["package_dir"], arm)
+        elif usage:
             from classificator.evaluation.d1_usage import usage_inputs
 
             usage_inputs(inputs / "vocabulary.csv", protocol["package_dir"], arm)
@@ -207,7 +212,20 @@ def main(out):
                 inputs = out / "inputs" / cohort
                 print(f"Start cohort={cohort} arm={arm}", flush=True)
                 question = json.loads((out / "questions" / f"{arm}.json").read_text())
-                if usage:
+                if numeric:
+                    from classificator.evaluation.d1_numeric import collect_d1_numeric_csv
+
+                    collect_d1_numeric_csv(
+                        inputs / "vocabulary.csv",
+                        protocol["package_dir"],
+                        out / "campaigns" / cohort / arm,
+                        arm=arm,
+                        model=model,
+                        question=question,
+                        http=session,
+                        runtime=runtime,
+                    )
+                elif usage:
                     from classificator.evaluation.d1_usage import collect_d1_usage_csv
 
                     collect_d1_usage_csv(

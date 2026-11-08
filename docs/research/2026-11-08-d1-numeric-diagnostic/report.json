@@ -1,0 +1,84 @@
+{
+  "forms": 12,
+  "calls": 144,
+  "numerical_tolerance": 1e-06,
+  "material_cdf_tolerance": 0.01,
+  "axes": {
+    "raw": {
+      "frequency": {
+        "forms": 12,
+        "adjacent_pairs": 24,
+        "cdf_violations": 17,
+        "material_cdf_violations": 10,
+        "median_reversals": 1,
+        "cdf_crossings": 9,
+        "flat_pairs": 0,
+        "strict_monotonic_pairs": 7,
+        "responsive_forms": 0,
+        "endpoint_mean_change": 0.01700993030401828
+      },
+      "dispersion": {
+        "forms": 12,
+        "adjacent_pairs": 24,
+        "cdf_violations": 17,
+        "material_cdf_violations": 1,
+        "median_reversals": 0,
+        "cdf_crossings": 5,
+        "flat_pairs": 0,
+        "strict_monotonic_pairs": 7,
+        "responsive_forms": 0,
+        "endpoint_mean_change": -0.002793810184367751
+      }
+    },
+    "ppm": {
+      "frequency": {
+        "forms": 12,
+        "adjacent_pairs": 24,
+        "cdf_violations": 22,
+        "material_cdf_violations": 9,
+        "median_reversals": 0,
+        "cdf_crossings": 11,
+        "flat_pairs": 0,
+        "strict_monotonic_pairs": 2,
+        "responsive_forms": 2,
+        "endpoint_mean_change": -0.05528298019665915
+      },
+      "dispersion": {
+        "forms": 12,
+        "adjacent_pairs": 24,
+        "cdf_violations": 17,
+        "material_cdf_violations": 0,
+        "median_reversals": 0,
+        "cdf_crossings": 5,
+        "flat_pairs": 0,
+        "strict_monotonic_pairs": 7,
+        "responsive_forms": 0,
+        "endpoint_mean_change": 0.004279742449973978
+      }
+    }
+  },
+  "same_information": {
+    "level_changes": 1,
+    "mean_level_change": -0.09277334456803214
+  },
+  "gate": {
+    "passes": false,
+    "checks": {
+      "frequency:no_median_reversals": true,
+      "frequency:no_material_cdf_violation": false,
+      "frequency:responsive_half": false,
+      "frequency:not_worse_than_raw": true,
+      "dispersion:no_median_reversals": true,
+      "dispersion:no_material_cdf_violation": true,
+      "dispersion:responsive_half": false,
+      "dispersion:not_worse_than_raw": true
+    },
+    "automatic_promotion": false
+  },
+  "limitations": [
+    "Behavioral synthetic diagnostic, not accuracy; no human labels read",
+    "Weak monotonicity with flat predictions is not useful sensitivity",
+    "Same-information unit changes do not establish which output is correct",
+    "No population confidence or calibrated correctness probability"
+  ]
+}

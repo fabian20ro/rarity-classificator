@@ -64,3 +64,8 @@ netestat; criteriile calculate pe celelalte subseturi eșuează oricum.
    true1/true5 și erori introduse; fără reglaje pe50. Eventuala compactare
    lexicală păstrează toate POS/sensurile/restricțiile și proveniența.
 5. D1 simplu rămâne amânat. Nu s-au făcut inferențe după bugetul de600.
+
+2026-11-08: [Diagnosticul numeric executat](2026-11-08-d1-numeric-diagnostic.md),
+144 apeluri fără etichete. PPM nu trece gate-ul de monotonie/sensibilitate:
+9/24 abateri CDF materiale pe frecvență, numai2/12 forme receptive; dispersie0/12.
+Nu lansăm altă comparație200 pentru acest format. Baseline/scoruri umane intacte.

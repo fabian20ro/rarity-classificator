@@ -1,0 +1,93 @@
+{
+  "posthoc": true,
+  "description": "Existing PPM frequency_low -> dispersion_high increases rates, count, docs and hosts tenfold at fixed mentions/document=1; no new calls or gate adjustment.",
+  "pairs": [
+    {
+      "word_id": "90576",
+      "word": "clevetitor",
+      "delta_mean": -0.07577566693435456,
+      "max_cdf_decrease": 0.010792808684972677,
+      "median_change": 0
+    },
+    {
+      "word_id": "100539",
+      "word": "embrion",
+      "delta_mean": -0.052536092679944274,
+      "max_cdf_decrease": 0.006670395071272678,
+      "median_change": 0
+    },
+    {
+      "word_id": "104854",
+      "word": "furnică",
+      "delta_mean": -0.15971083989017695,
+      "max_cdf_decrease": 0.007239147770057214,
+      "median_change": 0
+    },
+    {
+      "word_id": "112520",
+      "word": "împrejurare",
+      "delta_mean": -0.11361651157034125,
+      "max_cdf_decrease": 0.014051509761889708,
+      "median_change": 0
+    },
+    {
+      "word_id": "115283",
+      "word": "la",
+      "delta_mean": -0.04602878679267669,
+      "max_cdf_decrease": 0,
+      "median_change": 0
+    },
+    {
+      "word_id": "121780",
+      "word": "muls",
+      "delta_mean": -0.0834566019053535,
+      "max_cdf_decrease": 0.01744684915370809,
+      "median_change": 0
+    },
+    {
+      "word_id": "126508",
+      "word": "otel",
+      "delta_mean": -0.14601561877828426,
+      "max_cdf_decrease": 0.01947523126248918,
+      "median_change": 0
+    },
+    {
+      "word_id": "130484",
+      "word": "plastic",
+      "delta_mean": -0.031261909069528,
+      "max_cdf_decrease": 0,
+      "median_change": 0
+    },
+    {
+      "word_id": "135827",
+      "word": "rănire",
+      "delta_mean": -0.0868193179536346,
+      "max_cdf_decrease": 0.01204106137470587,
+      "median_change": 0
+    },
+    {
+      "word_id": "136544",
+      "word": "recăpăta",
+      "delta_mean": -0.09946768217317908,
+      "max_cdf_decrease": 0.009198139127423594,
+      "median_change": 0
+    },
+    {
+      "word_id": "141562",
+      "word": "sezisa",
+      "delta_mean": -0.05436353189622009,
+      "max_cdf_decrease": 0.0024366701381354494,
+      "median_change": 0
+    },
+    {
+      "word_id": "152427",
+      "word": "văietare",
+      "delta_mean": -0.08504898028959657,
+      "max_cdf_decrease": 0.0015234266733110402,
+      "median_change": 0
+    }
+  ],
+  "material_cdf_violations": 5,
+  "responsive_forms": 3,
+  "mean_change": -0.08617512832777414
+}

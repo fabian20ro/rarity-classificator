@@ -17,15 +17,17 @@ def response(value):
 
 
 @pytest.mark.parametrize("generator", ["idle", "closed"])
+@pytest.mark.parametrize("run_kind", ["usage-v1", "numeric-v1"])
 def test_protocol_runs_usage_collector_sequentially_and_unloads_owned_model(
-    tmp_path, monkeypatch, generator
+    tmp_path, monkeypatch, generator, run_kind
 ):
+    arm = "A" if run_kind == "usage-v1" else "observed_raw"
     vocab, pack = fixture(tmp_path)
     out = tmp_path / "run"
     (out / "inputs/150").mkdir(parents=True)
     (out / "questions").mkdir()
     (out / "inputs/150/vocabulary.csv").write_bytes(vocab.read_bytes())
-    (out / "questions/A.json").write_text(json.dumps(QUESTION))
+    (out / "questions" / f"{arm}.json").write_text(json.dumps(QUESTION))
     model = tmp_path / "weights"
     model.write_bytes(b"local-test-model")
     hashes = {
@@ -35,7 +37,7 @@ def test_protocol_runs_usage_collector_sequentially_and_unloads_owned_model(
     }
     protocol = dict(
         generator_allow_connection_refused=True,
-        kind="usage-v1",
+        kind=run_kind,
         model="d1-3b",
         model_file=str(model),
         model_file_sha256=hashlib.sha256(model.read_bytes()).hexdigest(),
@@ -45,7 +47,7 @@ def test_protocol_runs_usage_collector_sequentially_and_unloads_owned_model(
             context_length=16384, eval_batch_size=16384, physical_batch_size=16384, parallel=1
         ),
         max_requests=2,
-        schedule=[["150", "A"]],
+        schedule=[["150", arm]],
         package_dir=str(pack),
     )
     (out / "protocol.json").write_text(json.dumps(protocol))
@@ -103,6 +105,8 @@ def test_protocol_runs_usage_collector_sequentially_and_unloads_owned_model(
     monkeypatch.setattr("scripts.run_d1_score_experiment.subprocess.run", run)
     main(out)
     assert [p["state"]["word"] for p in state["requests"]] == ["ata", "ață"]
-    assert all("usage" not in p["state"]["evidence"] for p in state["requests"])
+    assert all(
+        ("usage" in p["state"]["evidence"]) == (run_kind == "numeric-v1") for p in state["requests"]
+    )
     assert len(state["unloaded"]) == 1
-    assert (out / "campaigns/150/A/predictions.csv").exists()
+    assert (out / "campaigns/150" / arm / "predictions.csv").exists()

@@ -1824,3 +1824,38 @@ model inference, DB changes or human evaluations. Advice only; no experiment run
 - Final independent review recomputed all reported counts/examples/directional
   changes and resource figures; no substantive issues. Offline comparator replay
   byte-identical (CSV/report/manifest); published artifact hashes verified.
+
+## 2026-11-08 — D1 per-million and monotonicity diagnostic
+
+- User authorized TDD + limited sequential diagnostic, no human scores in prompts
+  or DB changes. Reused pre-agreed CSV/transport seams and existing model runner.
+  Planner reviewed design before freeze; no new ratings or reference-label reads.
+- Fixed144 calls:12 label-blind forms ×6 profiles ×raw/ppm. Sample uses per-cohort
+  positive-frequency quantiles plus seeded censored IDs. Synthetic profiles mark
+  hypotheses explicitly, isolate frequency vs dispersion and share midpoint;
+  low/high/axis labels never enter model state. Lexical/missingness unchanged.
+- TDD caught provenance hash captured too late in analysis and receipt field
+  mismatch(level vs rarity_level). Filesystem-boundary mutation regression now
+  rejects publication; native median/CDF-crossing/flatness/coherence tested.
+ 17 new tests; full1135passed/78skipped/479subtests; Ruff PASS.
+-144/144 calls complete, no retries/overlap. RAM proxy21.05GiB pre-load,min10.55;
+ 242 protected inputs intact. Qwen unloaded twice under existing authorization;
+ own D1 unloaded. Actual max6747 tokens < conservative9807 < context16384.
+- Raw→ppm material CDF violations: frequency10/24→9/24,dispersion1/24→0/24.
+ Numeric frequency violations worsen17→22; responsive forms0→2 of12 for frequency,
+ 0→0 for dispersion. Gate FAIL. All12 ppm means rise on10→100ppm; all synthetic
+ ppm medians unchanged(9 words at3,3 at2). Distributions move, so not exact flatness.
+- Surprising consistent U-shape flagged to user:1→10ppm lowers mean for all12,
+ 10→100 raises it for all12. Same real information changes only otel3→2; no
+ accuracy claim made without human labels. Independent review confirmed all counts.
+- Post-hoc only, no new calls: existing low-frequency/high-dispersion profiles
+ increase rates/count/docs/hosts together×10,mentions/doc fixed1. Still5/12 material
+ violations,3/12 responsive. Gate unchanged; interpret fixed-dispersion caveat.
+- Independent Decimal/source/sample audit and numerical CSV/report replay passed.
+ Plans/research updated; numeric inference remains exploratory, no production
+ scorer/upload changes. Recommend deterministic numeric handling and a separate
+ lexical-validity D1 diagnostic on existing audited contexts, with unknown option;
+ not global count corrections or rarity promotion from two witnesses.
+- Final independent review verified all report figures and post-hoc limits;
+ clarified raw comparison gate applies to material CDF violations specifically.
+ Published artifact hashes verified; corpus-containing requests remain local.

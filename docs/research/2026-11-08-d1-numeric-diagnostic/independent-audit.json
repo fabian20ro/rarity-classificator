@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "forms": 12,
+  "calls": 144,
+  "pairs": 144,
+  "checks": [
+    "Decimal CDF/means/tail probabilities/native medians",
+    "all adjacent/endpoint aggregate counts",
+    "sampling independently derived without labels",
+    "fixed grid and source identities"
+  ],
+  "audit_script_sha256": "39a795e84a8d4213d36ef38020d6dae7db6c322fb49dd3c00d05fb21c84510dc",
+  "distributions_sha256": "ccc8cc5262a554064950d6a5c63f11553b9aac03430b2def3aaac141609f83b8",
+  "report_sha256": "970335f6bcf8ba550edc7aff9211f39c7caa9fa84b0e4e567bb46c90042b83d3"
+}
