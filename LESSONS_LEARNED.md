@@ -606,3 +606,13 @@ accepted separately. The89.5% agreement on57 mutually decisive cases excludes
 264 contexts and is not accuracy on321. Source-bounded assistant audits are not
 independent human gold; do not relabel disagreements or tune a threshold and
 claim validation. Separate diagnostic axes are a hypothesis, not a proven fix.
+
+**[2026-11-08]** Fewer abstentions can mean worse semantic decisions. Separate D1
+spelling/POS/sense reduced unclear260→27 but increased eligible rejections2→101;
+POS alone vetoed63 eligible contexts. Report paired useful acceptance gains/losses
+and false rejection, not only total agreement or accepted-set precision. Sense
+stayed unclear on all93 definitionless witnesses, while other axes rejected82;
+aggregate uncertainty can disappear without new semantic support. Both otel/steel
+witnesses passed all three axes against hotel evidence: correlated model agreement
+is not independent validation. Next hypothesis: observe POS first, compare metadata
+in code; preserve restrictions and test before introducing any automatic veto.

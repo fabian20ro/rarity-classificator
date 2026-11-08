@@ -258,3 +258,23 @@ the existing assistant audit only after inference and validates source/model/req
 provenance. This measures agreement with a source-bounded audit, not human accuracy
 or corpus-wide semantic precision. Raw witnesses/requests remain in local build
 artifacts; versioned reports contain predictions and aggregate diagnostics.
+
+### 2026-11-08: sequential semantic axes
+
+Reuse the semantic collector with a fixed variant (joint/spelling/pos/sense).
+The original joint question and manifest default remain compatible. Each axis
+uses the unchanged word/lexical/context state and one native Choice question;
+three sequential passes avoid implicit multi-question parallel evaluation.
+No question depends on a previous answer. Lifecycle remains in the existing runner.
+
+A separate offline comparator validates all three campaigns and the historical
+joint receipts before joining on context identity. Any incompatible axis rejects;
+all compatible axes accept; otherwise unclear. Persist individual distributions,
+never an invented joint probability. Per-axis verdicts are diagnostics without
+axis-specific gold labels. Sense confirmation requires the POS of the same use.
+
+Preparation binds the prior run and exact code revision, requires equal model
+weights/runtime and identical context states. Historical verification reads Git
+blobs at that explicit revision and checks every frozen implementation digest;
+it never rewrites old protocol hashes to match new code. The verifier version is
+recorded separately. No model/corpus score/database/upload policy changes.

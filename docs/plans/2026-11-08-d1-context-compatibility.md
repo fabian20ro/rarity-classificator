@@ -72,3 +72,10 @@ urmărim separat acceptările greșite. Dataset inspectat = dezvoltare, nu holdo
 Leftovers: surse fără definiții/POS complete; sensibilitatea la rubrică; lipsa
 unei validări independente pentru acceptare automată; imposibilitatea de a
 curăța counts corpus din două fragmente. Fără evaluări noi solicitate utilizatorului.
+
+### Continuare: cele trei axe,2026-11-08
+
+[Experimentul separat grafie/POS/sens a fost implementat și rulat](2026-11-08-d1-context-axes.md):
+963 apeluri. Neclar260→27, dar eligibile respinse2→101; acceptări eligibile40→38.
+POS este axa dominantă în respingerile greșite. Fără promovare; următorul diagnostic
+propus identifică POS-ul observat înaintea unei comparații deterministe.

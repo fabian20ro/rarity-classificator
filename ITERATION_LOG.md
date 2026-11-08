@@ -1883,3 +1883,27 @@ model inference, DB changes or human evaluations. Advice only; no experiment run
 - No scores/audit/counts changed, no human evaluations requested, noDB. Updated
   plan/research/ADR; next proposed experiment: independent semantic axes, same
   inputs, frozen aggregation. Dataset is development, not fresh validation.
+
+## 2026-11-08 — D1 sequential spelling/POS/sense decomposition
+
+- User authorized TDD three-axis pilot on the same contexts, no audit in prompt,
+  noDB. Used existing CSV/transport/report seams; planner review perAGENTS.
+- Reused collector via fixed variant, preserved legacy joint question. Three
+  single-question passes963calls; TypeSafe primary docs describes multiquestion
+  parallelism, so avoided grouped requests. State identity verified againstbaseline.
+- RED/GREEN: unsupported variants, missing paired aggregator, axes preparation,
+  baseline model mismatch.12additionaltests;1161passed78skipped479subtests,RuffPASS.
+- Historical implementation verified via explicit f3f1f08 Git blobs; old manifests
+  unchanged. Baseline model/weights/runtime equality and completecontextgrid frozen.
+-963/963successes,406.6sec, no overlap/retries; max6077tokens<10442bound/16384ctx.
+  RAM21.61GiB before/min9.40GiB; authorizedQwenunload7, ownedD1unloaded.
+ 742protectedinputs unchanged. Raw corpus/requests local; prediction/report export.
+- Newmatrix [38,101,14],[2,90,5],[5,58,8]; baseline [40,2,111],[4,11,82],
+  [4,0,67].14eligible acceptances gained16lost. Rejected accepted4→2 (otel×2remain),
+  unresolved accepted4→5. Abstention260→27; globalagreement rises butbalancedfalls.
+- Surprise flagged: POS rejects92eligible, sole rejectingaxis63times, incl obvious
+  noun contexts; grafie37eligible rejected. All93no-definition contexts remainunclear
+  on sense but82rejectedaggregate. Source/axis consensus is not independentproof.
+- Independent receipt audit and byte-identical offline replay. No labels/scores/
+  counts/DB changes, no new evaluations requested. No promotion. Nextproposed:
+  observedPOS category recognition then deterministicmetadata comparison, notyet run.

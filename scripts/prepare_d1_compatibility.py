@@ -2,22 +2,31 @@
 
 import argparse
 import json
+import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from classificator.evaluation.dataset import _sha256, _vocabulary, _write_csv
 from classificator.evaluation.d1_compatibility import (
-    QUESTION,
+    compatibility_question,
     compatibility_inputs,
     _input_hashes,
     _check_hashes,
 )
 
 
-def prepare(prior_dir, package_dir, output_dir):
+def prepare(
+    prior_dir, package_dir, output_dir, *, axes=False, baseline_dir=None, baseline_revision=None
+):
+    from classificator.evaluation.d1_context_questions import AXES
+
+    variants = list(AXES) if axes else ["joint"]
+    questions = {v: compatibility_question(v) for v in variants}
     prior_dir, package_dir, output_dir = map(
         lambda p: Path(p).resolve(), (prior_dir, package_dir, output_dir)
     )
+    if axes and (baseline_dir is None or baseline_revision is None):
+        raise ValueError("Axes require a frozen baseline directory and explicit code revision")
     if output_dir.exists():
         raise FileExistsError(output_dir)
     protected = json.loads((prior_dir / "protected-inputs.json").read_text())
@@ -27,6 +36,16 @@ def prepare(prior_dir, package_dir, output_dir):
     if prior["kind"] != "usage-v1":
         raise ValueError("Require matched lexical usage experiment")
     protected.update({str(prior_dir / k): v for k, v in prior["inputs"].items()})
+    if axes:
+        baseline_dir = Path(baseline_dir).resolve()
+        protected.update({str(p): _sha256(p) for p in baseline_dir.rglob("*") if p.is_file()})
+        baseline = json.loads((baseline_dir / "protocol.json").read_text())
+        if not re.fullmatch(r"[0-9a-f]{7,40}", baseline_revision):
+            raise ValueError("Require explicit hexadecimal baseline revision")
+        if any(baseline.get(k) != prior[k] for k in ["model", "model_file_sha256", "runtime"]):
+            raise ValueError("Baseline model/runtime configuration differs")
+        if baseline["kind"] != "compatibility-v1":
+            raise ValueError("Require joint semantic baseline")
     _check_hashes(protected)
     vocabulary = []
     cohorts = {}
@@ -47,8 +66,18 @@ def prepare(prior_dir, package_dir, output_dir):
         sources = _input_hashes(vocab, package_dir)
         protected.update({k: v for k, v in sources.items() if k != str(vocab)})
         rows = compatibility_inputs(vocab, package_dir)
+        if axes:
+            saved = baseline_dir / "campaigns/all/semantic/records"
+            if {p.stem for p in saved.glob("*.json")} != {r["context_id"] for r in rows}:
+                raise ValueError("Baseline context grid differs")
+            for row in rows:
+                receipt = json.loads((saved / (row["context_id"] + ".json")).read_text())
+                if receipt["request"]["state"] != row["state"]:
+                    raise ValueError("Baseline evidence differs")
         budgets = []
-        question_bytes = len(json.dumps(QUESTION, ensure_ascii=True).encode())
+        question_bytes = max(
+            len(json.dumps(q, ensure_ascii=True).encode()) for q in questions.values()
+        )
         for row in rows:
             wid = str(row["word_id"])
             receipt_path = prior_dir / "campaigns" / cohorts[wid] / "A/records" / (wid + ".json")
@@ -79,9 +108,11 @@ def prepare(prior_dir, package_dir, output_dir):
                 )
             )
         (staged / "questions").mkdir()
-        (staged / "questions/semantic.json").write_text(
-            json.dumps(QUESTION, ensure_ascii=False, indent=2) + "\n"
-        )
+        for variant, question in questions.items():
+            name = variant if axes else "semantic"
+            (staged / "questions" / (name + ".json")).write_text(
+                json.dumps(question, ensure_ascii=False, indent=2) + "\n"
+            )
         _write_csv(staged / "context-budget.csv", list(budgets[0]), budgets)
         _check_hashes(protected)
         (staged / "protected-inputs.json").write_text(json.dumps(protected, indent=2) + "\n")
@@ -93,9 +124,9 @@ def prepare(prior_dir, package_dir, output_dir):
         ]
         protocol = dict(
             schema=1,
-            kind="compatibility-v1",
-            schedule=[["all", "semantic"]],
-            max_requests=len(rows),
+            kind="context-axes-v1" if axes else "compatibility-v1",
+            schedule=[["all", v] for v in variants] if axes else [["all", "semantic"]],
+            max_requests=len(rows) * len(variants),
             model=prior["model"],
             model_file=prior["model_file"],
             model_file_sha256=prior["model_file_sha256"],
@@ -111,6 +142,12 @@ def prepare(prior_dir, package_dir, output_dir):
             },
             implementation={str(p): _sha256(p) for p in code},
         )
+        if axes:
+            protocol.update(
+                baseline_run=str(baseline_dir),
+                baseline_revision=baseline_revision,
+                aggregation="any-incompatible-else-all-compatible-else-unclear",
+            )
         (staged / "protocol.json").write_text(
             json.dumps(protocol, indent=2, ensure_ascii=False) + "\n"
         )
@@ -122,8 +159,18 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ["prior", "package", "output"]:
         parser.add_argument(name, type=Path)
+    parser.add_argument("--axes", action="store_true")
+    parser.add_argument("--baseline", type=Path)
+    parser.add_argument("--baseline-revision")
     args = parser.parse_args()
-    result = prepare(args.prior, args.package, args.output)
+    result = prepare(
+        args.prior,
+        args.package,
+        args.output,
+        axes=args.axes,
+        baseline_dir=args.baseline,
+        baseline_revision=args.baseline_revision,
+    )
     print(
         "Frozen requests:", result["max_requests"], "context bound:", result["context_budget_max"]
     )

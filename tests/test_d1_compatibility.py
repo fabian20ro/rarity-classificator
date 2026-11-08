@@ -167,7 +167,8 @@ def test_report_joins_reference_only_after_collection_and_checks_receipts(tmp_pa
     assert not (tmp_path / "bad/report.json").exists()
 
 
-def test_prepare_freezes_all_contexts_and_fails_before_run_if_token_budget_exceeded(tmp_path):
+@pytest.mark.parametrize("axes", [False, True])
+def test_prepare_freezes_all_contexts_and_fails_before_run_if_token_budget_exceeded(tmp_path, axes):
     import importlib.util
     from pathlib import Path
     from classificator.evaluation.d1_usage import usage_inputs
@@ -211,13 +212,45 @@ def test_prepare_freezes_all_contexts_and_fails_before_run_if_token_budget_excee
             )
         )
     )
-    result = module.prepare(prior, pack, tmp_path / "run")
-    assert result["max_requests"] == 1
-    assert result["kind"] == "compatibility-v1"
+    baseline_dir = tmp_path / "baseline"
+    if axes:
+        (baseline_dir / "inputs/all").mkdir(parents=True)
+        copyfile(vocab, baseline_dir / "inputs/all/vocabulary.csv")
+        http = session()
+        http.post.return_value = response(native())
+        collect_compatibility_csv(
+            baseline_dir / "inputs/all/vocabulary.csv",
+            pack,
+            baseline_dir / "campaigns/all/semantic",
+            model="d1-3b",
+            http=http,
+        )
+        (baseline_dir / "protocol.json").write_text(
+            json.dumps(
+                dict(json.loads((prior / "protocol.json").read_text()), kind="compatibility-v1")
+            )
+        )
+    opts = dict(
+        axes=axes,
+        baseline_dir=baseline_dir if axes else None,
+        baseline_revision="abcdef0" if axes else None,
+    )
+    result = module.prepare(prior, pack, tmp_path / "run", **opts)
+    assert result["max_requests"] == (3 if axes else 1)
+    assert result["kind"] == ("context-axes-v1" if axes else "compatibility-v1")
     assert result["context_budget_max"] < 16384
+    if axes:
+        protocol_path = baseline_dir / "protocol.json"
+        original = protocol_path.read_text()
+        changed = json.loads(original)
+        changed["model"] = "different-model"
+        protocol_path.write_text(json.dumps(changed))
+        with pytest.raises(ValueError, match="Baseline.*configuration"):
+            module.prepare(prior, pack, tmp_path / "incomparable", **opts)
+        protocol_path.write_text(original)
     receipt.write_text(receipt.read_text().replace("120", "16000"))
     with pytest.raises(ValueError, match="budget"):
-        module.prepare(prior, pack, tmp_path / "too-large")
+        module.prepare(prior, pack, tmp_path / "too-large", **opts)
     assert not (tmp_path / "too-large").exists()
 
 

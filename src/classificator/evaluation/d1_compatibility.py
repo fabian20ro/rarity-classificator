@@ -9,6 +9,7 @@ from pathlib import Path
 from ..scoring.d1 import D1Scorer, _unique_object
 from .dataset import _read_csv, _write_csv, _sha256
 from .d1_usage import usage_inputs
+from .d1_context_questions import QUESTIONS
 
 LABELS = ("compatible", "incompatible", "unclear")
 QUESTION = {
@@ -35,6 +36,14 @@ QUESTION = {
         "unclear": "Informație insuficientă sau ambiguă: definiție/POS nespecificat în sensuri, context trunchiat ori sens imposibil de stabilit sigur.",
     },
 }
+
+
+def compatibility_question(variant="joint"):
+    if variant == "joint":
+        return QUESTION
+    if variant not in QUESTIONS:
+        raise ValueError("Unknown semantic variant")
+    return QUESTIONS[variant]
 
 
 def compatibility_inputs(vocabulary_csv, package_dir):
@@ -116,8 +125,9 @@ def _check_hashes(hashes):
 
 
 def collect_compatibility_csv(
-    vocabulary_csv, package_dir, output_dir, *, model, http=None, runtime=None
+    vocabulary_csv, package_dir, output_dir, *, model, http=None, runtime=None, variant="joint"
 ):
+    question = compatibility_question(variant)
     hashes = _input_hashes(vocabulary_csv, package_dir)
     rows = compatibility_inputs(vocabulary_csv, package_dir)
     out = Path(output_dir)
@@ -126,9 +136,11 @@ def collect_compatibility_csv(
         schema="semantic-choice-v1",
         inputs=hashes,
         model=model,
-        question=QUESTION,
+        question=question,
         runtime=runtime or {},
     )
+    if variant != "joint":
+        config["variant"] = variant
     manifest = out / "manifest.json"
     if manifest.exists():
         if json.loads(manifest.read_text()) != config:
@@ -150,7 +162,7 @@ def collect_compatibility_csv(
                 raise RuntimeError("Incomplete/failed checkpoint; explicit recovery required")
             if any(receipt.get(k) != v for k, v in row.items()) or (
                 receipt["request"]["state"] != row["state"]
-                or receipt["request"]["questions"] != dict(compatibility=QUESTION)
+                or receipt["request"]["questions"] != dict(compatibility=question)
             ):
                 raise ValueError("Changed checkpoint")
             predicted, probs = decode_compatibility(receipt["response"])
@@ -161,7 +173,7 @@ def collect_compatibility_csv(
             payload = dict(
                 model=identity["loaded_instances"][0]["id"],
                 state=row["state"],
-                questions=dict(compatibility=QUESTION),
+                questions=dict(compatibility=question),
             )
             receipt = dict(**row, request=payload, status="started", response="")
             _save(
@@ -194,8 +206,11 @@ def collect_compatibility_csv(
     return predictions
 
 
-def compare_compatibility_csv(vocabulary_csv, package_dir, campaign_dir, output_dir):
+def compare_compatibility_csv(
+    vocabulary_csv, package_dir, campaign_dir, output_dir, *, variant="joint"
+):
     """Offline receipt validation then audit agreement, never human rarity accuracy."""
+    question = compatibility_question(variant)
     pack, campaign, out = map(Path, (package_dir, campaign_dir, output_dir))
     hashes = _input_hashes(vocabulary_csv, pack)
     input_hashes = dict(hashes)
@@ -209,7 +224,11 @@ def compare_compatibility_csv(vocabulary_csv, package_dir, campaign_dir, output_
     if config["inputs"] != input_hashes:
         raise ValueError("Campaign input provenance differs")
     _check_hashes(config["inputs"])
-    if config["question"] != QUESTION or config["schema"] != "semantic-choice-v1":
+    if (
+        config.get("variant", "joint") != variant
+        or config["question"] != question
+        or config["schema"] != "semantic-choice-v1"
+    ):
         raise ValueError("Changed semantic protocol")
     projected = compatibility_inputs(vocabulary_csv, pack)
     expected = {r["context_id"] for r in projected}
@@ -245,7 +264,7 @@ def compare_compatibility_csv(vocabulary_csv, package_dir, campaign_dir, output_
         if (
             set(request) != {"model", "state", "questions"}
             or request["state"] != row["state"]
-            or request["questions"] != dict(compatibility=QUESTION)
+            or request["questions"] != dict(compatibility=question)
         ):
             raise ValueError("Receipt request differs from frozen inputs")
         predicted, probs = decode_compatibility(receipt["response"])
@@ -273,51 +292,16 @@ def compare_compatibility_csv(vocabulary_csv, package_dir, campaign_dir, output_
             )
         )
 
-    def metrics(rows):
-        matrix = {a: {b: 0 for b in LABELS} for a in LABELS}
-        for r in rows:
-            matrix[r["reference"]][r["prediction"]] += 1
-        n = len(rows)
-        correct = sum(matrix[k][k] for k in LABELS)
-        accepted = sum(matrix[k]["compatible"] for k in LABELS)
-        support = {k: sum(matrix[k].values()) for k in LABELS}
-        decisive = [r for r in rows if r["reference"] != "unclear" and r["prediction"] != "unclear"]
-        return dict(
-            n=n,
-            forms=len({r["word_id"] for r in rows}),
-            confusion=matrix,
-            support=support,
-            agreement=correct / n if n else None,
-            balanced_agreement=sum(matrix[k][k] / support[k] for k in LABELS if support[k])
-            / sum(bool(v) for v in support.values())
-            if n
-            else None,
-            abstentions=sum(matrix[k]["unclear"] for k in LABELS),
-            compatible_precision=matrix["compatible"]["compatible"] / accepted
-            if accepted
-            else None,
-            compatible_recall=matrix["compatible"]["compatible"] / support["compatible"]
-            if support["compatible"]
-            else None,
-            rejected_accepted=matrix["incompatible"]["compatible"],
-            unresolved_accepted=matrix["unclear"]["compatible"],
-            decisive_n=len(decisive),
-            decisive_agreement=sum(r["reference"] == r["prediction"] for r in decisive)
-            / len(decisive)
-            if decisive
-            else None,
-        )
-
     report = dict(
         schema="semantic-choice-audit-v1",
         reference="previous_assistant_audit_not_independent_human_gold",
-        all=metrics(output),
+        all=compatibility_metrics(output),
         cohorts={
-            c: metrics([r for r in output if r["cohort"] == c])
+            c: compatibility_metrics([r for r in output if r["cohort"] == c])
             for c in sorted(set(cohorts.values()))
         },
         strata={
-            name: metrics([r for r in output if r[name]])
+            name: compatibility_metrics([r for r in output if r[name]])
             for name in ["no_definitions", "incomplete_pos"]
         },
         constant_baselines={
@@ -331,3 +315,36 @@ def compare_compatibility_csv(vocabulary_csv, package_dir, campaign_dir, output_
     _write_csv(out / "comparison.csv", list(output[0]), output)
     _save(out / "report.json", report)
     return report
+
+
+def compatibility_metrics(rows):
+    matrix = {a: {b: 0 for b in LABELS} for a in LABELS}
+    for r in rows:
+        matrix[r["reference"]][r["prediction"]] += 1
+    n = len(rows)
+    correct = sum(matrix[k][k] for k in LABELS)
+    accepted = sum(matrix[k]["compatible"] for k in LABELS)
+    support = {k: sum(matrix[k].values()) for k in LABELS}
+    decisive = [r for r in rows if r["reference"] != "unclear" and r["prediction"] != "unclear"]
+    return dict(
+        n=n,
+        forms=len({r["word_id"] for r in rows}),
+        confusion=matrix,
+        support=support,
+        agreement=correct / n if n else None,
+        balanced_agreement=sum(matrix[k][k] / support[k] for k in LABELS if support[k])
+        / sum(bool(v) for v in support.values())
+        if n
+        else None,
+        abstentions=sum(matrix[k]["unclear"] for k in LABELS),
+        compatible_precision=matrix["compatible"]["compatible"] / accepted if accepted else None,
+        compatible_recall=matrix["compatible"]["compatible"] / support["compatible"]
+        if support["compatible"]
+        else None,
+        rejected_accepted=matrix["incompatible"]["compatible"],
+        unresolved_accepted=matrix["unclear"]["compatible"],
+        decisive_n=len(decisive),
+        decisive_agreement=sum(r["reference"] == r["prediction"] for r in decisive) / len(decisive)
+        if decisive
+        else None,
+    )

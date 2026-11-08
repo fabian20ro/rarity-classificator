@@ -1039,3 +1039,12 @@ explicit judgments with unclear on each axis. Freeze aggregation before inferenc
 retain deterministic numeric baseline, existing scores/counts and upload controls.
 No further annotation burden requested.321 sequential calls verified, ownedD1
 unloaded,403 protected inputs unchanged;1149tests+479subtests,78skipped.
+
+### Sequential spelling/POS/sense follow-up — 2026-11-08
+
+[Three-axis pilot](2026-11-08-d1-context-axes.md) completed963sequential calls on
+identical321contexts. Abstentions260→27, but eligible rejections2→101; eligible
+acceptances40→38. POS is the dominant failing axis. Both otel/steel witnesses
+remain accepted against hotel evidence. No automatic semantic veto/promotion.
+Next proposed: observed POS recognition followed by deterministic comparison,
+with original source/restrictions retained. No new human ratings, scores orDBchanges.
