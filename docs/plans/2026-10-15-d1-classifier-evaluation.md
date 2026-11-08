@@ -1058,3 +1058,16 @@ POS agreement57/129 on selected clear references; noun constant81/129 post-hoc.
 No promotion. Next proposed: dedicated Romanian POS tagger baseline, pinned isolated
 runtime, exact-token alignment and same references; no new human annotations.
 Morphology and same-occurrence POS/sense alignment remain unresolved. NoDBchanges.
+
+## 2026-11-09 — spaCy Romanian POS baseline, completed
+
+[Plan](2026-11-09-spacy-pos.md) / [report](../research/2026-11-09-spacy-pos.md).
+321 existing contexts, sequential CPU only; no LLM, new human evaluations, or DB.
+Direct selected POS agreement112/129 vs D157/129 (150:105/120 vs54;50:7/9 vs3).
+Fixed deterministic matcher plus historical D1 spelling/sense recovers26 eligible
+acceptances and loses2, but rejected-audit acceptances rise1→6. No promotion.
+Keep spaCy as an experimental POS baseline; next offline step binds individual
+occurrences/POS/morphology to local senses and restrictions, separating semantic
+eligibility from language/text quality. Audit labels remain evaluation-only.
+46 new TDD tests;1227 passed,78 skipped,479 subtests;1751 historical inputs intact,
+source/model hashes retained, final report replay identical. Human scores untouched.

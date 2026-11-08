@@ -626,3 +626,15 @@ counts. Report direct POSagreement, subset selection and same-occurrence alignme
 separately. Preserve morphology as notinferred; a category matcher cannot certify
 number/gender or resolve source-bounded sense gaps. Dedicated POSbaseline is an
 experiment to verify, not an assumed improvement.
+
+**[2026-11-09]** Better POS can expose hidden semantic false accepts. Romanian
+spaCy raised selected POS agreement57→112/129, but replacing only D1 POS increased
+rejected-audit acceptances1→6. Previously other/unclear masked D1 sense/quality
+errors (otel/oțel, foreign-language flanc, incoherent text). Keep direct POS and
+hybrid acceptance metrics separate; correct syntax cannot certify language,
+meaning or witness quality. Bind comparisons to context hashes, not only IDs.
+
+**[2026-11-09]** Inspect characters before interpreting escaped tool output.
+A rendered repr suggested literal backslash-n, but all181 affected contexts
+contained real newlines. Preserve original bytes and count/codepoint-check the
+suspected escape before planning normalization or explaining model behavior.

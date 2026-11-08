@@ -76,3 +76,11 @@ pe forme rare și fragmente incomplete.
 Leftovers: legarea POS-ului și sensului aceleiași apariții; gen/număr/tranzitivitate
 neinferate; grafie/diacritice (otel/oțel încă acceptat o dată); corpus trunchiat;
 referință selectată a asistentului, fără gold independent pe321. Scoruri/DB intacte.
+
+## Continuare executată2026-11-09
+
+Baseline-ul spaCy a fost implementat și rulat; recomandarea de instalare de mai
+sus este istorică. [Plan și rezultate](2026-11-09-spacy-pos.md): POS112/129 vs57/129
+D1, dar hibridul acceptă6 contexte respinse de audit vs1. Fără promovare semantică.
+Următorul pas: aliniere per ocurență cu sens/restricții și diagnostic separat de
+limbă/calitate, offline; nicio schimbare de scor sau DB.

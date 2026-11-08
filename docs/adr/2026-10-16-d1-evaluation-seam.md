@@ -298,3 +298,23 @@ The prior sense question still includes same-use POS/restrictions, but neither
 that answer nor category membership is independent validation. Audit POS labels
 are read after inference; only their unambiguous selected subset is suitable for
 a category-agreement diagnostic. No production veto, rarity or upload changes.
+
+### 2026-11-09: local POS observer is independent of the D1 transport
+
+`evaluation/spacy_pos.py` owns two CSV seams: contexts through an injected native
+POS tagger to durable token observations; saved observations plus the frozen D1
+comparison to paired reports. `SpacyTagger` is a small SDK adapter; spaCy imports
+and pinned environment/model checks stay in the offline experiment script.
+Production dependencies, scorer/upload interfaces and D1 transport are unchanged.
+
+Preserve exact context text and native token offsets/UPOS/tag/morph/dep/lemma.
+Multiple contradictory target observations or tokenization mismatch abstain;
+technical failure is durable and blocks implicit retry. Model/source/artifact
+hashes bind receipts. Comparison also requires the control report's source hashes:
+matching IDs cannot certify identical context text. Saved native observations are
+reprojected without inference for offline comparisons.
+
+Reuse existing category membership and axis aggregation. The result explicitly
+remains a hybrid with historical D1 spelling/sense, not spaCy semantic validation.
+Dependency pins are isolated in requirements/spacy-pos.txt, model revision/hash
+in the experiment protocol; no mandatory spaCy dependency in the application.

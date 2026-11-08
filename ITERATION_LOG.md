@@ -1930,3 +1930,31 @@ model inference, DB changes or human evaluations. Advice only; no experiment run
 - Independent native audit and byte-identical offline replay. No humanlabels/scores/
   counts changed. No promotion. Verified official spaCy Romanianmodel docs/card
   for proposed dedicatedPOSbaseline; no install/download/inference of that model.
+
+## 2026-11-09 — Romanian spaCy POS baseline
+
+- User request: TDD, identical contexts, compare D1 separately150/50; no new
+  evaluations, LLM calls or DB modifications. Used Matt Pocock TDD; planner review.
+- Added isolated spaCy3.7.5/ro_core_news_sm3.7.0 adapter, exact-offset native
+  token receipts, deterministic canonical POS mapping and replayable CSV reports.
+  Source/POS/score audit absent from model input.46 added tests,1227 passed,
+  78 skipped,479 subtests; offline guard and Ruff pass.
+-321 sequential CPU inferences,1751 historical inputs unchanged. Direct agreement
+ 112/129 vs D157/129;150105/120 vs54;50 7/9 vs3. Paired63 corrected/8 regressed.
+- Hybrid eligible accepts47→71, rejected-audit accepts1→6. Three incoherent
+  contexts, foreign-language flanc, both otel-as-steel witnesses accepted. No
+  promotion; POS is useful observation but cannot certify semantic eligibility.
+- Native failure/ambiguity handled separately;305 unique,11 repeated same,
+ 3 tokenization mismatch,2 multiple categories; AUX missing VerbForm adds one
+  unclear category.17 direct mismatches all uniquely aligned.
+- Review added red→green control source hash regression after inference; no
+  mapping change or repeated tagging. Original source snapshot matches frozen
+  SHA; final comparison.csv unchanged; offline replay byte-identical.
+- Surprise: current generic dependency resolution for old spaCy selected a CLI
+  combination missing click. Isolated functional pins typer0.9.4/click8.1.8/
+  weasel0.3.4 recorded. Model12MiB, env134MiB; no global installation.
+- Correction: initial planner interpretation of escaped tool display as literal
+  backslash-n was wrong. Character inspection:181 real newline contexts, zero
+  literal backslash-n. Corrected commentary/docs; inference preserved text bytes.
+- Next: offline per-occurrence POS/morphology→local senses/restrictions package,
+  separate language/quality diagnostics; audit evaluation-only, no word exceptions.
