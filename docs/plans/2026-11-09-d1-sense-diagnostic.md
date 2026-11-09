@@ -71,3 +71,12 @@ inventat. Grafie, limbă/nume proprii și calitate semantică rămân distincte.
 Leftovers: validare semantică a perechii,95 ocurențe fără definiții,34 forme fără
 contexte, referință neindependentă, acoperire redusă pe50, calibrare nevalidată.
 Nicio sarcină umană nouă. Experimentul D1 viitor nu este rulat în această etapă.
+
+## Continuare realizată — 2026-11-09
+
+[Pilotul individual ocurență–sens](2026-11-09-d1-sense-pairs.md):209 perechi,
+418 apeluri cu ambele ordini, selecție fără audit. Pe150 pierde9–10 acceptări
+eligibile pentru o greșeală eliminată; pe50 câștig/pierdere eligibilă1/1 și două
+greșeli eliminate. Una dintre confuziile otel/hotel persistă.21 perechi sensibile
+între ordini. Fără promovare; următorul pas recomandat este o comparație cu un
+evaluator alternativ pe perechile înghețate, nu alte praguri/prompturi D1.

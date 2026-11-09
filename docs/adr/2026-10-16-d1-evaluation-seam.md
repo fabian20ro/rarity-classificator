@@ -374,3 +374,25 @@ unclear probes evaluate retained eligible/rejected/unresolved references separat
 none modify rarity or upload contracts. Minimum top probability is a descriptive
 aggregate, not a joint posterior or calibrated correctness score. The CLI first
 revalidates historical runtime receipts offline and publishes all results atomically.
+
+### 2026-11-09: bounded pair verification shares the guarded runtime
+
+`evaluation/d1_sense_pairs.py` owns deterministic whole-context selection, native
+single-definition requests and paired CSV comparison. Reuse exact occurrences and
+all local sense projections; no POS filtering. The seed, per-cell cost cap and
+request ceiling are versioned policy, independent of audit/predictions. Every
+selected context retains all occurrences/senses; definitionless contexts abstain.
+
+Explicit normal/reverse variants are distinct request identities. Dictionary
+membership equality does not establish criterion order; validate ordered keys in
+frozen input and native receipts. Counterbalanced adjacent AB/BA requests reduce
+run-order confounding. Pair agreement is not semantic correctness or independent
+model corroboration. Per-occurrence any-supported aggregation precedes the existing
+conservative context aggregation; alternatives may contradict without vetoing a
+supported sense. Pair disagreement abstains in the separate consensus diagnostic.
+
+The existing runner retains exclusive lifecycle/RAM/transport ownership. Extend
+the existing verifier to both sense protocol kinds, with optional explicit Git
+revision validation for archived code and runner hashes. Never rewrite historical
+manifests to fit current code. Baseline receipts are revalidated before preparation
+and reporting. No application dependency, rarity, upload or DB interface changes.

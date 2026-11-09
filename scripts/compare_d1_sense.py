@@ -1,6 +1,9 @@
 """Verify frozen occurrence-sense run, resource receipts and offline comparisons."""
 
 import argparse
+import hashlib
+import re
+import subprocess
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -10,7 +13,7 @@ from classificator.evaluation.d1_compatibility import _check_hashes, _save
 from classificator.evaluation.d1_sense import sense_inputs, compare_sense_csv, QUESTION
 
 
-def compare(run_dir, output_dir):
+def compare(run_dir, output_dir, *, implementation_revision=None):
     run, out = map(lambda p: Path(p).resolve(), (run_dir, output_dir))
     if out.exists():
         raise FileExistsError(out)
@@ -21,7 +24,11 @@ def compare(run_dir, output_dir):
         return path.read_text()
 
     protocol = json.loads(read(run / "protocol.json"))
-    if protocol["kind"] != "occurrence-sense-v1" or protocol["schedule"] != [["all", "sense"]]:
+    paired = protocol["kind"] == "sense-pairs-v1"
+    arm = "pairs" if paired else "sense"
+    if protocol["kind"] not in {"occurrence-sense-v1", "sense-pairs-v1"} or protocol[
+        "schedule"
+    ] != [["all", arm]]:
         raise ValueError("Unexpected sense protocol")
     sources.update({str(run / k): v for k, v in protocol["inputs"].items()})
     protected = json.loads(read(run / "protected-inputs.json"))
@@ -29,37 +36,80 @@ def compare(run_dir, output_dir):
         {
             **sources,
             **protected,
-            **protocol["implementation"],
             protocol["model_file"]: protocol["model_file_sha256"],
         }
     )
-    projected, inputs = sense_inputs(protocol["package_dir"])
+    revision = None
+    if implementation_revision is None:
+        _check_hashes(protocol["implementation"])
+    else:
+        if not re.fullmatch(r"[0-9a-f]{7,40}", implementation_revision):
+            raise ValueError("Require explicit hexadecimal historical revision")
+        root = Path(__file__).resolve().parents[1]
+        revision = subprocess.check_output(
+            ["git", "rev-parse", "--verify", implementation_revision + "^{commit}"],
+            cwd=root,
+            text=True,
+        ).strip()
+        for filename, digest in protocol["implementation"].items():
+            relative = Path(filename).resolve().relative_to(root)
+            content = subprocess.check_output(
+                ["git", "show", revision + ":" + relative.as_posix()], cwd=root
+            )
+            if hashlib.sha256(content).hexdigest() != digest:
+                raise ValueError("Historical code differs from frozen implementation")
+    if paired:
+        from classificator.evaluation.d1_sense_pairs import pair_inputs, QUESTION as pair_question
+
+        projected, selected, inputs = pair_inputs(
+            protocol["package_dir"], policy=protocol["policy"]
+        )
+        grid = projected
+        question = pair_question
+        budget_key = "request_id"
+        record_key = "request_id"
+        occurrence_count = sum(r["occurrences"] for r in selected)
+        automatic = sum(r["occurrences"] for r in selected if not r["pair_calls"])
+        forms = len({r["word_id"] for r in selected})
+    else:
+        projected, inputs = sense_inputs(protocol["package_dir"])
+        grid = [r for r in projected if r["sense_map"]]
+        question = QUESTION
+        budget_key = "occurrence_id"
+        record_key = "record_id"
+        occurrence_count = len(projected)
+        automatic = len(projected) - len(grid)
+        forms = len({r["word_id"] for r in projected})
+    frozen = json.loads(read(run / "frozen-requests.json"))
     if (
-        projected != json.loads(read(run / "frozen-requests.json"))
-        or json.loads(read(run / "questions/sense.json")) != QUESTION
-        or len(projected) != protocol["occurrences"]
+        projected != frozen
+        or any(
+            list(a["question"]["criteria"]) != list(b["question"]["criteria"])
+            for a, b in zip(projected, frozen)
+        )
+        or json.loads(read(run / "questions" / (arm + ".json"))) != question
+        or occurrence_count != protocol["occurrences"]
     ):
         raise ValueError("Frozen sense projection differs")
-    budget_rows = _read_csv(run / "context-budget.csv", {"occurrence_id", "bound"})
-    budget = {r["occurrence_id"]: int(r["bound"]) for r in budget_rows}
-    grid = [r for r in projected if r["sense_map"]]
+    budget_rows = _read_csv(run / "context-budget.csv", {budget_key, "bound"})
+    budget = {r[budget_key]: int(r["bound"]) for r in budget_rows}
     if (
         len(grid) != protocol["max_requests"]
         or len(budget) != len(budget_rows)
-        or set(budget) != {r["occurrence_id"] for r in projected}
+        or set(budget) != {r[budget_key] for r in projected}
     ):
         raise ValueError("Context budget grid differs")
     load = json.loads(read(run / "load.json"))
     if any(load["load_config"][k] != v for k, v in protocol["runtime"].items()):
         raise ValueError("Loaded configuration differs")
-    campaign = run / "campaigns/all/sense"
+    campaign = run / "campaigns/all" / arm
     config = json.loads(read(campaign / "manifest.json"))
     runtime = config["runtime"]
     runner = Path(__file__).resolve().with_name("run_d1_score_experiment.py")
     if (
         runtime["load_config"] != protocol["runtime"]
         or runtime["protocol_sha256"] != _sha256(run / "protocol.json")
-        or runtime["runner_sha256"] != _sha256(runner)
+        or runtime["runner_sha256"] != protocol["implementation"][str(runner)]
         or runtime["model_file_sha256"] != protocol["model_file_sha256"]
         or not runtime["runtime_inventory"]
         or config["model"] != protocol["model"]
@@ -68,7 +118,7 @@ def compare(run_dir, output_dir):
     tokens = []
     identity = None
     for row in grid:
-        receipt = json.loads(read(campaign / "records" / (row["record_id"] + ".json")))
+        receipt = json.loads(read(campaign / "records" / (row[record_key] + ".json")))
         expected = dict(
             model=load["instance_id"],
             state=row["state"],
@@ -90,7 +140,7 @@ def compare(run_dir, output_dir):
         if (
             type(count) is not int
             or not 0 < count < protocol["runtime"]["context_length"]
-            or count > budget[row["occurrence_id"]]
+            or count > budget[row[budget_key]]
         ):
             raise ValueError("Context budget exceeded")
         tokens.append(count)
@@ -131,10 +181,11 @@ def compare(run_dir, output_dir):
     unloads = len(read(qwen).splitlines()) if qwen.exists() else 0
     verification = dict(
         status="PASS",
+        frozen_implementation_revision=revision,
         requests=len(grid),
-        occurrences=len(projected),
-        automatic_unclear=len(projected) - len(grid),
-        forms=len({r["word_id"] for r in projected}),
+        occurrences=occurrence_count,
+        automatic_unclear=automatic,
+        forms=forms,
         max_input_tokens=max(tokens),
         context_bound=protocol["context_budget_max"],
         sequential_nonoverlap=True,
@@ -153,7 +204,24 @@ def compare(run_dir, output_dir):
     out.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=out.parent, prefix=".sense-verified-") as temp:
         staged = Path(temp) / "result"
-        report = compare_sense_csv(protocol["package_dir"], campaign, baselines[0], staged)
+        if paired:
+            from classificator.evaluation.d1_sense_pairs import compare_pairs_csv
+
+            prior = Path(protocol["baseline_run"])
+            compare(
+                prior,
+                Path(temp) / "control-reverified",
+                implementation_revision=protocol["baseline_revision"],
+            )
+            report = compare_pairs_csv(
+                protocol["package_dir"],
+                prior / "campaigns/all/sense",
+                campaign,
+                baselines[0],
+                staged,
+            )
+        else:
+            report = compare_sense_csv(protocol["package_dir"], campaign, baselines[0], staged)
         _check_hashes({**sources, **protected})
         _save(staged / "verification.json", verification)
         staged.rename(out)
@@ -164,6 +232,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--implementation-revision")
     args = parser.parse_args()
-    result = compare(args.run, args.output)
+    result = compare(args.run, args.output, implementation_revision=args.implementation_revision)
     print(json.dumps(result["cohorts"], ensure_ascii=False, indent=2))

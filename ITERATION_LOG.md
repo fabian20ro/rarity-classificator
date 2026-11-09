@@ -2052,3 +2052,47 @@ Updated focused/global plans, ADR, research CSV/JSON, lessons. No promotion;
 next recommended experiment is fixed-answer individual occurrence–definition
 verification with deterministic bounded selection, not another fitted threshold.
 No push or PR requested; local semantic commit.
+
+## 2026-11-09 — bounded pairwise D1 semantic pilot
+
+User requested the next planned pilot. Used existing approved CSV/HTTP/report TDD
+seams and proactive planner review. Active checkout d1-score-v3-code, branch
+codex/d1-usage-evidence. No new human ratings, scores or DB modifications.
+
+Added d1_sense_pairs module and preparation CLI; extended existing resource runner
+and verifier rather than duplicating lifecycle/memory gates. Historical control
+verification uses explicit Git revision and every frozen code SHA; runtime runner
+hash is checked against archived code, not current file. Old manifests unchanged.
+Prompt receives exact occurrence, one definition and its parents/POS/restrictions;
+no audit, references, cohort or previous choices. Three labels, strict native
+probabilities/ties, durable receipts and failed-checkpoint blocking.
+
+Frozen hash-based whole-context sampling,60pairs/cell by cohort/candidate count:
+209pairs,53nativecontexts plus93 definitionless contexts.153occurrences in146contexts;
+150=32native+35automatic;50=21native+58automatic. Both criterion orders per pair,
+AB/BA105/104,418calls capped500. No synthetic negatives with unverified semantics.
+All senses/occurrences retained for selected contexts; zero-definition abstention.
+
+16 added tests;1314 passed,78 skipped,479 subtests; Ruff PASS. Regression for dict
+order drift (dict equality insufficient), whole-context repeated-occurrence cost,
+source completeness/no audit, historical runner hashes, zero HTTP without senses,
+any-supported aggregation, order disagreement→unclear, tie/foreign-label failures,
+resume and complete runtime verification. Planner review and independent source
+projection/count analysis found no remaining blockers.
+
+Actual418sequential calls in97.9s, max830tokens vs5456bound/16384context; RAM22.38GiB
+before/min15.76GiB at requests;Qwen unloaded2times under prior authorization.
+OwnedD1 unloaded;2383 protected inputs intact; resource proof PASS and offline
+replay byte-identical. Independent arithmetic/case review agrees.
+
+Result:150 Choice17eligible/1rejectedaccept→normal7/0,reverse8/0.50 Choice4/3→4/1,
+recoveringțărancă but losingtunet. Otel inoxidabil repaired; fontășiotel still hotel.
+Euro/funcționare/amnistie/caz/diorit/idiot lost; gentleman only recovered in reverse.
+21/209 pair labels differ; unclear20→1,3 hybridcontexts differ (gentleman/caftan/
+zirconiu), zero on50. No gold pair labels. Count gains from circular definitions
+or global quality audit do not certify sense correctness.
+
+Updated focused/global plans, ADR, report/artifacts and lessons. No promotion;
+recommend stopping successive D1 prompt tuning and one alternative GPT evaluator
+comparison on frozen pairs to separate model limits from task/data issues.
+No alternative model called, no new human work. Local semantic commit only.

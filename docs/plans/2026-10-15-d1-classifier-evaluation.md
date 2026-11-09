@@ -1136,3 +1136,30 @@ occurrence; selection by cohort/candidate count before inference, no audit-drive
 cherry-picking. Mechanical consistency controls remain distinct from gold labels.
 1298 passed,78 skipped,479 subtests;15 added tests, Ruff PASS. Byte-identical offline
 replay and independent paired-count verification; original sources intact.
+
+## 2026-11-09 — bounded occurrence–single-sense D1 pilot, completed
+
+[Plan](2026-11-09-d1-sense-pairs.md) /
+[report](../research/2026-11-09-d1-sense-pairs.md).209 pairs,418 sequential requests;
+normal/reverse criterion order, counterbalanced105/104. Whole-context selection,
+hash seed +60pairs/cell, no audit-driven selection.53 contexts with inference plus
+93 automatic definitionless contexts;150native32,50native21 (all contextual50).
+No new human ratings, rarity-score changes or DB operations.
+
+Choice→pairwise:150 eligible17→7/8 and rejected1→0;50 eligible4→4 (+1/-1),
+rejected3→1. Otel inoxidabil repaired, fontășiotel still assigned hotel meaning.
+Euro/funcționare/amnistie and others lost.21/209 pair disagreements; unclear20→1
+between orders,3 hybrid contexts differ. No gold per pair or promotion; consensus
+is not independent confirmation. Retain the conservative operational baseline.
+
+Stop successive D1 prompt tuning for semantic gating. Next suggested experiment:
+one alternative GPT evaluator on identical frozen pairs/evidence, existing transport
+adapted to semantic questions, sequential and no audit/ratings in input. Measure
+paired valid-context losses and rejected acceptances; alternative labels are not
+gold. No new human work. Definition gaps and witness-quality limits remain.
+
+16 added TDD tests;1314 passed,78 skipped,479 subtests; Ruff PASS. Runtime/input/code
+and criterion-order verification passed; historical control pinned to31dd296;
+offline replay identical, independent recomputation agrees.2383 protected inputs
+unchanged; max830tokens vs5456bound/16384context, RAM22.38GiB pre/min15.76GiB;
+Qwen unloaded2times, ownedD1 unloaded. No further model experiment in this iteration.

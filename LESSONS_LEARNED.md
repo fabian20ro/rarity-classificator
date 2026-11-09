@@ -665,3 +665,13 @@ with lower maxima/margins; different option sets are not directly calibrated
 confidence. Selected-POS mismatch also removed1/lost6, so inspect it without
 assuming a production veto. For exact serialized threshold boundaries, subtract
 Decimal(str(p)) values: binary .5-.4 can fall below .1 accidentally.
+
+**[2026-11-09]** Criterion order needs explicit identity and verification.
+Python dict equality and canonical sorted-key hashes ignore order; distinguish
+normal/reverse request IDs and check ordered keys in frozen payloads/receipts.
+In the209-pair D1 pilot,21 labels differed between orders (unclear20→1), despite
+adjacent counterbalanced AB/BA requests. Only3 hybrid contexts changed, so report
+pair and context levels separately. Without identical-order repetitions, do not
+attribute every difference solely to order. Pairwise definitions lost9–10 eligible
+acceptances on150 to remove1 rejected acceptance; finer prompts did not establish
+a reliable semantic gate, and one otel/steel→hotel mistake persisted.

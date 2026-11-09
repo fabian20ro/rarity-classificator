@@ -30,6 +30,7 @@ def main(out):
     numeric = protocol.get("kind") == "numeric-v1"
     axes = protocol.get("kind") == "context-axes-v1"
     observed = protocol.get("kind") == "observed-pos-v1"
+    pairs = protocol.get("kind") == "sense-pairs-v1"
     sense = protocol.get("kind") == "occurrence-sense-v1"
     semantic = protocol.get("kind") == "compatibility-v1" or axes or observed
 
@@ -169,7 +170,24 @@ def main(out):
             BaseWordRow(int(r["word_id"]), r["word"], r["type"])
             for r in _vocabulary(inputs / "vocabulary.csv")
         ]
-        if sense:
+        if pairs:
+            from classificator.evaluation.d1_sense_pairs import pair_inputs, QUESTION
+
+            rows, selected, _ = pair_inputs(protocol["package_dir"], policy=protocol["policy"])
+            frozen = json.loads((out / "frozen-requests.json").read_text())
+            if (
+                frozen != rows
+                or any(
+                    list(a["question"]["criteria"]) != list(b["question"]["criteria"])
+                    for a, b in zip(frozen, rows)
+                )
+                or protocol["schedule"] != [["all", "pairs"]]
+                or len(rows) != protocol["max_requests"]
+                or sum(r["occurrences"] for r in selected) != protocol["occurrences"]
+                or json.loads((out / "questions/pairs.json").read_text()) != QUESTION
+            ):
+                raise ValueError("Frozen pair requests/order differ")
+        elif sense:
             from classificator.evaluation.d1_sense import sense_inputs, QUESTION
 
             rows, _ = sense_inputs(protocol["package_dir"])
@@ -243,7 +261,18 @@ def main(out):
                 inputs = out / "inputs" / cohort
                 print(f"Start cohort={cohort} arm={arm}", flush=True)
                 question = json.loads((out / "questions" / f"{arm}.json").read_text())
-                if sense:
+                if pairs:
+                    from classificator.evaluation.d1_sense_pairs import collect_pairs_csv
+
+                    collect_pairs_csv(
+                        protocol["package_dir"],
+                        out / "campaigns" / cohort / arm,
+                        model=model,
+                        http=session,
+                        runtime=runtime,
+                        policy=protocol["policy"],
+                    )
+                elif sense:
                     from classificator.evaluation.d1_sense import collect_sense_csv
 
                     collect_sense_csv(
