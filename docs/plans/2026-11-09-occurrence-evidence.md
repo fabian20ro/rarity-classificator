@@ -83,3 +83,12 @@ Leftovers: dezambiguizare de sens; grafie otel/oțel; incoerență semantică;
 restricții dincolo de numărul explicit; detector de limbă nesigur pe fragmente;
 spaCy imperfect;93 ocurențe fără sensuri locale, audit selectat fără gold per axă.
 Scoruri, baseline de raritate, frecvențe și DB intacte.
+
+## Continuare implementată — 2026-11-09
+
+[Pilotul semantic pe ocurențe](2026-11-09-d1-occurrence-sense.md) a fost autorizat
+și rulat ulterior:240 cereri,95 abstinențe automate; comparație150/50. Câștig net
+pe150, regresie pe50 și mai multe acceptări greșite; fără promovare. Recomandarea
+anterioară de pilot este îndeplinită. Următorul pas: diagnostic offline al
+candidaților/distribuțiilor și al POS-ului sensului ales, apoi eventual verificare
+contrastivă per sens. Scoruri și DB intacte.

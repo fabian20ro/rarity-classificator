@@ -646,3 +646,13 @@ abstained on unresolved zirconiu. All21 explicit number checks matched, so bette
 restriction plumbing did not discriminate the mistakes. Preserve same-occurrence
 candidate senses, language and surface-quality signals separately; report paired
 useful acceptances lost, and never tune exception lists from audit reasons.
+
+**[2026-11-09]** A native Choice sense ID is a proposal, not semantic validation.
+The exact-occurrence pilot selected the sole hotel definition for both steel
+contexts of otel, and selected adjective senses for proper names Dorian/Roman.
+Conversely, tanc/semn/la received none_supported despite relevant supplied senses.
+Preserve parent definitions, all source candidates and an abstention option;
+report selected-sense POS versus observed POS separately from global permitted
+POS membership. Twenty-four of25 rejected eligible contexts had >5 candidates,
+but that stratum also gained useful acceptances: candidate-count effects are
+hypotheses, not grounds for post-hoc vetoes. Audit eligibility is not sense-ID gold.

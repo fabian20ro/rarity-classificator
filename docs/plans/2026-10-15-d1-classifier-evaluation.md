@@ -1089,3 +1089,28 @@ pilot should bind the exact occurrence to supplied candidate senses with none/
 unclear options and an independent quality result. Scores/baselines unchanged.
 33 added TDD tests;1260 passed,78 skipped,479 subtests;2089 historical inputs intact,
 frozen implementation verified and offline report replay identical.
+
+## 2026-11-09 — exact-occurrence D1 sense Choice, completed
+
+[Plan](2026-11-09-d1-occurrence-sense.md) /
+[report](../research/2026-11-09-d1-occurrence-sense.md). All local senses, exact
+occurrence spans, parent definitions and restrictions; no audit/ratings in input.
+240 sequential calls and95 deterministic abstentions across335 occurrences /
+321 contexts. No new human evaluations, rarity-score changes or DB operations.
+
+Hybrid150 eligible acceptances66→76 (+21/-11), rejected acceptances3→5 (+3/-1).
+Hybrid50 eligible5→4, rejected3→3. No promotion. Flanc repaired; otel/steel still
+mapped to hotel; proper names and incoherent text add false accepts. Tanc/semn/la
+show none_supported despite relevant definitions. Global POS membership does not
+certify the POS of the selected sense. No independent sense-ID gold exists.
+
+Next immediate step: offline distribution/candidate-count/margin and selected-POS
+mismatch diagnostic, paired150/50 costs, no post-hoc50 threshold. Future D1
+experiment: individual occurrence–sense verification with supported/contradicted/
+unclear, frozen protocol and consistency controls, compared with this Choice.
+Definition gaps remain95 occurrences (59 on50); do not conflate coverage with
+meaning accuracy. No new human ratings needed;50 is repeatedly inspected control.
+
+23 new tests;1283 passed,78 skipped,479 subtests; Ruff PASS.2034 protected inputs
+unchanged, offline report replay identical. Max6712 tokens, bound13435/context16384.
+RAM21.28GiB before load/min13.29GiB at calls; Qwen unloaded3 times; ownedD1 unloaded.

@@ -1983,3 +1983,40 @@ model inference, DB changes or human evaluations. Advice only; no experiment run
 - Next: retain evidence package; separate future same-occurrence semantic pilot,
   candidate/none/unclear plus independent quality result. No threshold tuning on
   these results, no new user annotation work. Scores and baseline unchanged.
+
+## 2026-11-09 — exact-occurrence D1 sense pilot
+
+Request: TDD; exact occurrence + candidate senses + unclear; sequential calls,
+no audit in prompt, compare150/50; no new human evaluations or DB modifications.
+Continued in isolated d1-score-v3-code checkout, codex/d1-usage-evidence.
+
+Implemented CSV collector/replayer with all local senses (no POS exclusion),
+source index/hash mapping, parent definitions, exact offsets, native dynamic
+Choice, none_supported/unclear, deterministic missing-sense abstention. Added
+frozen-request/budget preparation, existing guarded-runner branch and resource
+verifier.23 added tests; red/green at CSV/HTTP/report seams, plus repeated-occurrence
+regressions.1283 passed,78 skipped,479 subtests; Ruff PASS.
+
+Surprises caught before load: Python negative slicing accepted a negative offset;
+fixed bounds with regression. Candidate projection initially omitted definition
+parents; fixed with anaphoric-sense test. Independent planner review found runtime
+fixture passed config directly whereas runner records a metadata wrapper; fixed
+fixture first (red), verifier validates protocol/runner/weights/load metadata.
+
+Frozen240 calls/335 occurrences;95 no-definition abstentions (93 prior no-sense
+statuses +2 unaligned elefant). All321 contexts/166 forms retained. Actual240
+complete sequential calls, max6712 tokens vs13435bound/16384context, ~132seconds.
+RAM21.28GiB before load/min13.29GiB during calls. Qwen unloaded3times under earlier
+authorization, generator guard respected; ownedD1 unloaded;2034 protected inputs
+unchanged. Verification PASS and byte-identical offline report/comparison/replay.
+
+Independent arithmetic review: hybrid150 eligible66→76 (+21/-11), rejected3→5
+(+3/-1);50 eligible5→4 (țărancă), rejected3→3. Flanc repaired; otel still wrongly
+hotel; dorian/roman proper names and incoherent acoperire newly accepted. Tanc,
+semn/la reject despite candidates. No promotion; no gold sense-ID accuracy claim.
+Only21/79 contexts on50 have definitions/inference; report full and called strata.
+
+Updated focused/global plans, ADR, report with versioned CSV/protocol/resource
+proof. Next: offline candidate-count/margin/selected-sense-POS diagnostic, then
+separately authorized contrastive occurrence–single-sense experiment. Scores and
+DB unchanged; no new human tasks. Local commit only; no push/PR requested.

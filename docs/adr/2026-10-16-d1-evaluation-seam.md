@@ -334,3 +334,28 @@ invalid-response failures and offline replay follow the existing CSV boundary.
 No application dependency or scorer/upload changes. The comparator evaluates
 fixed acceptance-to-unclear ablations separately, never promotes previous rejected
 or unclear contexts, and joins audit labels only for metrics.
+
+### 2026-11-09: occurrence-specific semantic Choice
+
+`evaluation/d1_sense.py` consumes the hash-bound occurrence package and all local
+source senses, projecting only exact context/offset/before/text/after, observed
+POS/morphology and lexical candidate data. Parent definitions remain attached to
+individual senses. Structural candidate/excluded diagnostics cannot veto senses:
+the POS observer is imperfect. Audit/ratings/language/quality verdicts stay out.
+
+Dynamic Choice IDs S1..SN map to source sense indices/hashes outside the prompt.
+`none_supported` is a clear contextual meaning outside the supplied candidates;
+it is not proof of nonexistence in Romanian. `unclear` includes insufficient or
+ambiguous evidence and exact probability ties. No local senses means automatic
+unclear, with no model access. Durable native receipts retain probabilities;
+failed/started receipts block implicit retries, and successful replay is offline.
+
+The existing resource-guarded runner owns model lifecycle and sequential HTTP;
+preparation freezes dynamic requests and conservative context budgets. A separate
+verifier checks model/runtime/input/code hashes, usage budgets, nonoverlapping
+transfers, RAM gates and unload before publishing the offline report. Compare
+sense-only and fixed spelling/POS + new-sense hybrid on all existing contexts,
+plus called/uncalled strata. Context aggregation is ANY none_supported, otherwise
+ALL selected, otherwise unclear; this is a policy, not a reference annotation.
+No gold sense IDs exist; no sense-ID accuracy or semantic-quality certification.
+No rarity/scorer/upload interface or dependency changes; no DB operations.

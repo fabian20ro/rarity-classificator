@@ -30,6 +30,7 @@ def main(out):
     numeric = protocol.get("kind") == "numeric-v1"
     axes = protocol.get("kind") == "context-axes-v1"
     observed = protocol.get("kind") == "observed-pos-v1"
+    sense = protocol.get("kind") == "occurrence-sense-v1"
     semantic = protocol.get("kind") == "compatibility-v1" or axes or observed
 
     def sha(path):
@@ -168,7 +169,19 @@ def main(out):
             BaseWordRow(int(r["word_id"]), r["word"], r["type"])
             for r in _vocabulary(inputs / "vocabulary.csv")
         ]
-        if semantic:
+        if sense:
+            from classificator.evaluation.d1_sense import sense_inputs, QUESTION
+
+            rows, _ = sense_inputs(protocol["package_dir"])
+            if (
+                json.loads((out / "frozen-requests.json").read_text()) != rows
+                or protocol["schedule"] != [["all", "sense"]]
+                or len(rows) != protocol["occurrences"]
+                or sum(bool(r["sense_map"]) for r in rows) != protocol["max_requests"]
+                or json.loads((out / "questions/sense.json").read_text()) != QUESTION
+            ):
+                raise ValueError("Frozen sense requests differ from source projection")
+        elif semantic:
             from classificator.evaluation.d1_compatibility import (
                 compatibility_inputs,
                 compatibility_question,
@@ -230,7 +243,17 @@ def main(out):
                 inputs = out / "inputs" / cohort
                 print(f"Start cohort={cohort} arm={arm}", flush=True)
                 question = json.loads((out / "questions" / f"{arm}.json").read_text())
-                if semantic:
+                if sense:
+                    from classificator.evaluation.d1_sense import collect_sense_csv
+
+                    collect_sense_csv(
+                        protocol["package_dir"],
+                        out / "campaigns" / cohort / arm,
+                        model=model,
+                        http=session,
+                        runtime=runtime,
+                    )
+                elif semantic:
                     from classificator.evaluation.d1_compatibility import collect_compatibility_csv
 
                     collect_compatibility_csv(
