@@ -675,3 +675,17 @@ pair and context levels separately. Without identical-order repetitions, do not
 attribute every difference solely to order. Pairwise definitions lost9–10 eligible
 acceptances on150 to remove1 rejected acceptance; finer prompts did not establish
 a reliable semantic gate, and one otel/steel→hotel mistake persisted.
+
+**[2026-11-10]** Cross-model semantic gains can be hidden by existing pipeline vetoes.
+Luna supported19/23 and10/12 eligible contexts, but unchanged D1 spelling/spaCy POS
+reduced acceptance to14/4. Report the sense axis and final hybrid separately;
+zero rejected hybrid accepts does not imply zero semantic false accepts. Global
+witness-quality rejection (sexual) is not sense-ID gold. Correct context acceptance
+can also hide child-supported/parent-contradicted predictions (țărancă); inspect
+candidate consistency before treating alternative-model outputs as training labels.
+
+**[2026-11-10]** Replay should validate originals, not silently repair them: rebuild
+CSV projections in a temporary copy and compare before publication. Archive
+transport timeouts before explicit identical retries; thread/turn-start without a
+final answer proves only no answer observed, not absence of provider inference.
+Count all client attempts and verify their nonoverlap, including failed attempts.

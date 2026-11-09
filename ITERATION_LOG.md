@@ -2096,3 +2096,38 @@ Updated focused/global plans, ADR, report/artifacts and lessons. No promotion;
 recommend stopping successive D1 prompt tuning and one alternative GPT evaluator
 comparison on frozen pairs to separate model limits from task/data issues.
 No alternative model called, no new human work. Local semantic commit only.
+
+## 2026-11-10 — GPT Luna low, frozen209 occurrence–sense pairs
+
+User requested the same209 frozen pairs, sequential, without audit/ratings in prompt,
+new human evaluations or DB changes. Reused approved CSV/transport/report TDD seams,
+Matt Pocock TDD and OpenAI Docs; read-only planner review. Configured gpt-6-luna low
+through Codex0.167.0; native session events do not attest provider model identity.
+
+Extracted shared native JSONL parser, preserved rarity validator; added blinded
+semantic collector, read-only comparator and sequential/replay scripts.15 new tests:
+input/criterion order drift, audit leakage, duplicate rows, strict schema, fail/stop
+resume, native session reuse, tampered CSV/extra receipts, finite timestamps,
+multiple senses/occurrences and retained no-definition contexts.1329 passed,
+78 skipped,479 subtests; Ruff PASS. Comparator replays a copy so tampering cannot be
+silently repaired. Native process commands/results/intervals and archives verified.
+
+209 accepted pairs;210 client attempts. Attempt50 timed out180s with only thread/
+turn-start, no observed answer/tool or stderr. Archived raw attempt and explicit
+recovery decision; retried unchanged request, preserved49 completed receipts.
+No claim that provider inference never started or cancelled immediately. Sequential
+client intervals verified. Zero observed tool calls;2383 protected inputs unchanged;
+D1 historical proof and two byte-identical offline comparisons; no local models/DB.
+
+Native150 D1normal7eligible/0rejectedaccept→Luna14/1 (+8/-1, martor lost).
+Native504/1→4/0 (tunet gained,urni lost,secondotel fixed). Choice-list15017/1 still
+has better eligible recall. Sense-only Luna19/23 and10/12 eligible, but grafie/POS
+suppress5/6 valid contexts. Sexual is global-quality rejection, not demonstrated
+wrong semantic meaning. Țărancă supports circular and writer submeanings while
+contradicting explicit rural parents: aggregate success hides inconsistent logic.
+Pair agreement133/209 normal,152/209 reverse; no independent sense gold.
+
+Published comparison/provenance, updated focused/global plans and previous next-step
+pointer. No promotion. Next: offline fixed spelling/sense ablation with current POS,
+quality separated, compound/circular and parent-child consistency diagnostics; no
+new LLM, ratings or DB needed. Independent counts/review passed. Local commit only.

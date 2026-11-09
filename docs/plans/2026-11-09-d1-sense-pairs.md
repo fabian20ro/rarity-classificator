@@ -88,3 +88,8 @@ definiții circulare și redundante; POS/calitate/limbă/nume proprii necertific
 95 ocurențe fără definiții,34 forme inițiale fără contexte; audit neindependent,
 subset limitat pe150. Ordinea nu are replicări identice pentru izolarea completă
 a instabilității execuției. Scoruri și DB nemodificate.
+
+2026-11-10 update: alternative-model experiment completed; see
+[Luna plan](2026-11-10-luna-sense-pairs.md). Better recall than D1-pairs on150,
+both otel cases repaired, but no semantic authority established. Next is offline
+spelling/sense pipeline ablation and consistency diagnostics, not more prompt tuning.

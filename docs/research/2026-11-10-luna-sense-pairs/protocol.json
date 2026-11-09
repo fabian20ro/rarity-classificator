@@ -1,0 +1,38 @@
+{
+  "kind": "codex-sense-pairs-v1",
+  "model": "gpt-6-luna",
+  "effort": "low",
+  "max_requests": 209,
+  "source": "/Users/fabian/git/word-rarity-classifier/build/d1/sense-pairs-2026-11-09",
+  "d1_revision": "bf5ffbd",
+  "package": "/Users/fabian/git/word-rarity-classifier/build/d1/occurrence-evidence-2026-11-09/package",
+  "frozen": "/Users/fabian/git/word-rarity-classifier/build/d1/luna-sense-pairs-2026-11-10/frozen-requests.json",
+  "cli": "/opt/homebrew/Caskroom/codex/0.167.0/bin/codex",
+  "cli_version": "0.167.0",
+  "blind_cwd": "/private/tmp/wrc-luna-sense-2026-11-10",
+  "environment_allowlist": [
+    "HOME",
+    "PATH",
+    "TMPDIR",
+    "LANG",
+    "LC_ALL",
+    "USER",
+    "LOGNAME",
+    "SHELL"
+  ],
+  "inputs": {
+    "/Users/fabian/git/word-rarity-classifier/build/d1/luna-sense-pairs-2026-11-10/config.json": "191909347bc41345c0f7336731c20d4e2c1a550f2b83ca356b21170f96279446",
+    "/Users/fabian/git/word-rarity-classifier/build/d1/luna-sense-pairs-2026-11-10/prompt.txt": "31eb93ff9f3ddd9ecda4e2c35e117cbdc838e32f7d98e9592a025dccd7cedbb0",
+    "/Users/fabian/git/word-rarity-classifier/build/d1/luna-sense-pairs-2026-11-10/schema.json": "c04aa1d9e8f2852a7ba8905a81ecb33a5c68981e5bc9da72b44ad92aa9266a24",
+    "/Users/fabian/git/word-rarity-classifier/build/d1/luna-sense-pairs-2026-11-10/catalog.json": "8c655889ddeb6ab0df42de66c8b6a2f36da986b0eba28bf652d0b5fa66089c1a",
+    "/Users/fabian/git/word-rarity-classifier/build/d1/luna-sense-pairs-2026-11-10/frozen-requests.json": "e634cbc1a520accf3054fc9aeaf7825b31d66713acc76fe85720b09e86859970",
+    "/Users/fabian/git/word-rarity-classifier/build/d1/luna-sense-pairs-2026-11-10/protected-inputs.json": "eddb98ce3feaddb2ac04dddfdc8573cc1849179cfdb9a477457714edbff7618c",
+    "/opt/homebrew/Caskroom/codex/0.167.0/bin/codex": "030316ecfbb41f4e7946e584b0063ef333b7a36cd312ba349f2f6869e39b62cc"
+  },
+  "implementation": {
+    "/Users/fabian/git/word-rarity-classifier/build/d1/d1-score-v3-code/scripts/run_codex_sense_pairs.py": "ccd05133797ec4054984f95ebe978f4fd914734c9d985f8bb2761d5b76bc66fa",
+    "/Users/fabian/git/word-rarity-classifier/build/d1/d1-score-v3-code/src/classificator/evaluation/codex_sense_pairs.py": "3b5c893f7580f3b8165ccc927431359925bfa3d23eb61cb7738e1ec0dad08493",
+    "/Users/fabian/git/word-rarity-classifier/build/d1/d1-score-v3-code/src/classificator/evaluation/codex_judge.py": "f9ceeaac47d063badd22380bf7f8f4399c5a4ff20b162bb4de5eb5a22b3bc3a5"
+  },
+  "analysis": "All frozen pairs; native150/50 and automatic contexts separate; fixed aggregation, no tuning or promotion; audit is not independent per-sense gold"
+}

@@ -1163,3 +1163,27 @@ and criterion-order verification passed; historical control pinned to31dd296;
 offline replay identical, independent recomputation agrees.2383 protected inputs
 unchanged; max830tokens vs5456bound/16384context, RAM22.38GiB pre/min15.76GiB;
 Qwen unloaded2times, ownedD1 unloaded. No further model experiment in this iteration.
+
+## 2026-11-10 — GPT Luna low on frozen sense pairs, completed
+
+[Plan](2026-11-10-luna-sense-pairs.md) /
+[report](../research/2026-11-10-luna-sense-pairs.md).209 identical normal-order pairs,
+GPT Luna low through isolated Codex; sequential, no audit/ratings in model input.
+210 client attempts include one180s timeout without final answer and one explicit
+identical retry;209 native valid results, zero observed tools. No local-model loads,
+new human ratings, rarity changes or DB operations.2383 protected inputs intact.
+
+Native150: D1-pair normal7eligible/0rejectedaccept→Luna14/1 (+8/-1 eligible).
+Native50:4/1→4/0 (tunet gained,urni lost,remainingotel repaired). Choice-list15017/1
+still exceeds Luna eligible recall. Luna sense alone accepts19/23 and10/12 eligible;
+unchanged spelling/POS gates reduce to14/23 and4/12. Sexual is global witness-quality
+rejection, not demonstrated wrong sense. Țărancă child-supported/parent-contradicted
+judgments show correct aggregate acceptance can hide semantic inconsistency.
+
+No promotion or automatic use of Luna as gold. Next: frozen offline ablation,
+D1/Luna sense × current D1 spelling/exact-span deterministic spelling, POS fixed;
+separate paired gains/losses150/50, semantic compatibility and global quality.
+Add diagnostic for compound/circular candidates and parent–child contradictions;
+no automatic score changes. No new LLM or human evaluation required for this step.
+1329 tests passed,78 skipped,479 subtests; Ruff PASS. Full historical/native
+verification, byte-identical offline replay and independent arithmetic PASS.
