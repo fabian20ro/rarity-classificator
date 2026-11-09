@@ -1,0 +1,31 @@
+{
+  "schema": "sense-diagnostic-policy-v1",
+  "retained_precision_definition": "eligible retained / all retained, including unresolved references",
+  "context_minimum_definition": "minimum top-option probability among native occurrences; not a joint posterior",
+  "probability_below": 0.5,
+  "margin_below": 0.1,
+  "action": "hypothetical-compatible-to-unclear-only",
+  "promotion": "none",
+  "tuning": "none; fixed descriptive probes, not validated thresholds",
+  "probability_bins": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "margin_bins": [
+    0,
+    0.05,
+    0.1,
+    0.2,
+    1
+  ],
+  "candidate_bins": [
+    "0",
+    "1",
+    "2-5",
+    ">5"
+  ],
+  "sense_mass": "sum of candidate option probabilities, NOT probability of correct meaning"
+}

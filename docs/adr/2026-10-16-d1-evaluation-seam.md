@@ -359,3 +359,18 @@ plus called/uncalled strata. Context aggregation is ANY none_supported, otherwis
 ALL selected, otherwise unclear; this is a policy, not a reference annotation.
 No gold sense IDs exist; no sense-ID accuracy or semantic-quality certification.
 No rarity/scorer/upload interface or dependency changes; no DB operations.
+
+### 2026-11-09: saved-distribution diagnostics are not scorer policies
+
+`evaluation/d1_sense_diagnostic.py` replays the strict native sense comparison,
+then owns CSV diagnostics of per-occurrence probabilities and source-bound
+selected POS/number links. Reuse saved links by occurrence/index/hash; no new
+normalizer, inference or POS veto. Missing probabilities remain missing; native
+ties retain top-option probability separately from decoded unclear probability.
+Decimal subtraction preserves exact serialized margin boundaries.
+
+Context outcomes count a multi-occurrence witness once. Fixed acceptance-to-
+unclear probes evaluate retained eligible/rejected/unresolved references separately;
+none modify rarity or upload contracts. Minimum top probability is a descriptive
+aggregate, not a joint posterior or calibrated correctness score. The CLI first
+revalidates historical runtime receipts offline and publishes all results atomically.

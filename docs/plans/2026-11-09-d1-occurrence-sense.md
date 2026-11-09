@@ -80,3 +80,12 @@ Leftovers:95 ocurențe fără definiții (59 pe50),34 forme fără contexte; gra
 și nume proprii; calitate semantică; restricții necertificate; competiția între
 candidați; selecție/abstinență necalibrată; referință asistată neindependentă.
 Lotul50 este control raportat separat, nu holdout neatins. Nicio aplicare scoruri.
+
+## Continuare offline finalizată — 2026-11-09
+
+[Diagnosticul distribuțiilor/POS](2026-11-09-d1-sense-diagnostic.md) confirmă
+costuri mari:150 p<.5 pierde48 eligibile pentru4 acceptări respinse eliminate;
+marjă<.1 pierde18 pentru4. Pe50 pierde2 eligibile pentru1, respectiv0 greșeli
+eliminate. POS retrage dorian, dar pierde6 eligibile. Otel/hotel×2 rămâne acceptat
+prin toate probele. Fără prag nou/promovare; pasul offline de mai sus este încheiat.
+Următoarea ipoteză: verificare explicită individuală ocurență–definiție.

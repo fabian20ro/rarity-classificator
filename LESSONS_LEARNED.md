@@ -656,3 +656,12 @@ report selected-sense POS versus observed POS separately from global permitted
 POS membership. Twenty-four of25 rejected eligible contexts had >5 candidates,
 but that stratum also gained useful acceptances: candidate-count effects are
 hypotheses, not grounds for post-hoc vetoes. Audit eligibility is not sense-ID gold.
+
+**[2026-11-09]** A confidence cutoff can retain semantic mistakes while discarding
+valid multi-sense contexts. On saved sense Choice results, p<.5 removed4 rejected
+acceptances but lost48 eligible contexts on150; on50 it removed1/lost2. Both
+otel/steel→hotel mistakes survived p and margin probes. Candidate count correlates
+with lower maxima/margins; different option sets are not directly calibrated
+confidence. Selected-POS mismatch also removed1/lost6, so inspect it without
+assuming a production veto. For exact serialized threshold boundaries, subtract
+Decimal(str(p)) values: binary .5-.4 can fall below .1 accidentally.

@@ -2020,3 +2020,35 @@ Updated focused/global plans, ADR, report with versioned CSV/protocol/resource
 proof. Next: offline candidate-count/margin/selected-sense-POS diagnostic, then
 separately authorized contrastive occurrence–single-sense experiment. Scores and
 DB unchanged; no new human tasks. Local commit only; no push/PR requested.
+
+## 2026-11-09 — offline sense-distribution and selected-POS diagnostic
+
+User authorized next promised offline step; no new LLM/model load, human labels,
+DB changes or score updates. Active checkout d1-score-v3-code, branch
+codex/d1-usage-evidence. Read lessons; reused Matt Pocock TDD approved CSV/report
+seams and planner read-only review/recalculation.
+
+Added d1_sense_diagnostic CSV module + offline CLI. Strict native/source replay
+before diagnostics; selected sense index/hash linked to same-occurrence saved
+POS/number. Top/runner-up probabilities, decimal margin, decoded-choice probability,
+sense mass and fixed bins; missing values remain missing. Context minimum and
+any-POS-mismatch; fixed p<.5/margin<.1/POS/union abstention probes only on current
+hybrid-compatible, costs counted once per context. No threshold fitting/promotion.
+
+15 new tests;1298 passed,78 skipped,479 subtests; Ruff PASS. Red/green captured
+exact .5-.4 boundary misclassified by binary floating point; fixed Decimal
+subtraction, not an arbitrary epsilon. Regression checks empty/tied distributions,
+second-sense provenance, uncertain POS, repeated occurrences, failed source hashes,
+no HTTP, atomic no-overwrite, runtime proof and identical replay.
+
+Offline run/replay with network/DB guard:335 occurrences/240 native/95 automatic;
+321 contexts,166 forms.150 POS removes1 bad/loses6 good; p removes4/loses48;
+margin removes4/loses18.50 p removes1/loses2; margin removes0/loses2; POS unchanged.
+Union equals p only on these data. Independent recomputation matches. All replay
+CSVs/JSON/proof identical and original sources intact.16 selected-POS mismatches;
+7 affect accepted contexts. Otel/hotel×2 still passes all probes.
+
+Updated focused/global plans, ADR, research CSV/JSON, lessons. No promotion;
+next recommended experiment is fixed-answer individual occurrence–definition
+verification with deterministic bounded selection, not another fitted threshold.
+No push or PR requested; local semantic commit.

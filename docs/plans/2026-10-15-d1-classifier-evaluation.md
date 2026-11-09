@@ -1114,3 +1114,25 @@ meaning accuracy. No new human ratings needed;50 is repeatedly inspected control
 23 new tests;1283 passed,78 skipped,479 subtests; Ruff PASS.2034 protected inputs
 unchanged, offline report replay identical. Max6712 tokens, bound13435/context16384.
 RAM21.28GiB before load/min13.29GiB at calls; Qwen unloaded3 times; ownedD1 unloaded.
+
+## 2026-11-09 — saved sense distribution/POS diagnostic, completed
+
+[Plan](2026-11-09-d1-sense-diagnostic.md) /
+[report](../research/2026-11-09-d1-sense-diagnostic.md). Fully offline, existing
+240 native/95 automatic occurrences; strict source/runtime replay, no new LLM,
+human evaluation, rarity-score or DB changes. Fixed hypothetical acceptance-to-
+unclear probes, not fitted policies. Control is the unpromoted sense hybrid.
+
+150: POS removes1 rejected acceptance but loses6 eligible; p<.5 removes4 but
+loses48; margin<.1 removes4 but loses18.50: POS unchanged; p removes1/loses2;
+margin removes0/loses2. Union equals p in this dataset only. Otel/steel→hotel
+survives all probes (.521/.640 top probabilities).16 selected-sense POS mismatches,
+7 affect accepted contexts. More candidates associate with lower top probabilities
+and margins; no causal claim. No promotion or threshold search on50.
+
+Next: limited deterministic occurrence–single-sense verification pilot with three
+fixed answers, supported/contradicted/unclear, all senses retained per selected
+occurrence; selection by cohort/candidate count before inference, no audit-driven
+cherry-picking. Mechanical consistency controls remain distinct from gold labels.
+1298 passed,78 skipped,479 subtests;15 added tests, Ruff PASS. Byte-identical offline
+replay and independent paired-count verification; original sources intact.
