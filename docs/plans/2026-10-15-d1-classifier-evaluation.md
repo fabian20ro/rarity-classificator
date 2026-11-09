@@ -1071,3 +1071,21 @@ occurrences/POS/morphology to local senses and restrictions, separating semantic
 eligibility from language/text quality. Audit labels remain evaluation-only.
 46 new TDD tests;1227 passed,78 skipped,479 subtests;1751 historical inputs intact,
 source/model hashes retained, final report replay identical. Human scores untouched.
+
+## 2026-11-09 — occurrence-to-sense evidence and offline ablations, completed
+
+[Plan](2026-11-09-occurrence-evidence.md) /
+[report](../research/2026-11-09-occurrence-evidence.md). Reuse saved spaCy tokens;
+321 contexts,335 occurrences,2019 candidate/excluded/unclear sense links. Explicit
+number restrictions checked per sense (21 matches,0 mismatches); other constraints
+preserved, not certified. Local statistical language ID and surface-quality flags
+remain separate from meaning. No LLM, new human evaluations, or DB changes.
+
+Binding changes no acceptances. Language abstention removes flanc but loses
+versant/cioareci/implementa. Quality removes only an unresolved zirconiu acceptance.
+Combined150 eligible66→63, rejected3→2, unresolved4→3;50 unchanged5/3/0. No promotion
+or post-hoc threshold tuning. Keep the evidence package; next separate semantic
+pilot should bind the exact occurrence to supplied candidate senses with none/
+unclear options and an independent quality result. Scores/baselines unchanged.
+33 added TDD tests;1260 passed,78 skipped,479 subtests;2089 historical inputs intact,
+frozen implementation verified and offline report replay identical.

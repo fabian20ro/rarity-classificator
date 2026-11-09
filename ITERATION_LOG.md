@@ -1958,3 +1958,28 @@ model inference, DB changes or human evaluations. Advice only; no experiment run
   literal backslash-n. Corrected commentary/docs; inference preserved text bytes.
 - Next: offline per-occurrence POS/morphology→local senses/restrictions package,
   separate language/quality diagnostics; audit evaluation-only, no word exceptions.
+
+## 2026-11-09 — occurrence/sense links, language and surface-quality diagnostics
+
+- User request implemented with Matt Pocock TDD at existing CSV seams; planner and
+  independent verification. No new human evaluations, LLM/spaCy calls or DB.
+- Reused321 contexts;335 exact occurrences and2019 local sense links. Candidate
+  identity includes offsets and sense/lexical hashes. Per-sense POS and explicit
+  number only; raw grammar/relations preserved, semantic confirmation unclaimed.
+- Added isolated langid1.1.6/numpy1.26.4 adapter,97 languages;625 unique sequential
+  local classifications with durable receipts. Full/local text separated. Surface
+  diagnostics remain distinct from semantic coherence. No word-specific rules.
+- TDD33 new tests: restrictions, multiple occurrences, uncertainty, quality,
+  provenance, source/audit invariance, fail-fast/resume, paired comparison/replay.
+  Suite1260 passed,78 skipped,479 subtests; Ruff PASS.2089 protected inputs and
+  frozen implementation unchanged. Independent metrics/link/hash review passed.
+- Results: binding no changes;21 number matches,zero mismatches across9 senses.
+  Language removes bad flanc acceptance but loses eligible versant/cioareci/
+  implementa; quality removes one unresolved zirconiu acceptance. Combined150
+  eligible66→63,rejected3→2,unresolved4→3;50 unchanged5/3/0. No promotion.
+- Surprise flagged: a local language detector ranks some
+  Romanian fragments as Spanish/Slovenian/Italian; raw rank/score isn't calibrated
+  correctness. More precise POS/number links do not distinguish hotel vs steel.
+- Next: retain evidence package; separate future same-occurrence semantic pilot,
+  candidate/none/unclear plus independent quality result. No threshold tuning on
+  these results, no new user annotation work. Scores and baseline unchanged.

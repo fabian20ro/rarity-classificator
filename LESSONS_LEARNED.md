@@ -638,3 +638,11 @@ meaning or witness quality. Bind comparisons to context hashes, not only IDs.
 A rendered repr suggested literal backslash-n, but all181 affected contexts
 contained real newlines. Preserve original bytes and count/codepoint-check the
 suspected escape before planning normalization or explaining model behavior.
+
+**[2026-11-09]** Local language ID and structural links are evidence, not semantic
+certificates. langid on exact target segments removed the French flanc acceptance
+but also removed eligible Romanian versant/cioareci/implementa; quality flags only
+abstained on unresolved zirconiu. All21 explicit number checks matched, so better
+restriction plumbing did not discriminate the mistakes. Preserve same-occurrence
+candidate senses, language and surface-quality signals separately; report paired
+useful acceptances lost, and never tune exception lists from audit reasons.

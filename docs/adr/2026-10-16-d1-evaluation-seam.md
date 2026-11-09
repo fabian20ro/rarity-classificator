@@ -318,3 +318,19 @@ Reuse existing category membership and axis aggregation. The result explicitly
 remains a hybrid with historical D1 spelling/sense, not spaCy semantic validation.
 Dependency pins are isolated in requirements/spacy-pos.txt, model revision/hash
 in the experiment protocol; no mandatory spaCy dependency in the application.
+
+### 2026-11-09: occurrence evidence does not certify semantic identity
+
+A separate CSV module owns exact-offset occurrence-to-sense links and independent
+language/surface-quality observations. Reuse native spaCy receipts/projections;
+no new tagger or LLM execution. Each sense retains its own POS, explicit number
+restriction, source relation, grammar and hash. Never union restrictions across
+senses or infer hard constraints from paradigm notes. Candidate status is solely
+morphosyntactic; semantic_status and semantic_quality remain unverified.
+
+A pinned local langid SDK adapter receives only raw text; full-fragment and target
+segment classifications are distinct. Durable receipts, source/model/code hashes,
+invalid-response failures and offline replay follow the existing CSV boundary.
+No application dependency or scorer/upload changes. The comparator evaluates
+fixed acceptance-to-unclear ablations separately, never promotes previous rejected
+or unclear contexts, and joins audit labels only for metrics.
