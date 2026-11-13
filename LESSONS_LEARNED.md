@@ -689,3 +689,10 @@ CSV projections in a temporary copy and compare before publication. Archive
 transport timeouts before explicit identical retries; thread/turn-start without a
 final answer proves only no answer observed, not absence of provider inference.
 Count all client attempts and verify their nonoverlap, including failed attempts.
+
+**[2026-11-14]** Exact-span selection conditions the spelling experiment. Every
+one of the 153 selected spans already contains the target spelling. Replacing the
+D1 spelling judgment measures the effect of removing its veto on these witnesses.
+On 50 it recovered four eligible contexts with Luna but admitted a rejected medical
+list and an unresolved product title. Report witness quality and lookup coverage
+before extrapolating spelling results to the inventory.

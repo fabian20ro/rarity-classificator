@@ -2131,3 +2131,14 @@ Published comparison/provenance, updated focused/global plans and previous next-
 pointer. No promotion. Next: offline fixed spelling/sense ablation with current POS,
 quality separated, compound/circular and parent-child consistency diagnostics; no
 new LLM, ratings or DB needed. Independent counts/review passed. Local commit only.
+
+## 2026-11-14 · Offline spelling and sense simulation
+
+TDD at the saved CSV → comparison/report boundary, 13 new cases. Bound inputs to
+the prior replay, verified all frozen spans, retained definitionless occurrences,
+and reproduced both saved controls. Exact spelling recovered eligible contexts on
+150/50 by +2/+1 with D1 senses and +3/+4 with Luna. Luna added one rejected and
+one unresolved context on 50. No previous acceptances lost. Updated plans and
+published per-context CSV and matrices. Independent arithmetic matched all 584
+predictions, replay byte-identical. Offline suite passed with 1342 tests, 78
+skipped and 479 subtests. Used existing evidence only, zero model calls or DB writes.

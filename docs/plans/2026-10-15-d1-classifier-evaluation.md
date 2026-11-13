@@ -1187,3 +1187,16 @@ Add diagnostic for compound/circular candidates and parent–child contradiction
 no automatic score changes. No new LLM or human evaluation required for this step.
 1329 tests passed,78 skipped,479 subtests; Ruff PASS. Full historical/native
 verification, byte-identical offline replay and independent arithmetic PASS.
+
+## 2026-11-14 · Offline spelling ablation completed
+
+The four saved-prediction combinations use identical spaCy POS on 146 selected
+contexts. Exact spelling passed every frozen occurrence. With D1 senses, switching
+spelling recovers 2 eligible contexts on 150 and 1 on 50. With Luna it recovers
+3 and 4 respectively. Luna also admits one rejected medical list and one unresolved
+product title on 50. There are no lost eligible acceptances. Existing D1 still
+accepts one steel example as hotel. All 93 definitionless contexts remain outside
+the accepted set. The existing surface-quality flags miss all three rejected or unresolved Luna acceptances.
+Next experiment tests corroboration of the same form and sense by a second document,
+using saved predictions. Measure eligible losses and single-document coverage.
+[Results, reproduction and updated plan](2026-11-10-luna-sense-pairs.md#2026-11-14--simularea-grafiei-pe-loturile-15050).

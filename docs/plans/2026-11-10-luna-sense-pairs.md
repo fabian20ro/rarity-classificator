@@ -73,3 +73,75 @@ fără definiții;34 forme inițiale fără contexte; grafie/POS care blochează
 valide; interpretări figurate; calitate/limbă; inconsistențe lexicale. Consensul
 între modele nu rezolvă automat aceste limite. Nu folosim Luna drept profesor D1
 fără verificări suplimentare și nu extindem încă rularea la inventarul complet.
+
+## 2026-11-14 · Simularea grafiei pe loturile 150/50
+
+Am încrucișat grafia D1 și verificarea formei exacte cu sensurile deja salvate
+din D1 (ordinea normală a criteriilor) și Luna. Toate cele patru variante folosesc
+același POS spaCy și aceeași regulă de agregare. Cele două variante cu grafia D1
+reproduc predicțiile înghețate pe toate cele 146 de contexte. Experimentul a folosit
+exclusiv fișiere locale, cu rețeaua și conexiunile la DB blocate.
+
+Verificarea exactă compară forma cu textul la fiecare interval salvat și verifică
+marginile cuvântului. Păstrează majusculele, diacriticele și punctele de cod Unicode.
+Toate cele 153 de ocurențe au trecut. Selecția inițială cerea deja prezența formei
+exacte. Rezultatul măsoară efectul înlocuirii filtrului de grafie pe această selecție.
+Cazurile în care o grafie atestată desemnează alt cuvânt depind în continuare de sens.
+
+În tabel, săgeata arată trecerea de la grafia D1 la verificarea exactă. Referința
+este auditul contextual existent. Unitatea este contextul. Pe 150 există 32 de
+contexte cu sensuri evaluate (23 eligibile, 6 respinse, 3 neclare), iar pe 50 sunt
+21 (12 eligibile, 6 respinse, 3 neclare). Ele acoperă 23 și respectiv 11 forme.
+
+| Lot | Sens | Eligibile acceptate | Respinse acceptate | Neclare acceptate |
+|---|---|---:|---:|---:|
+| 150 | D1 | 7 → 9 | 0 → 0 | 1 → 1 |
+| 150 | Luna | 14 → 17 | 1 → 1 | 0 → 0 |
+| 50 | D1 | 4 → 5 | 1 → 1 | 0 → 0 |
+| 50 | Luna | 4 → 8 | 0 → 1 | 0 → 1 |
+
+Nicio acceptare anterioară pierdută. Pe 150, ambele modele recuperează câte un
+context pentru *repartizat* și *zonal*. Luna recuperează și *chimir*. D1 păstrează
+acceptarea neclară *zirconiu* (piatră de bijuterie versus definiția metalului).
+Luna păstrează *sexual*, respins în audit pentru calitatea traducerii.
+
+Pe 50, D1 recuperează *urni* și păstrează eroarea *otel* în pasajul despre fontă
+și oțel. Luna recuperează *tunet*, *lemn ceruit* și două contexte *polei*. Adaugă
+o acceptare respinsă (*rănire*, listă medicală incoerentă) și una neclară (alt
+*ceruit*, titlu eliptic de produs). Ambele utilizări *otel* cu sensul de oțel sunt
+respinse de Luna. În total rămân blocate de POS două contexte eligibile pe fiecare
+lot dintre cele acceptate semantic de Luna.
+
+Lotul complet include și 35/58 contexte fără definiții. Niciunul nu este acceptat
+în vreo variantă. În aceste contexte deciziile finale neclare cresc de la 6 la 22
+pe 150 și de la 9 la 41 pe 50, deoarece dispare o parte dintre respingerile pe
+grafie. Toate cele 209 perechi sunt reprezentate în cele 146 de rânduri de rezultat.
+
+**Decizie.** Păstrăm forma exactă drept verificare mecanică a grafiei în experimente.
+Pentru promovarea automată a contextelor, costul observat pe 50 justifică un test
+suplimentar. Indicatorii locali de suprafață sunt deja goi pentru *sexual*, *rănire*
+și titlul *ceruit*, deci simpla lor activare ar păstra aceste acceptări.
+Următorul pas recomandat este să simulăm cerința unei a doua atestări în alt
+document pentru aceeași formă și același sens, folosind perechile și identificatorii
+documentelor deja salvați. Numărăm câte acceptări respinse sau neclare elimină
+și câte contexte eligibile devin neclare din lipsa unui al doilea document.
+Raportăm separat formele cu un singur document disponibil, mai ales pe lotul 150
+unde selecția a fost limitată. Rămâne deschis diagnosticul contradicțiilor între
+definiții, inclusiv *țărancă*.
+
+[Decizii pe context](../research/2026-11-14-spelling-ablation/comparison.csv) ·
+[Matrice, tranziții, numitori și hashuri](../research/2026-11-14-spelling-ablation/report.json)
+
+Reproducere din checkout, în mediul Python al proiectului, cu o destinație nouă:
+
+```sh
+PYTHONPATH=../pr85-86-review-2026-11-04/offline-guard:src python -m classificator.evaluation.spelling_ablation \
+  docs/research/2026-11-10-luna-sense-pairs \
+  ../usage-evidence-2026-11-08/package/contexts.csv \
+  docs/research/2026-11-09-spacy-pos/comparison.csv \
+  /tmp/spelling-ablation-replay
+```
+
+13 teste noi. Suita offline a trecut cu 1.342 teste, 78 omise și 479 subteste.
+O a doua rulare a reprodus identic CSV-ul și raportul JSON. Recalculul independent
+a confirmat toate cele 584 de predicții pe context.

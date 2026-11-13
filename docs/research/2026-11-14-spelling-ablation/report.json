@@ -1,0 +1,1015 @@
+{
+  "schema": "spelling-ablation-v1",
+  "cohorts": {
+    "150": {
+      "all": {
+        "d1_sense": {
+          "d1_spelling": {
+            "n": 67,
+            "forms": 41,
+            "confusion": {
+              "compatible": {
+                "compatible": 7,
+                "incompatible": 15,
+                "unclear": 1
+              },
+              "incompatible": {
+                "compatible": 0,
+                "incompatible": 21,
+                "unclear": 1
+              },
+              "unclear": {
+                "compatible": 1,
+                "incompatible": 14,
+                "unclear": 7
+              }
+            },
+            "support": {
+              "compatible": 23,
+              "incompatible": 22,
+              "unclear": 22
+            },
+            "agreement": 0.5223880597014925,
+            "balanced_agreement": 0.525691699604743,
+            "abstentions": 9,
+            "compatible_precision": 0.875,
+            "compatible_recall": 0.30434782608695654,
+            "rejected_accepted": 0,
+            "unresolved_accepted": 1,
+            "decisive_n": 43,
+            "decisive_agreement": 0.6511627906976745
+          },
+          "exact_spelling": {
+            "n": 67,
+            "forms": 41,
+            "confusion": {
+              "compatible": {
+                "compatible": 9,
+                "incompatible": 12,
+                "unclear": 2
+              },
+              "incompatible": {
+                "compatible": 0,
+                "incompatible": 13,
+                "unclear": 9
+              },
+              "unclear": {
+                "compatible": 1,
+                "incompatible": 3,
+                "unclear": 18
+              }
+            },
+            "support": {
+              "compatible": 23,
+              "incompatible": 22,
+              "unclear": 22
+            },
+            "agreement": 0.5970149253731343,
+            "balanced_agreement": 0.6001317523056654,
+            "abstentions": 29,
+            "compatible_precision": 0.9,
+            "compatible_recall": 0.391304347826087,
+            "rejected_accepted": 0,
+            "unresolved_accepted": 1,
+            "decisive_n": 34,
+            "decisive_agreement": 0.6470588235294118
+          },
+          "gained": {
+            "compatible": 2,
+            "incompatible": 0,
+            "unclear": 0
+          },
+          "lost": {
+            "compatible": 0,
+            "incompatible": 0,
+            "unclear": 0
+          }
+        },
+        "luna_sense": {
+          "d1_spelling": {
+            "n": 67,
+            "forms": 41,
+            "confusion": {
+              "compatible": {
+                "compatible": 14,
+                "incompatible": 9,
+                "unclear": 0
+              },
+              "incompatible": {
+                "compatible": 1,
+                "incompatible": 20,
+                "unclear": 1
+              },
+              "unclear": {
+                "compatible": 0,
+                "incompatible": 17,
+                "unclear": 5
+              }
+            },
+            "support": {
+              "compatible": 23,
+              "incompatible": 22,
+              "unclear": 22
+            },
+            "agreement": 0.582089552238806,
+            "balanced_agreement": 0.5816864295125165,
+            "abstentions": 6,
+            "compatible_precision": 0.9333333333333333,
+            "compatible_recall": 0.6086956521739131,
+            "rejected_accepted": 1,
+            "unresolved_accepted": 0,
+            "decisive_n": 44,
+            "decisive_agreement": 0.7727272727272727
+          },
+          "exact_spelling": {
+            "n": 67,
+            "forms": 41,
+            "confusion": {
+              "compatible": {
+                "compatible": 17,
+                "incompatible": 6,
+                "unclear": 0
+              },
+              "incompatible": {
+                "compatible": 1,
+                "incompatible": 14,
+                "unclear": 7
+              },
+              "unclear": {
+                "compatible": 0,
+                "incompatible": 6,
+                "unclear": 16
+              }
+            },
+            "support": {
+              "compatible": 23,
+              "incompatible": 22,
+              "unclear": 22
+            },
+            "agreement": 0.7014925373134329,
+            "balanced_agreement": 0.7009222661396576,
+            "abstentions": 23,
+            "compatible_precision": 0.9444444444444444,
+            "compatible_recall": 0.7391304347826086,
+            "rejected_accepted": 1,
+            "unresolved_accepted": 0,
+            "decisive_n": 38,
+            "decisive_agreement": 0.8157894736842105
+          },
+          "gained": {
+            "compatible": 3,
+            "incompatible": 0,
+            "unclear": 0
+          },
+          "lost": {
+            "compatible": 0,
+            "incompatible": 0,
+            "unclear": 0
+          }
+        }
+      },
+      "with_senses": {
+        "d1_sense": {
+          "d1_spelling": {
+            "n": 32,
+            "forms": 23,
+            "confusion": {
+              "compatible": {
+                "compatible": 7,
+                "incompatible": 15,
+                "unclear": 1
+              },
+              "incompatible": {
+                "compatible": 0,
+                "incompatible": 6,
+                "unclear": 0
+              },
+              "unclear": {
+                "compatible": 1,
+                "incompatible": 0,
+                "unclear": 2
+              }
+            },
+            "support": {
+              "compatible": 23,
+              "incompatible": 6,
+              "unclear": 3
+            },
+            "agreement": 0.46875,
+            "balanced_agreement": 0.6570048309178743,
+            "abstentions": 3,
+            "compatible_precision": 0.875,
+            "compatible_recall": 0.30434782608695654,
+            "rejected_accepted": 0,
+            "unresolved_accepted": 1,
+            "decisive_n": 28,
+            "decisive_agreement": 0.4642857142857143
+          },
+          "exact_spelling": {
+            "n": 32,
+            "forms": 23,
+            "confusion": {
+              "compatible": {
+                "compatible": 9,
+                "incompatible": 12,
+                "unclear": 2
+              },
+              "incompatible": {
+                "compatible": 0,
+                "incompatible": 3,
+                "unclear": 3
+              },
+              "unclear": {
+                "compatible": 1,
+                "incompatible": 0,
+                "unclear": 2
+              }
+            },
+            "support": {
+              "compatible": 23,
+              "incompatible": 6,
+              "unclear": 3
+            },
+            "agreement": 0.4375,
+            "balanced_agreement": 0.5193236714975845,
+            "abstentions": 7,
+            "compatible_precision": 0.9,
+            "compatible_recall": 0.391304347826087,
+            "rejected_accepted": 0,
+            "unresolved_accepted": 1,
+            "decisive_n": 24,
+            "decisive_agreement": 0.5
+          },
+          "gained": {
+            "compatible": 2,
+            "incompatible": 0,
+            "unclear": 0
+          },
+          "lost": {
+            "compatible": 0,
+            "incompatible": 0,
+            "unclear": 0
+          }
+        },
+        "luna_sense": {
+          "d1_spelling": {
+            "n": 32,
+            "forms": 23,
+            "confusion": {
+              "compatible": {
+                "compatible": 14,
+                "incompatible": 9,
+                "unclear": 0
+              },
+              "incompatible": {
+                "compatible": 1,
+                "incompatible": 5,
+                "unclear": 0
+              },
+              "unclear": {
+                "compatible": 0,
+                "incompatible": 3,
+                "unclear": 0
+              }
+            },
+            "support": {
+              "compatible": 23,
+              "incompatible": 6,
+              "unclear": 3
+            },
+            "agreement": 0.59375,
+            "balanced_agreement": 0.48067632850241554,
+            "abstentions": 0,
+            "compatible_precision": 0.9333333333333333,
+            "compatible_recall": 0.6086956521739131,
+            "rejected_accepted": 1,
+            "unresolved_accepted": 0,
+            "decisive_n": 29,
+            "decisive_agreement": 0.6551724137931034
+          },
+          "exact_spelling": {
+            "n": 32,
+            "forms": 23,
+            "confusion": {
+              "compatible": {
+                "compatible": 17,
+                "incompatible": 6,
+                "unclear": 0
+              },
+              "incompatible": {
+                "compatible": 1,
+                "incompatible": 4,
+                "unclear": 1
+              },
+              "unclear": {
+                "compatible": 0,
+                "incompatible": 3,
+                "unclear": 0
+              }
+            },
+            "support": {
+              "compatible": 23,
+              "incompatible": 6,
+              "unclear": 3
+            },
+            "agreement": 0.65625,
+            "balanced_agreement": 0.46859903381642515,
+            "abstentions": 1,
+            "compatible_precision": 0.9444444444444444,
+            "compatible_recall": 0.7391304347826086,
+            "rejected_accepted": 1,
+            "unresolved_accepted": 0,
+            "decisive_n": 28,
+            "decisive_agreement": 0.75
+          },
+          "gained": {
+            "compatible": 3,
+            "incompatible": 0,
+            "unclear": 0
+          },
+          "lost": {
+            "compatible": 0,
+            "incompatible": 0,
+            "unclear": 0
+          }
+        }
+      },
+      "without_senses": {
+        "d1_sense": {
+          "d1_spelling": {
+            "n": 35,
+            "forms": 18,
+            "confusion": {
+              "compatible": {
+                "compatible": 0,
+                "incompatible": 0,
+                "unclear": 0
+              },
+              "incompatible": {
+                "compatible": 0,
+                "incompatible": 15,
+                "unclear": 1
+              },
+              "unclear": {
+                "compatible": 0,
+                "incompatible": 14,
+                "unclear": 5
+              }
+            },
+            "support": {
+              "compatible": 0,
+              "incompatible": 16,
+              "unclear": 19
+            },
+            "agreement": 0.5714285714285714,
+            "balanced_agreement": 0.600328947368421,
+            "abstentions": 6,
+            "compatible_precision": null,
+            "compatible_recall": null,
+            "rejected_accepted": 0,
+            "unresolved_accepted": 0,
+            "decisive_n": 15,
+            "decisive_agreement": 1.0
+          },
+          "exact_spelling": {
+            "n": 35,
+            "forms": 18,
+            "confusion": {
+              "compatible": {
+                "compatible": 0,
+                "incompatible": 0,
+                "unclear": 0
+              },
+              "incompatible": {
+                "compatible": 0,
+                "incompatible": 10,
+                "unclear": 6
+              },
+              "unclear": {
+                "compatible": 0,
+                "incompatible": 3,
+                "unclear": 16
+              }
+            },
+            "support": {
+              "compatible": 0,
+              "incompatible": 16,
+              "unclear": 19
+            },
+            "agreement": 0.7428571428571429,
+            "balanced_agreement": 0.7335526315789473,
+            "abstentions": 22,
+            "compatible_precision": null,
+            "compatible_recall": null,
+            "rejected_accepted": 0,
+            "unresolved_accepted": 0,
+            "decisive_n": 10,
+            "decisive_agreement": 1.0
+          },
+          "gained": {
+            "compatible": 0,
+            "incompatible": 0,
+            "unclear": 0
+          },
+          "lost": {
+            "compatible": 0,
+            "incompatible": 0,
+            "unclear": 0
+          }
+        },
+        "luna_sense": {
+          "d1_spelling": {
+            "n": 35,
+            "forms": 18,
+            "confusion": {
+              "compatible": {
+                "compatible": 0,
+                "incompatible": 0,
+                "unclear": 0
+              },
+              "incompatible": {
+                "compatible": 0,
+                "incompatible": 15,
+                "unclear": 1
+              },
+              "unclear": {
+                "compatible": 0,
+                "incompatible": 14,
+                "unclear": 5
+              }
+            },
+            "support": {
+              "compatible": 0,
+              "incompatible": 16,
+              "unclear": 19
+            },
+            "agreement": 0.5714285714285714,
+            "balanced_agreement": 0.600328947368421,
+            "abstentions": 6,
+            "compatible_precision": null,
+            "compatible_recall": null,
+            "rejected_accepted": 0,
+            "unresolved_accepted": 0,
+            "decisive_n": 15,
+            "decisive_agreement": 1.0
+          },
+          "exact_spelling": {
+            "n": 35,
+            "forms": 18,
+            "confusion": {
+              "compatible": {
+                "compatible": 0,
+                "incompatible": 0,
+                "unclear": 0
+              },
+              "incompatible": {
+                "compatible": 0,
+                "incompatible": 10,
+                "unclear": 6
+              },
+              "unclear": {
+                "compatible": 0,
+                "incompatible": 3,
+                "unclear": 16
+              }
+            },
+            "support": {
+              "compatible": 0,
+              "incompatible": 16,
+              "unclear": 19
+            },
+            "agreement": 0.7428571428571429,
+            "balanced_agreement": 0.7335526315789473,
+            "abstentions": 22,
+            "compatible_precision": null,
+            "compatible_recall": null,
+            "rejected_accepted": 0,
+            "unresolved_accepted": 0,
+            "decisive_n": 10,
+            "decisive_agreement": 1.0
+          },
+          "gained": {
+            "compatible": 0,
+            "incompatible": 0,
+            "unclear": 0
+          },
+          "lost": {
+            "compatible": 0,
+            "incompatible": 0,
+            "unclear": 0
+          }
+        }
+      }
+    },
+    "50": {
+      "all": {
+        "d1_sense": {
+          "d1_spelling": {
+            "n": 79,
+            "forms": 41,
+            "confusion": {
+              "compatible": {
+                "compatible": 4,
+                "incompatible": 8,
+                "unclear": 0
+              },
+              "incompatible": {
+                "compatible": 1,
+                "incompatible": 27,
+                "unclear": 2
+              },
+              "unclear": {
+                "compatible": 0,
+                "incompatible": 30,
+                "unclear": 7
+              }
+            },
+            "support": {
+              "compatible": 12,
+              "incompatible": 30,
+              "unclear": 37
+            },
+            "agreement": 0.4810126582278481,
+            "balanced_agreement": 0.47417417417417423,
+            "abstentions": 9,
+            "compatible_precision": 0.8,
+            "compatible_recall": 0.3333333333333333,
+            "rejected_accepted": 1,
+            "unresolved_accepted": 0,
+            "decisive_n": 40,
+            "decisive_agreement": 0.775
+          },
+          "exact_spelling": {
+            "n": 79,
+            "forms": 41,
+            "confusion": {
+              "compatible": {
+                "compatible": 5,
+                "incompatible": 7,
+                "unclear": 0
+              },
+              "incompatible": {
+                "compatible": 1,
+                "incompatible": 17,
+                "unclear": 12
+              },
+              "unclear": {
+                "compatible": 0,
+                "incompatible": 8,
+                "unclear": 29
+              }
+            },
+            "support": {
+              "compatible": 12,
+              "incompatible": 30,
+              "unclear": 37
+            },
+            "agreement": 0.6455696202531646,
+            "balanced_agreement": 0.5890390390390391,
+            "abstentions": 41,
+            "compatible_precision": 0.8333333333333334,
+            "compatible_recall": 0.4166666666666667,
+            "rejected_accepted": 1,
+            "unresolved_accepted": 0,
+            "decisive_n": 30,
+            "decisive_agreement": 0.7333333333333333
+          },
+          "gained": {
+            "compatible": 1,
+            "incompatible": 0,
+            "unclear": 0
+          },
+          "lost": {
+            "compatible": 0,
+            "incompatible": 0,
+            "unclear": 0
+          }
+        },
+        "luna_sense": {
+          "d1_spelling": {
+            "n": 79,
+            "forms": 41,
+            "confusion": {
+              "compatible": {
+                "compatible": 4,
+                "incompatible": 8,
+                "unclear": 0
+              },
+              "incompatible": {
+                "compatible": 0,
+                "incompatible": 28,
+                "unclear": 2
+              },
+              "unclear": {
+                "compatible": 0,
+                "incompatible": 30,
+                "unclear": 7
+              }
+            },
+            "support": {
+              "compatible": 12,
+              "incompatible": 30,
+              "unclear": 37
+            },
+            "agreement": 0.4936708860759494,
+            "balanced_agreement": 0.4852852852852853,
+            "abstentions": 9,
+            "compatible_precision": 1.0,
+            "compatible_recall": 0.3333333333333333,
+            "rejected_accepted": 0,
+            "unresolved_accepted": 0,
+            "decisive_n": 40,
+            "decisive_agreement": 0.8
+          },
+          "exact_spelling": {
+            "n": 79,
+            "forms": 41,
+            "confusion": {
+              "compatible": {
+                "compatible": 8,
+                "incompatible": 4,
+                "unclear": 0
+              },
+              "incompatible": {
+                "compatible": 1,
+                "incompatible": 17,
+                "unclear": 12
+              },
+              "unclear": {
+                "compatible": 1,
+                "incompatible": 7,
+                "unclear": 29
+              }
+            },
+            "support": {
+              "compatible": 12,
+              "incompatible": 30,
+              "unclear": 37
+            },
+            "agreement": 0.6835443037974683,
+            "balanced_agreement": 0.6723723723723724,
+            "abstentions": 41,
+            "compatible_precision": 0.8,
+            "compatible_recall": 0.6666666666666666,
+            "rejected_accepted": 1,
+            "unresolved_accepted": 1,
+            "decisive_n": 30,
+            "decisive_agreement": 0.8333333333333334
+          },
+          "gained": {
+            "compatible": 4,
+            "incompatible": 1,
+            "unclear": 1
+          },
+          "lost": {
+            "compatible": 0,
+            "incompatible": 0,
+            "unclear": 0
+          }
+        }
+      },
+      "with_senses": {
+        "d1_sense": {
+          "d1_spelling": {
+            "n": 21,
+            "forms": 11,
+            "confusion": {
+              "compatible": {
+                "compatible": 4,
+                "incompatible": 8,
+                "unclear": 0
+              },
+              "incompatible": {
+                "compatible": 1,
+                "incompatible": 5,
+                "unclear": 0
+              },
+              "unclear": {
+                "compatible": 0,
+                "incompatible": 3,
+                "unclear": 0
+              }
+            },
+            "support": {
+              "compatible": 12,
+              "incompatible": 6,
+              "unclear": 3
+            },
+            "agreement": 0.42857142857142855,
+            "balanced_agreement": 0.3888888888888889,
+            "abstentions": 0,
+            "compatible_precision": 0.8,
+            "compatible_recall": 0.3333333333333333,
+            "rejected_accepted": 1,
+            "unresolved_accepted": 0,
+            "decisive_n": 18,
+            "decisive_agreement": 0.5
+          },
+          "exact_spelling": {
+            "n": 21,
+            "forms": 11,
+            "confusion": {
+              "compatible": {
+                "compatible": 5,
+                "incompatible": 7,
+                "unclear": 0
+              },
+              "incompatible": {
+                "compatible": 1,
+                "incompatible": 5,
+                "unclear": 0
+              },
+              "unclear": {
+                "compatible": 0,
+                "incompatible": 3,
+                "unclear": 0
+              }
+            },
+            "support": {
+              "compatible": 12,
+              "incompatible": 6,
+              "unclear": 3
+            },
+            "agreement": 0.47619047619047616,
+            "balanced_agreement": 0.4166666666666667,
+            "abstentions": 0,
+            "compatible_precision": 0.8333333333333334,
+            "compatible_recall": 0.4166666666666667,
+            "rejected_accepted": 1,
+            "unresolved_accepted": 0,
+            "decisive_n": 18,
+            "decisive_agreement": 0.5555555555555556
+          },
+          "gained": {
+            "compatible": 1,
+            "incompatible": 0,
+            "unclear": 0
+          },
+          "lost": {
+            "compatible": 0,
+            "incompatible": 0,
+            "unclear": 0
+          }
+        },
+        "luna_sense": {
+          "d1_spelling": {
+            "n": 21,
+            "forms": 11,
+            "confusion": {
+              "compatible": {
+                "compatible": 4,
+                "incompatible": 8,
+                "unclear": 0
+              },
+              "incompatible": {
+                "compatible": 0,
+                "incompatible": 6,
+                "unclear": 0
+              },
+              "unclear": {
+                "compatible": 0,
+                "incompatible": 3,
+                "unclear": 0
+              }
+            },
+            "support": {
+              "compatible": 12,
+              "incompatible": 6,
+              "unclear": 3
+            },
+            "agreement": 0.47619047619047616,
+            "balanced_agreement": 0.4444444444444444,
+            "abstentions": 0,
+            "compatible_precision": 1.0,
+            "compatible_recall": 0.3333333333333333,
+            "rejected_accepted": 0,
+            "unresolved_accepted": 0,
+            "decisive_n": 18,
+            "decisive_agreement": 0.5555555555555556
+          },
+          "exact_spelling": {
+            "n": 21,
+            "forms": 11,
+            "confusion": {
+              "compatible": {
+                "compatible": 8,
+                "incompatible": 4,
+                "unclear": 0
+              },
+              "incompatible": {
+                "compatible": 1,
+                "incompatible": 5,
+                "unclear": 0
+              },
+              "unclear": {
+                "compatible": 1,
+                "incompatible": 2,
+                "unclear": 0
+              }
+            },
+            "support": {
+              "compatible": 12,
+              "incompatible": 6,
+              "unclear": 3
+            },
+            "agreement": 0.6190476190476191,
+            "balanced_agreement": 0.5,
+            "abstentions": 0,
+            "compatible_precision": 0.8,
+            "compatible_recall": 0.6666666666666666,
+            "rejected_accepted": 1,
+            "unresolved_accepted": 1,
+            "decisive_n": 18,
+            "decisive_agreement": 0.7222222222222222
+          },
+          "gained": {
+            "compatible": 4,
+            "incompatible": 1,
+            "unclear": 1
+          },
+          "lost": {
+            "compatible": 0,
+            "incompatible": 0,
+            "unclear": 0
+          }
+        }
+      },
+      "without_senses": {
+        "d1_sense": {
+          "d1_spelling": {
+            "n": 58,
+            "forms": 30,
+            "confusion": {
+              "compatible": {
+                "compatible": 0,
+                "incompatible": 0,
+                "unclear": 0
+              },
+              "incompatible": {
+                "compatible": 0,
+                "incompatible": 22,
+                "unclear": 2
+              },
+              "unclear": {
+                "compatible": 0,
+                "incompatible": 27,
+                "unclear": 7
+              }
+            },
+            "support": {
+              "compatible": 0,
+              "incompatible": 24,
+              "unclear": 34
+            },
+            "agreement": 0.5,
+            "balanced_agreement": 0.5612745098039216,
+            "abstentions": 9,
+            "compatible_precision": null,
+            "compatible_recall": null,
+            "rejected_accepted": 0,
+            "unresolved_accepted": 0,
+            "decisive_n": 22,
+            "decisive_agreement": 1.0
+          },
+          "exact_spelling": {
+            "n": 58,
+            "forms": 30,
+            "confusion": {
+              "compatible": {
+                "compatible": 0,
+                "incompatible": 0,
+                "unclear": 0
+              },
+              "incompatible": {
+                "compatible": 0,
+                "incompatible": 12,
+                "unclear": 12
+              },
+              "unclear": {
+                "compatible": 0,
+                "incompatible": 5,
+                "unclear": 29
+              }
+            },
+            "support": {
+              "compatible": 0,
+              "incompatible": 24,
+              "unclear": 34
+            },
+            "agreement": 0.7068965517241379,
+            "balanced_agreement": 0.6764705882352942,
+            "abstentions": 41,
+            "compatible_precision": null,
+            "compatible_recall": null,
+            "rejected_accepted": 0,
+            "unresolved_accepted": 0,
+            "decisive_n": 12,
+            "decisive_agreement": 1.0
+          },
+          "gained": {
+            "compatible": 0,
+            "incompatible": 0,
+            "unclear": 0
+          },
+          "lost": {
+            "compatible": 0,
+            "incompatible": 0,
+            "unclear": 0
+          }
+        },
+        "luna_sense": {
+          "d1_spelling": {
+            "n": 58,
+            "forms": 30,
+            "confusion": {
+              "compatible": {
+                "compatible": 0,
+                "incompatible": 0,
+                "unclear": 0
+              },
+              "incompatible": {
+                "compatible": 0,
+                "incompatible": 22,
+                "unclear": 2
+              },
+              "unclear": {
+                "compatible": 0,
+                "incompatible": 27,
+                "unclear": 7
+              }
+            },
+            "support": {
+              "compatible": 0,
+              "incompatible": 24,
+              "unclear": 34
+            },
+            "agreement": 0.5,
+            "balanced_agreement": 0.5612745098039216,
+            "abstentions": 9,
+            "compatible_precision": null,
+            "compatible_recall": null,
+            "rejected_accepted": 0,
+            "unresolved_accepted": 0,
+            "decisive_n": 22,
+            "decisive_agreement": 1.0
+          },
+          "exact_spelling": {
+            "n": 58,
+            "forms": 30,
+            "confusion": {
+              "compatible": {
+                "compatible": 0,
+                "incompatible": 0,
+                "unclear": 0
+              },
+              "incompatible": {
+                "compatible": 0,
+                "incompatible": 12,
+                "unclear": 12
+              },
+              "unclear": {
+                "compatible": 0,
+                "incompatible": 5,
+                "unclear": 29
+              }
+            },
+            "support": {
+              "compatible": 0,
+              "incompatible": 24,
+              "unclear": 34
+            },
+            "agreement": 0.7068965517241379,
+            "balanced_agreement": 0.6764705882352942,
+            "abstentions": 41,
+            "compatible_precision": null,
+            "compatible_recall": null,
+            "rejected_accepted": 0,
+            "unresolved_accepted": 0,
+            "decisive_n": 12,
+            "decisive_agreement": 1.0
+          },
+          "gained": {
+            "compatible": 0,
+            "incompatible": 0,
+            "unclear": 0
+          },
+          "lost": {
+            "compatible": 0,
+            "incompatible": 0,
+            "unclear": 0
+          }
+        }
+      }
+    }
+  },
+  "inputs": {
+    "/Users/fabian/git/word-rarity-classifier/build/d1/d1-score-v3-code/docs/research/2026-11-10-luna-sense-pairs/comparison.csv": "ba55f52ddc8a65679a55f273089a5c9676c864da6b1d0d94426a34a480ac8a9d",
+    "/Users/fabian/git/word-rarity-classifier/build/d1/d1-score-v3-code/docs/research/2026-11-10-luna-sense-pairs/occurrences.csv": "2693a729b0316143431290c8b8e902356af8433a16e2ec3a5f59665ea46af7fd",
+    "/Users/fabian/git/word-rarity-classifier/build/d1/d1-score-v3-code/docs/research/2026-11-10-luna-sense-pairs/report.json": "5a65039cb2ae3fcfd1a05e2766048ef2d8d215e5e146b5dd43e0e092ffde6cb9",
+    "/Users/fabian/git/word-rarity-classifier/build/d1/usage-evidence-2026-11-08/package/contexts.csv": "d56ea71ab8b125f879e9e4341c8146c12eca43acec09ffd16dd7f21882d4d72f",
+    "/Users/fabian/git/word-rarity-classifier/build/d1/d1-score-v3-code/docs/research/2026-11-09-spacy-pos/comparison.csv": "6a6dae9c9f1e281ae5431507e615f54b6ebb221a9c98bc7264cbf273552c34be"
+  },
+  "contexts": 146,
+  "occurrences": 153,
+  "pairs": 209
+}
