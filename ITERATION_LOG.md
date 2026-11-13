@@ -2142,3 +2142,19 @@ one unresolved context on 50. No previous acceptances lost. Updated plans and
 published per-context CSV and matrices. Independent arithmetic matched all 584
 predictions, replay byte-identical. Offline suite passed with 1342 tests, 78
 skipped and 479 subtests. Used existing evidence only, zero model calls or DB writes.
+
+## 2026-11-14 · Same-form, same-sense confirmation across documents
+
+Implemented the frozen CSV → comparison/report experiment with TDD. A witness
+must pass the same model's initial exact-form, sense and POS gates in the same
+cohort. Used the normalized document-content digest and full lexical sense digest.
+All occurrences require confirmation. Audits were used only for measuring costs.
+The outputs include 40 directed occurrence/sense witness links.
+
+150: D1 lost 5 eligible contexts and removed 1 unresolved acceptance. Luna lost
+9 eligible and removed 1 rejected acceptance. 50: each lost 1 eligible and
+removed 1 rejected acceptance. The unresolved Luna title for ceruit survived.
+Recommend optional corroboration metadata and explicit document coverage.
+Updated focused and global plans. Ten new cases, 1352 tests passed, 78 skipped,
+479 subtests, Ruff passed. Replay byte-identical, independent counts matched
+292 predictions. Offline guard active, no new evaluations or project DB writes.

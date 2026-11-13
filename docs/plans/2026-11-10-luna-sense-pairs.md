@@ -145,3 +145,75 @@ PYTHONPATH=../pr85-86-review-2026-11-04/offline-guard:src python -m classificato
 13 teste noi. Suita offline a trecut cu 1.342 teste, 78 omise și 479 subteste.
 O a doua rulare a reprodus identic CSV-ul și raportul JSON. Recalculul independent
 a confirmat toate cele 584 de predicții pe context.
+
+## 2026-11-14 · Confirmarea într-un al doilea document
+
+Am simulat cerința de confirmare pe cele 209 perechi înghețate. Punctul de plecare
+este grafia exactă, POS spaCy și sensul salvat al modelului respectiv (D1 în
+ordinea normală a criteriilor, respectiv Luna). Pentru fiecare ocurență dintr-un
+context acceptat, cel puțin un sens susținut trebuie să aibă același identificator
+de sens lexical (`sense_sha256`) într-un alt document acceptat la pasul inițial.
+Potrivirea cere aceeași formă exactă, același ID din inventar, același lot și
+același model. Documentele se disting prin hashul textului normalizat FineWeb.
+Relația se calculează o singură dată pe predicțiile de bază. Două documente se
+pot confirma reciproc. Repetarea în același document nu adaugă dovezi.
+O confirmare lipsă mută acceptarea la „neclar”. Auditul existent intervine doar
+la numărarea rezultatelor.
+
+| Lot | Sens | Eligibile acceptate înainte → după | Eligibile pierdute | Acceptări respinse eliminate / inițiale | Acceptări neclare eliminate / inițiale |
+|---|---|---:|---:|---:|---:|
+| 150 | D1 | 9 → 4 | 5 | 0 / 0 | 1 / 1 |
+| 150 | Luna | 17 → 8 | 9 | 1 / 1 | 0 / 0 |
+| 50 | D1 | 5 → 4 | 1 | 1 / 1 | 0 / 0 |
+| 50 | Luna | 8 → 7 | 1 | 1 / 1 | 0 / 1 |
+
+Cifrele sunt contexte. Pe 150 sunt 23 eligibile, 6 respinse și 3 neclare în cele
+32 de contexte cu sensuri evaluate. Pe 50 sunt 12, 6 și 3 în cele 21 de contexte
+cu sensuri evaluate. Celelalte 93 de contexte au rămas în fișierul comparativ și
+nu aveau acceptări de confirmat. Au fost verificate 153 de ocurențe în total.
+
+Pe 150, Luna elimină *sexual* și pierde nouă contexte eligibile. Cinci dintre ele
+(*caz, repartizat, chimir, versant, pinot*) au doar un document în selecția
+înghețată, deși sursa locală oferă două. Celelalte patru (*idiot, gentleman,
+amnistie, diorit*) au câte două documente în selecție, dar regula nu găsește
+o potrivire acceptată. D1 elimină acceptarea neclară *zirconiu* și pierde cinci
+contexte eligibile, dintre care patru cu un singur document selectat.
+
+Pe 50, D1 elimină acceptarea *otel* cu sensul de hotel în contextul despre oțel.
+Luna elimină lista medicală *rănire*. Ambele pierd *ierarhiza*, pentru care
+sursa locală are un singur document. Titlul eliptic cu *ceruit* rămâne acceptat
+de Luna, deoarece două sensuri candidate coincid cu cele susținute în pasajul
+eligibil despre lemnul ceruit. Astfel, o atestare bună poate confirma o interpretare
+posibilă chiar dacă utilizarea din fragmentul țintă rămâne ambiguă.
+
+**Acoperire.** Dintre formele cu perechi evaluate, 14/23 pe 150 și 1/11 pe 50 au
+un singur document în selecție. Incluzând formele fără definiții, proporțiile sunt
+15/41 și 3/41. Dacă numărăm toate documentele disponibile în pachetul local
+pentru aceste forme, 2/41 și respectiv 3/41 au un singur document. Pentru
+documentele din afara grilei nu există aici o predicție comparabilă pe aceleași
+perechi. Două hashuri diferite atestă conținuturi distincte, care pot proveni
+totuși din surse înrudite.
+
+**Decizie.** Păstrăm a doua atestare ca indiciu suplimentar în exportul de dovezi.
+Costul pe lotul 150 exclude folosirea ei ca filtru obligatoriu pentru toate formele.
+Următorul pas recomandat este atașarea identificatorilor de document și sens la
+contextele confirmate și raportarea distinctă a formelor cu un singur document.
+Calitatea sau claritatea fragmentului țintă necesită dovezi din fragmentul însuși.
+Scorurile de raritate rămân cele existente.
+
+[Comparație pe context](../research/2026-11-14-document-confirmation/comparison.csv) ·
+[Ocurențe, sensuri și documente care se confirmă](../research/2026-11-14-document-confirmation/witnesses.csv) ·
+[Rezultate și proveniență](../research/2026-11-14-document-confirmation/report.json)
+
+Reproducere offline din checkout, cu o destinație nouă:
+
+```sh
+PYTHONPATH=../pr85-86-review-2026-11-04/offline-guard:src python -m classificator.evaluation.document_confirmation \
+  docs/research/2026-11-10-luna-sense-pairs \
+  ../usage-evidence-2026-11-08/package/contexts.csv \
+  docs/research/2026-11-09-spacy-pos/comparison.csv \
+  /tmp/document-confirmation-replay
+```
+
+Două rulări au produs CSV-uri și raport JSON identice. Recalculul independent
+a verificat toate cele 292 de decizii (146 contexte × 2 modele).

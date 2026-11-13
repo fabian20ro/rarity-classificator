@@ -696,3 +696,9 @@ D1 spelling judgment measures the effect of removing its veto on these witnesses
 On 50 it recovered four eligible contexts with Luna but admitted a rejected medical
 list and an unresolved product title. Report witness quality and lookup coverage
 before extrapolating spelling results to the inventory.
+
+**[2026-11-14]** Corroboration costs depend on the selected document pool. For five
+of nine eligible Luna losses on 150, the frozen pool had one document while the
+source held two. Count both pools. The ambiguous *ceruit* title shared supported
+definitions with a good document and survived, so cross-document agreement alone
+cannot establish the quality of the target passage.

@@ -1200,3 +1200,15 @@ the accepted set. The existing surface-quality flags miss all three rejected or 
 Next experiment tests corroboration of the same form and sense by a second document,
 using saved predictions. Measure eligible losses and single-document coverage.
 [Results, reproduction and updated plan](2026-11-10-luna-sense-pairs.md#2026-11-14--simularea-grafiei-pe-loturile-15050).
+
+## 2026-11-14 · Second-document corroboration
+
+The offline simulation compared the exact-form and fixed-POS controls with an
+additional document supporting the same frozen sense for every occurrence. On
+150, Luna removed one rejected acceptance at a cost of nine eligible contexts.
+D1 removed one unresolved acceptance and lost five eligible contexts. On 50,
+both removed one rejected acceptance and lost the sole witness for *ierarhiza*.
+Luna still accepted the ambiguous *ceruit* title through its match with a valid
+wood-treatment context. Keep corroboration as optional provenance. Record coverage
+by form before using it in downstream decisions.
+[Results and next step](2026-11-10-luna-sense-pairs.md#2026-11-14--confirmarea-într-un-al-doilea-document).
