@@ -2158,3 +2158,13 @@ Recommend optional corroboration metadata and explicit document coverage.
 Updated focused and global plans. Ten new cases, 1352 tests passed, 78 skipped,
 479 subtests, Ruff passed. Replay byte-identical, independent counts matched
 292 predictions. Offline guard active, no new evaluations or project DB writes.
+
+## 2026-11-14 · Optional second-document evidence export
+
+Added frozen per-model occurrence, sense and second-document provenance to the
+usage export with TDD. Flagged single retained and single selected document
+separately, including explicit zero counts. Verified all 200 forms, 321
+contexts and 40 directed links. Full replay byte-identical, prior CSV fields
+and A/B/C inputs identical. 1356 tests passed, 78 skipped, 479 subtests passed.
+Documented the offline command, 150/50 results and next diagnostic in both
+plans. Used saved predictions, audits and local files throughout.

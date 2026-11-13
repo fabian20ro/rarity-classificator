@@ -1212,3 +1212,12 @@ Luna still accepted the ambiguous *ceruit* title through its match with a valid
 wood-treatment context. Keep corroboration as optional provenance. Record coverage
 by form before using it in downstream decisions.
 [Results and next step](2026-11-10-luna-sense-pairs.md#2026-11-14--confirmarea-într-un-al-doilea-document).
+
+## 2026-11-14 · Optional witness provenance in the evidence export
+
+The CSV export can now attach the second document and frozen sense to each
+witnessed occurrence. On 150/50 forms, 8/3 have one retained document and
+15/3 have one document in the evaluated selection. All 40 directed links
+matched the frozen simulation. Next, check each witnessed target against its
+existing context audit, beginning with the ambiguous *ceruit* title.
+[Evidence fields, cohort results and reproduction](2026-11-10-luna-sense-pairs.md#2026-11-14--proveniența-confirmării-în-exportul-offline).

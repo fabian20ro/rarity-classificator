@@ -141,7 +141,9 @@ def _source_files(inputs_dir, wordfreq_csv, fineweb_dir, corola_dir):
     return {str(p.resolve()): _sha256(p) for p in paths}
 
 
-def build_usage_evidence(inputs_dir, wordfreq_csv, fineweb_dir, corola_dir, output_dir):
+def build_usage_evidence(
+    inputs_dir, wordfreq_csv, fineweb_dir, corola_dir, output_dir, *, document_confirmation=None
+):
     """Local CSV inputs + manifests + context reviews -> complete evidence, never scores."""
     inputs_dir, wordfreq_csv, fineweb_dir, corola_dir, output_dir = map(
         Path, [inputs_dir, wordfreq_csv, fineweb_dir, corola_dir, output_dir]
@@ -317,8 +319,22 @@ def build_usage_evidence(inputs_dir, wordfreq_csv, fineweb_dir, corola_dir, outp
     with TemporaryDirectory(dir=output_dir.parent, prefix=".usage-evidence-") as temporary:
         staged = Path(temporary) / "output"
         staged.mkdir()
+        context_csv = staged / "contexts.csv"
+        _write_csv(context_csv, CONTEXT_FIELDS, contexts)
+        if document_confirmation is not None:
+            from .optional_document_evidence import annotate
+
+            saved, pos_csv = map(Path, document_confirmation)
+            hashes.update(
+                annotate(saved, pos_csv, context_csv, contexts, output, coverage, lexical)
+            )
+            fields = CONTEXT_FIELDS + [
+                "document_witnesses_json",
+                "d1_confirmation",
+                "luna_confirmation",
+            ]
+            _write_csv(context_csv, fields, contexts)
         _write_csv(staged / "evidence.csv", list(output[0]), output)
-        _write_csv(staged / "contexts.csv", CONTEXT_FIELDS, contexts)
         (staged / "prompt-evidence.jsonl").write_text(
             "".join(json.dumps(r, ensure_ascii=False, allow_nan=False) + "\n" for r in prompt)
         )

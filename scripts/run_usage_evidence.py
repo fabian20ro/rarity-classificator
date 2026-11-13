@@ -16,6 +16,13 @@ def main():
     parser.add_argument("fineweb", type=Path, help="Existing manifest-bound FineWeb directory")
     parser.add_argument("corola", type=Path, help="Existing manifest-bound CoRoLa directory")
     parser.add_argument("output", type=Path, help="New local directory; never overwritten")
+    parser.add_argument(
+        "--document-confirmation",
+        nargs=2,
+        type=Path,
+        metavar=("SAVED_PAIRS", "POS_CSV"),
+        help="Attach optional second-document and sense identifiers to the CSV export",
+    )
     args = parser.parse_args()
 
     def deny(*_args, **_kwargs):
@@ -32,7 +39,12 @@ def main():
     from classificator.evaluation.usage_evidence import build_usage_evidence
 
     report = build_usage_evidence(
-        args.inputs, args.wordfreq, args.fineweb, args.corola, args.output
+        args.inputs,
+        args.wordfreq,
+        args.fineweb,
+        args.corola,
+        args.output,
+        document_confirmation=args.document_confirmation,
     )
     print(json.dumps(report, ensure_ascii=False, indent=2))
     print("Local artifacts:", args.output.resolve())

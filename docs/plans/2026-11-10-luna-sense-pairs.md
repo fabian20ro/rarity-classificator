@@ -217,3 +217,48 @@ PYTHONPATH=../pr85-86-review-2026-11-04/offline-guard:src python -m classificato
 
 Două rulări au produs CSV-uri și raport JSON identice. Recalculul independent
 a verificat toate cele 292 de decizii (146 contexte × 2 modele).
+
+## 2026-11-14 · Proveniența confirmării în exportul offline
+
+Opțiunea `--document-confirmation` adaugă dovezile înghețate la exportul CSV.
+În `evidence.csv`, `source_documents` numără documentele distincte din fragmentele
+FineWeb păstrate local pentru formă. `selected_documents` numără documentele
+din selecția experimentului. Fiecare numărătoare are un indicator
+`*_single_document` adevărat la exact un document. Zero înseamnă că nu avem
+niciun document în acel set. Aceste valori descriu eșantionul păstrat.
+
+| Lot | Contexte păstrate / selectate | Forme cu un document păstrat | Forme cu un document selectat | Contexte confirmate D1 / Luna | Legături D1 / Luna |
+|---|---:|---:|---:|---:|---:|
+| 150 | 242 / 67 | 8 | 15 | 4 / 8 | 4 / 8 |
+| 50 | 79 / 79 | 3 | 3 | 4 / 8 | 6 / 22 |
+
+În `contexts.csv`, `document_sha256` identifică documentul țintă. Fiecare
+intrare din `document_witnesses_json` leagă modelul, ocurența exactă și
+`sense_sha256` de documentul, contextul și ocurența care confirmă sensul.
+Legăturile au direcție. Un context poate avea mai multe ocurențe sau sensuri
+susținute. Coloanele `d1_confirmation` și `luna_confirmation` disting confirmarea
+pentru toate ocurențele, confirmarea parțială, lipsa confirmării, respingerea în
+controlul inițial și lipsa evaluării modelului.
+
+Verificări pe 200 de forme și 321 de contexte. Cele 40 de legături corespund
+martorilor salvați. Cele două exporturi sunt identice octet cu octet. Toate
+câmpurile anterioare și intrările A/B/C ale modelului coincid cu exportul de
+referință. [Verificări și amprente](../research/2026-11-14-optional-document-evidence/verification.json).
+
+Reproducere din checkout, cu o destinație nouă
+
+```sh
+PYTHONPATH=../pr85-86-review-2026-11-04/offline-guard:src python scripts/run_usage_evidence.py \
+  ../usage-evidence-2026-11-08/inputs-reviewed \
+  ../offline-wordfreq-2026-10-24/inventory-frequencies.csv \
+  ../fineweb-2026-10-26/source ../corola-2026-10-28/source \
+  /tmp/usage-evidence-with-confirmation \
+  --document-confirmation docs/research/2026-11-10-luna-sense-pairs \
+  docs/research/2026-11-09-spacy-pos/comparison.csv
+```
+
+Următorul pas recomandat este verificarea offline a contextelor cu martor
+față de auditul fragmentului țintă. Pornim de la titlul ambiguu cu *ceruit*.
+Măsurăm câte confirmări susțin un fragment eligibil și câte susțin unul respins
+sau neclar, separat pe lot și model. Păstrăm atestarea ca proveniență opțională
+pentru inspecție, cu eligibilitatea și scorurile existente.
