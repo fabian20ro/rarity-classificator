@@ -50,40 +50,6 @@ class QualityAuditTest(unittest.TestCase):
             self.assertIsNotNone(result.anchor_precision)
             self.assertIsNotNone(result.anchor_recall)
 
-    def test_empty_word_in_l1_does_not_add_to_l1_word_ids(self):
-        with tempfile.TemporaryDirectory() as td:
-            root = Path(td)
-            candidate = root / "candidate.csv"
-            reference = root / "reference.csv"
-            anchor = root / "anchor.txt"
-
-            headers = ["word_id", "word", "type", "final_level"]
-            cand_rows = [
-                ["1", "om", "N", "1"],
-                ["2", "", "N", "1"],
-                ["3", "casă", "N", "1"],
-            ]
-            ref_rows = [
-                ["1", "om", "N", "1"],
-                ["2", "casă", "N", "1"],
-            ]
-            self._write_csv(candidate, headers, cand_rows)
-            self._write_csv(reference, headers, ref_rows)
-            anchor.write_text("om\ncasă\n", encoding="utf-8")
-
-            result = run_quality_audit(
-                candidate_csv=candidate,
-                reference_csv=reference,
-                anchor_l1_file=anchor,
-                min_l1_jaccard=0.1,
-                min_anchor_l1_precision=0.4,
-                min_anchor_l1_recall=0.4,
-                repo=self.repo,
-            )
-            self.assertTrue(result.passed)
-            self.assertEqual(result.l1_candidate_size, 2)
-            self.assertEqual(result.l1_reference_size, 2)
-
     def test_duplicate_l1_word_texts_collapse_in_l1_word_count(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
@@ -169,7 +135,7 @@ class QualityAuditTest(unittest.TestCase):
             self._write_csv(
                 reference,
                 headers,
-                [["1", "uzual", "N", "1"], ["2", "comun", "A", "1"], ["3", "rar", "A", "5"]],
+                [["1", "rar", "N", "5"], ["2", "obscur", "A", "1"], ["3", "uzual", "A", "1"]],
             )
             anchor.write_text("uzual\ncomun\n", encoding="utf-8")
 
@@ -246,7 +212,7 @@ class QualityAuditTest(unittest.TestCase):
             reference = root / "reference.csv"
             headers = ["word_id", "word", "type", "final_level"]
             cand_rows = [["1", "om", "N", "1"], ["2", "casă", "N", "1"]]
-            ref_rows = [["1", "uncommon", "A", "5"], ["2", "rarity", "A", "5"]]
+            ref_rows = [["1", "om", "N", "5"], ["2", "casă", "N", "5"]]
             
             self.repo.write_rows(candidate, headers, cand_rows)
             self.repo.write_rows(reference, headers, ref_rows)
@@ -632,43 +598,6 @@ class QualityAuditTest(unittest.TestCase):
             self.assertEqual(result.failures, [])
             self.assertEqual(result.l1_intersection, 0)
             self.assertEqual(result.l1_jaccard, 0.0)
-
-    def test_l1_words_excludes_empty_word_from_anchor_matching(self):
-        """An empty word at level 1 must not participate in anchor intersection."""
-        with tempfile.TemporaryDirectory() as td:
-            root = Path(td)
-            candidate = root / "candidate.csv"
-            reference = root / "reference.csv"
-            anchor = root / "anchor.txt"
-
-            headers = ["word_id", "word", "type", "final_level"]
-            cand_rows = [
-                ["1", "om", "N", "1"],
-                ["2", "", "N", "1"],
-                ["3", "casă", "N", "1"],
-            ]
-            ref_rows = [["4", "om", "N", "1"], ["5", "casă", "N", "1"]]
-
-            self._write_csv(candidate, headers, cand_rows)
-            self._write_csv(reference, headers, ref_rows)
-            # Anchor contains only one valid L1 word — the empty entry must be ignored.
-            anchor.write_text("om\n", encoding="utf-8")
-
-            result = run_quality_audit(
-                candidate_csv=candidate,
-                reference_csv=reference,
-                anchor_l1_file=anchor,
-                repo=self.repo,
-            )
-
-            # Candidate l1_words = {"om", "casă"} (empty string excluded by line 124 guard).
-            # Anchor words = {"om"}.
-            self.assertEqual(result.l1_candidate_size, 2)
-            # precision = |{om} ∩ {om, casă}| / |{om, casă}| = 1/2.
-            self.assertAlmostEqual(result.anchor_precision, 0.5)
-            # recall = |{om} ∩ {om, casă}| / |{"om"}| = 1/1.
-            self.assertEqual(result.anchor_recall, 1.0)
-
 
 if __name__ == "__main__":
     unittest.main()

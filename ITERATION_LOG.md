@@ -2168,3 +2168,29 @@ contexts and 40 directed links. Full replay byte-identical, prior CSV fields
 and A/B/C inputs identical. 1356 tests passed, 78 skipped, 479 subtests passed.
 Documented the offline command, 150/50 results and next diagnostic in both
 plans. Used saved predictions, audits and local files throughout.
+
+## 2026-12-13 · Offline project review
+
+Compared GitHub main 1696998 and local 9e46192. Temporary CSV repros showed
+perfect Step4 gates for contradictory duplicate IDs and blank L1 forms,
+Step3 fallback 4 with two missing runs, and a stale score assigned across
+word/POS by ID. A rejecting offline executor left a started Luna receipt.
+Reviewed resume order, absolute paths and concurrent update handling.
+Offline suite 1356 passed, 78 skipped, 479 subtests. Review only.
+
+## 2026-12-13 · Pipeline integrity
+
+Published 15 D1 commits separately at 9e46192. Branched from main 1696998.
+Reproduced contradictory IDs, blank words, missing inputs, stale form/POS,
+and late write conflicts with offline regression tests. Added guards before
+scoring, comparison, rebalance and upload. Preserved partial run coverage,
+human-policy row diagnostics and wordfreq validation errors. The test suite
+used fake cursors and model clients with network and DB access blocked.
+scripts/check.py passed with Ruff, 1103 tests and 479 subtests. 78 skipped.
+
+## 2026-12-13 · D1 branch integration
+
+Merged main 832781c after #92 and #88. Retained both journal histories and
+the local review note. Offline scripts/check.py with PyArrow 23.0.1 passed
+Ruff, 1371 tests and 479 subtests with 78 skips. All five saved export
+hashes matched. No inference or database access.

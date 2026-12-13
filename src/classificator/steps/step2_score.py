@@ -109,8 +109,12 @@ def _prepare_files(output_dir: Path, run_slug: str) -> Step2Files:
 
 def _build_context(options: Step2Options, repo: RunCsvRepository) -> Step2Context:
     source_csv = options.input_csv_path or options.base_csv_path
-    base_rows = sorted({r.word_id: r for r in repo.load_base_rows(source_csv)}.values(), key=lambda r: r.word_id)
+    base_rows = repo.load_base_rows(source_csv)
     existing_rows = {r.word_id: r for r in repo.load_run_rows(options.output_csv_path)}
+
+    for row in base_rows:
+        if row.word_id in existing_rows:
+            existing_rows[row.word_id].check_identity(row)
 
     pending = [row for row in base_rows if options.force or row.word_id not in existing_rows]
     if options.limit and options.limit > 0:

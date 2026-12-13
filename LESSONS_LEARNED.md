@@ -702,3 +702,8 @@ of nine eligible Luna losses on 150, the frozen pool had one document while the
 source held two. Count both pools. The ambiguous *ceruit* title shared supported
 definitions with a good document and survived, so cross-document agreement alone
 cannot establish the quality of the target passage.
+
+**[2026-12-13]** A set-based L1 audit and last-row-wins upload can disagree
+even with perfect Jaccard, precision and recall. Reject ambiguous identities
+before aggregation and plan writes from the exact rows that passed. Keep the
+row snapshot out of serialized audit summaries used by other workflows.

@@ -124,6 +124,20 @@ Upload always reruns all three quality gates before DB access. Both audit files
 are required; omitted thresholds default to `0.7` Jaccard, `0.8` anchor precision,
 and `0.8` anchor recall. Thresholds must be finite numbers in `0..1`.
 
+### Input integrity and retries
+
+Each named Step 3 run must exist and contain scores. Partial runs may complement
+each other. Every inventory ID needs at least one score and each matching row
+must agree with the inventory spelling and part of speech. Step 2 also checks
+existing scores before resuming. Use a fresh output path for a changed inventory.
+
+Step 4 uses the rows that passed the audit. Candidate and reference files need
+unique IDs and nonblank words. When both files supply a type, it must agree.
+The uploader checks each matched word against the live inventory. Each write
+requires the spelling, type and previous level read during planning. A conflict
+aborts the transaction across all chunks. Refresh the inputs and review the
+new plan before retrying.
+
 ## Docs
 
 - `AGENTS.md` contributor operating guide

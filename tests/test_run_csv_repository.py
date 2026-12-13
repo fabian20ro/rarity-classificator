@@ -278,3 +278,20 @@ def _row(word_id: int, word: str, type_: str, rarity: int, tag: str, confidence:
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_reject_ambiguous_inventory_and_score_files(tmp_path):
+    import pytest
+
+    repo = RunCsvRepository()
+    path = tmp_path / "input.csv"
+    for read in (repo.load_base_rows, repo.load_final_levels):
+        path.write_text("word_id,word,type,final_level\n1,om,N,1\n1,om,N,5\n")
+        with pytest.raises(CsvFormatError, match="Duplicate word_id"):
+            read(path)
+        path.write_text("word_id,word,type,final_level,final_level\n1,om,N,1,5\n")
+        with pytest.raises(CsvFormatError, match="Duplicate"):
+            read(path)
+    path.write_text("word_id,word,final_level\n1, ,1\n")
+    with pytest.raises(CsvFormatError, match="Blank word"):
+        repo.load_final_levels(path)

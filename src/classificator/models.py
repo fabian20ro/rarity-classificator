@@ -90,6 +90,10 @@ class RunCsvRow:
     model: str
     run_slug: str
 
+    def check_identity(self, base: BaseWordRow) -> None:
+        if (self.word_id, self.word, self.type) != (base.word_id, base.word, base.type):
+            raise ValueError(f"Run identity mismatch for word_id={base.word_id}")
+
 
 @dataclass(frozen=True)
 class ScoreResult:
@@ -105,6 +109,13 @@ class ScoreResult:
 class WordLevel:
     word_id: int
     rarity_level: int
+    word: str | None = None
+    type: str | None = None
+
+    def matches_identity(self, other: WordLevel) -> bool:
+        return self.word_id == other.word_id and self.word == other.word and (
+            self.type is None or other.type is None or self.type == other.type
+        )
 
 
 @dataclass(frozen=True)

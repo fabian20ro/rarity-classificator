@@ -32,7 +32,7 @@ def upload_case(tmp_path):
         anchor_l1_file=anchors,
     )
     store = MagicMock(spec=WordStore)
-    store.fetch_all_word_levels.return_value = [WordLevel(1, 2), WordLevel(2, 2)]
+    store.fetch_all_word_levels.return_value = [WordLevel(1, 2, "om", "N"), WordLevel(2, 2, "casă", "N")]
     return repo, options, store
 
 
@@ -80,7 +80,9 @@ def test_passing_real_audit_uploads_and_marks_only_candidate_rows(upload_case):
     repo, options, store = upload_case
     store.fetch_all_word_levels.return_value.append(WordLevel(3, 5))
     run_step4(options, repo=repo, word_store=store, marker_writer=UploadMarkerWriter(repo))
-    store.update_rarity_levels_chunked.assert_called_once_with({1: 1})
+    store.update_rarity_levels_chunked.assert_called_once_with(
+        {1: 1}, expected={row.word_id: row for row in store.fetch_all_word_levels.return_value}
+    )
     table = repo.read_table(options.final_csv_path)
     rows = [dict(zip(table.headers, record.values)) for record in table.records]
     assert [row["upload_status"] for row in rows] == ["uploaded", "already_matched"]
@@ -114,4 +116,55 @@ def test_upload_cli_enforces_default_thresholds(upload_case, tmp_path, command):
                 "--reference-csv", str(options.reference_csv),
                 "--anchor-l1-file", str(options.anchor_l1_file),
             ])
+    assert not store.mock_calls
+
+
+@pytest.mark.parametrize("source", ["final_csv_path", "reference_csv"])
+@pytest.mark.parametrize("bad_row", ["1,om,5", "3,   ,1", "3,,4"])
+def test_invalid_identity_blocks_even_perfect_metrics(upload_case, source, bad_row):
+    repo, options, store = upload_case
+    with getattr(options, source).open("a") as stream:
+        stream.write(bad_row + "\n")
+    with pytest.raises(ValueError, match="Duplicate|Blank"):
+        run_step4(options, repo=repo, word_store=store, marker_writer=UploadMarkerWriter(repo))
+    assert not store.mock_calls
+
+
+@pytest.mark.parametrize("source", ["reference", "database"])
+def test_upload_blocks_reassigned_word_before_writing(upload_case, source):
+    repo, options, store = upload_case
+    if source == "reference":
+        options.reference_csv.write_text("word_id,word,final_level\n1,om,1\n2,casa,2\n")
+    else:
+        store.fetch_all_word_levels.return_value[1] = MagicMock(
+            word_id=2, word="casa", type="N", rarity_level=2
+        )
+    error = RuntimeError if source == "reference" else ValueError
+    with pytest.raises(error, match="identity.*word_id=2"):
+        run_step4(options, repo=repo, word_store=store, marker_writer=UploadMarkerWriter(repo))
+    store.update_rarity_levels_chunked.assert_not_called()
+    assert not options.report_path.exists()
+
+
+@pytest.mark.parametrize("mode", list(UploadMode))
+def test_conflict_prevents_report_and_markers(upload_case, mode):
+    repo, options, store = upload_case
+    original = options.final_csv_path.read_bytes()
+    store.update_rarity_levels_chunked.side_effect = RuntimeError("changed")
+    with pytest.raises(RuntimeError, match="changed"):
+        run_step4(replace(options, mode=mode), repo=repo, word_store=store,
+                  marker_writer=UploadMarkerWriter(repo))
+    call = store.update_rarity_levels_chunked.call_args
+    assert call.kwargs["expected"][1] == WordLevel(1, 2, "om", "N")
+    assert options.final_csv_path.read_bytes() == original
+    assert not options.report_path.exists()
+
+
+def test_empty_candidate_cannot_reset_inventory_with_zero_thresholds(upload_case):
+    repo, options, store = upload_case
+    options.final_csv_path.write_text("word_id,word,final_level\n")
+    options = replace(options, mode=UploadMode.FULL_FALLBACK, min_l1_jaccard=0,
+                      min_anchor_l1_precision=0, min_anchor_l1_recall=0)
+    with pytest.raises(ValueError, match="Empty"):
+        run_step4(options, repo=repo, word_store=store, marker_writer=UploadMarkerWriter(repo))
     assert not store.mock_calls

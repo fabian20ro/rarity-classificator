@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
+from ..models import WordLevel
 from ..run_csv_repository import RunCsvRepository
 
 
@@ -32,6 +33,7 @@ def run_quality_audit(
     min_anchor_l1_precision: float | None = None,
     min_anchor_l1_recall: float | None = None,
     repo: RunCsvRepository,
+    audited_rows: dict[int, WordLevel] | None = None,
 ) -> QualityAuditResult:
     candidate = _load_run(candidate_csv, repo)
     failures: list[str] = []
@@ -44,6 +46,10 @@ def run_quality_audit(
 
     if reference_csv is not None:
         reference = _load_run(reference_csv, repo)
+        for wid in candidate["rows"].keys() & reference["rows"].keys():
+            if not candidate["rows"][wid].matches_identity(reference["rows"][wid]):
+                failures.append(f"Word identity mismatch for word_id={wid}")
+                break
         inter = len(candidate["l1_word_ids"].intersection(reference["l1_word_ids"]))
         union = len(candidate["l1_word_ids"]) + len(reference["l1_word_ids"]) - inter
         jaccard = _ratio(inter, union)
@@ -68,6 +74,9 @@ def run_quality_audit(
             failures.append(f"anchor_l1_recall {recall:.4f} < min {min_anchor_l1_recall:.4f}")
 
     passed = not failures
+    if passed and audited_rows is not None:
+        audited_rows.clear()
+        audited_rows.update(candidate["rows"])
     return QualityAuditResult(
         distribution=dist,
         total_rows=candidate["total_rows"],
@@ -99,11 +108,12 @@ def _load_run(path: Path, repo: RunCsvRepository) -> dict[str, object]:
     l1_word_ids: set[int] = set()
     l1_words: set[str] = set()
     total_rows = 0
-    seen_word_ids: set[int] = set()
+    rows: dict[int, WordLevel] = {}
 
     headers = table.headers
     idx_word_id = headers.index("word_id")
     idx_word = headers.index("word")
+    idx_type = headers.index("type") if "type" in headers else None
     idx_level = headers.index(level_col)
 
     for rec in table.records:
@@ -117,16 +127,27 @@ def _load_run(path: Path, repo: RunCsvRepository) -> dict[str, object]:
             raise ValueError(
                 f"Non-numeric word_id at row {rec.line_number} in {path}"
             ) from None
+        if word_id in rows:
+            raise ValueError(f"Duplicate word_id={word_id} at {path}:{rec.line_number}")
         level = int(vals[idx_level])
         if level < 1 or level > 5:
             raise ValueError(f"Invalid level at row {rec.line_number} in {path}")
         word = vals[idx_word].strip()
+        if not word:
+            raise ValueError(f"Blank word at {path}:{rec.line_number}")
+        pos = vals[idx_type] if idx_type is not None else None
+        if pos is not None and not pos.strip():
+            raise ValueError(f"Blank type at {path}:{rec.line_number}")
+        rows[word_id] = WordLevel(word_id, level, word, pos)
         distribution[level] += 1
-        if level == 1 and word:
+        if level == 1:
             l1_word_ids.add(word_id)
             l1_words.add(word.lower())
 
+    if not rows:
+        raise ValueError(f"Empty audit input: {path}")
     return {
+        "rows": rows,
         "level_column": level_col,
         "total_rows": total_rows,
         "distribution": distribution,

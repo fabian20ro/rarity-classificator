@@ -41,7 +41,9 @@ def run_step4(options: Step4Options, *, word_store: WordStore, repo: RunCsvRepos
             raise ValueError(f"{name} must be a finite number in 0..1 before upload")
 
     from ..tools.quality_audit import run_quality_audit
+    audited_rows: dict[int, WordLevel] = {}
     result = run_quality_audit(
+        audited_rows=audited_rows,
         candidate_csv=options.final_csv_path,
         reference_csv=options.reference_csv,
         anchor_l1_file=options.anchor_l1_file,
@@ -52,8 +54,12 @@ def run_step4(options: Step4Options, *, word_store: WordStore, repo: RunCsvRepos
     )
     if not result.passed:
         raise RuntimeError(f"Quality audit failed: {', '.join(result.failures)}")
-    final_levels = repo.load_final_levels(options.final_csv_path)
+    final_levels = {wid: row.rarity_level for wid, row in audited_rows.items()}
     db_levels = {wl.word_id: wl for wl in word_store.fetch_all_word_levels()}
+
+    for wid in final_levels.keys() & db_levels.keys():
+        if not audited_rows[wid].matches_identity(db_levels[wid]):
+            raise ValueError(f"Word identity mismatch for word_id={wid}")
 
     input_dist = RarityDistribution.from_levels(list(final_levels.values()))
     if options.mode == UploadMode.PARTIAL:
@@ -62,7 +68,7 @@ def run_step4(options: Step4Options, *, word_store: WordStore, repo: RunCsvRepos
         updates, report_rows, status_by_word_id = _build_full_fallback_plan(final_levels, db_levels)
 
     uploaded_dist = RarityDistribution.from_levels(list(updates.values()))
-    word_store.update_rarity_levels_chunked(updates)
+    word_store.update_rarity_levels_chunked(updates, expected=db_levels)
     repo.write_rows(options.report_path, UPLOAD_REPORT_HEADERS, report_rows)
 
     now = datetime.now(tz=timezone.utc)

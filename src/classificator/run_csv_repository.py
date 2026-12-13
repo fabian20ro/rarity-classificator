@@ -17,11 +17,16 @@ class RunCsvRepository:
         table = self.csv.read_table(path)
         required_columns(table.headers, BASE_CSV_HEADERS, f"CSV {path}")
         out: list[BaseWordRow] = []
+        seen = set()
         for rec in table.records:
             row = dict(zip(table.headers, rec.values))
+            word_id = self._parse_int(path, rec.line_number, row, "word_id")
+            if word_id in seen:
+                raise CsvFormatError(f"Duplicate word_id={word_id} at {path}:{rec.line_number}")
+            seen.add(word_id)
             out.append(
                 BaseWordRow(
-                    word_id=self._parse_int(path, rec.line_number, row, "word_id"),
+                    word_id=word_id,
                     word=self._require_non_blank(path, rec.line_number, row, "word"),
                     type=self._require_non_blank(path, rec.line_number, row, "type"),
                 )
@@ -115,6 +120,10 @@ class RunCsvRepository:
             level = self._parse_int(path, rec.line_number, row, level_col)
             if level < 1 or level > 5:
                 raise CsvFormatError(f"{level_col} out of range at {path}:{rec.line_number}")
+            if word_id in out:
+                raise CsvFormatError(f"Duplicate word_id={word_id} at {path}:{rec.line_number}")
+            if "word" in row:
+                self._require_non_blank(path, rec.line_number, row, "word")
             out[word_id] = level
         return out
 
