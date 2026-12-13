@@ -368,3 +368,20 @@ def test_context_budget_counts_all_repeated_occurrences_before_selection(tmp_pat
     assert len(rows) == 8
     assert selected[0]["occurrences"] == 2
     assert selected[0]["pair_calls"] == 4
+
+
+def test_gap_before_later_receipt_never_reissues_a_request(tmp_path):
+    from classificator.evaluation.d1_sense_pairs import collect_pairs_csv, pair_inputs
+
+    package, _ = pack(tmp_path)
+    http = session()
+    http.post.return_value = response(native("supported", ["supported", "contradicted", "unclear"]))
+    out = tmp_path / "campaign"
+    collect_pairs_csv(package, out, model="d1-3b", http=http)
+    rows, _, _ = pair_inputs(package)
+    (out / "predictions.csv").unlink()
+    (out / "records" / (rows[0]["request_id"] + ".json")).unlink()
+    http.reset_mock()
+    with pytest.raises(ValueError, match="gap"):
+        collect_pairs_csv(package, out, model="d1-3b", http=http)
+    assert not http.mock_calls

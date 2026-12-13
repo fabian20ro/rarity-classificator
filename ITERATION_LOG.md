@@ -2194,3 +2194,14 @@ Merged main 832781c after #92 and #88. Retained both journal histories and
 the local review note. Offline scripts/check.py with PyArrow 23.0.1 passed
 Ruff, 1371 tests and 479 subtests with 78 skips. All five saved export
 hashes matched. No inference or database access.
+
+## 2026-12-13 · Experiment integrity after #93
+
+TDD on Luna offline replay, sequential history validation, writer exclusion,
+D1 model identity and pre-load checks, plus relative evidence/receipt manifests.
+Historical replay reproduced 209 pairs with 211 files byte- and mtime-stable.
+Strict runtime verification stopped because the pinned Codex 0.167.0 executable
+was absent. Documented the narrower receipts-only CLI and path compatibility.
+Offline full run passed 1386 tests, 479 subtests, 78 skipped. Final focused
+run including the extra receipts-only CLI regression passed all 97 tests.
+Ruff passed. No live inference or database activity.

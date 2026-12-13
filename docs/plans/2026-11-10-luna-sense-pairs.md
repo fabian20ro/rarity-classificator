@@ -262,3 +262,32 @@ față de auditul fragmentului țintă. Pornim de la titlul ambiguu cu *ceruit*.
 Măsurăm câte confirmări susțin un fragment eligibil și câte susțin unul respins
 sau neclar, separat pe lot și model. Păstrăm atestarea ca proveniență opțională
 pentru inspecție, cu eligibilitatea și scorurile existente.
+
+## 2026-12-13 · Reluarea experimentelor și verificarea offline
+
+Pentru o campanie Luna completă, verificarea strictă include executabilul istoric,
+implementarea și fișierele protejate. Ambele comenzi citesc campania și compară
+CSV-ul salvat cu proiecția reconstruită într-un director temporar.
+
+```sh
+PYTHONPATH=src python scripts/run_codex_sense_pairs.py RUN --offline
+PYTHONPATH=src python scripts/run_codex_sense_pairs.py RUN --receipts-only
+```
+
+A doua comandă verifică grila, sursele legate de manifest, amprenta protocolului,
+cererile, sesiunile, timpii și predicțiile. Pentru campania din 10 noiembrie
+au coincis toate cele 209 perechi. Cele 211 fișiere din directorul campaign
+și-au păstrat conținutul și timpii de modificare. Verificarea strictă este
+blocată de absența executabilului Codex 0.167.0. Verificarea răspunsurilor
+singură nu atestă executabilul sau mediul istoric.
+
+Pentru pachetele noi, mută împreună sursele, pachetul și campania, păstrând
+structura relativă. La verificarea răspunsurilor se pot indica explicit
+`--package` și `--frozen` pentru locațiile din noul arbore. Manifestele vechi
+cu căi absolute rămân legate de locațiile înregistrate. Protocoalele de execuție
+păstrează legăturile cu mediul original.
+
+La reluare, fiecare campanie semantică acceptă doar o secvență inițială continuă
+de răspunsuri valide. Un rezultat incert, o întrerupere în interiorul secvenței
+sau lipsa unui răspuns după publicarea CSV-ului impune verificarea arhivei
+înainte de recuperare. Un singur proces poate scrie într-o campanie.

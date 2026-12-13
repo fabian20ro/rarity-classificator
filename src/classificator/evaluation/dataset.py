@@ -6,6 +6,7 @@ import csv
 import hashlib
 import json
 import math
+import os
 import unicodedata
 from html.parser import HTMLParser
 from pathlib import Path
@@ -62,6 +63,26 @@ def _write_csv(path: Path, headers: list[str], rows: list[dict]) -> None:
         writer = csv.DictWriter(stream, fieldnames=headers, extrasaction="ignore")
         writer.writeheader()
         writer.writerows(rows)
+
+
+def relative_inputs(directory, hashes):
+    """Bind sources to the layout of the evidence tree, independent of checkout."""
+    return {os.path.relpath(Path(path).resolve(), Path(directory).resolve()): digest
+            for path, digest in hashes.items()}
+
+
+def resolve_inputs(directory, inputs):
+    """Absolute keys from legacy manifests remain bound to their original files."""
+    resolved = {str((Path(directory) / name).resolve()): digest for name, digest in inputs.items()}
+    if len(resolved) != len(inputs):
+        raise ValueError("Duplicate input path")
+    return resolved
+
+
+def read_bound_manifest(path):
+    manifest = json.loads(path.read_text())
+    manifest["inputs"] = resolve_inputs(path.parent, manifest["inputs"])
+    return manifest
 
 
 def _sha256(path: Path) -> str:

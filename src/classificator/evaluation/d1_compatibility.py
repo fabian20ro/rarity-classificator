@@ -5,9 +5,10 @@ import math
 import re
 import requests
 from pathlib import Path
+from ..lock_manager import acquire_output_lock
 
 from ..scoring.d1 import D1Scorer, _unique_object
-from .dataset import _read_csv, _write_csv, _sha256
+from .dataset import relative_inputs, read_bound_manifest, _read_csv, _write_csv, _sha256
 from .d1_usage import usage_inputs
 from .d1_context_questions import QUESTIONS
 
@@ -115,7 +116,7 @@ def _input_hashes(vocabulary_csv, package_dir):
     pack = Path(package_dir)
     manifest_path = pack / "manifest.json"
     first = _sha256(manifest_path)
-    manifest = json.loads(manifest_path.read_text())
+    manifest = read_bound_manifest(manifest_path)
     result = {
         str(manifest_path.resolve()): first,
         str(Path(vocabulary_csv).resolve()): _sha256(Path(vocabulary_csv)),
@@ -131,7 +132,62 @@ def _check_hashes(hashes):
         raise ValueError("Source changed")
 
 
+def _validate_request(receipt, row, question, model):
+    request = receipt["request"]
+    identity = receipt["model_identity"]
+    if (
+        identity["key"] != model
+        or identity["type"] != "decision"
+        or len(identity["loaded_instances"]) != 1
+        or request["model"] != identity["loaded_instances"][0]["id"]
+    ):
+        raise ValueError("Receipt model provenance differs")
+    if (
+        set(request) != {"model", "state", "questions"}
+        or request["state"] != row["state"]
+        or request["questions"] != dict(compatibility=question)
+    ):
+        raise ValueError("Receipt checkpoint request differs from frozen inputs")
+
+
+def validate_compatibility_receipt(receipt, row, question, model):
+    if receipt.get("status") != "complete":
+        raise RuntimeError("Incomplete/failed checkpoint; explicit recovery required")
+    if any(receipt.get(k) != v for k, v in row.items()):
+        raise ValueError("Changed checkpoint")
+    _validate_request(receipt, row, question, model)
+    predicted, probs = decode_compatibility(receipt["response"], labels=question["criteria"])
+    if receipt["prediction"] != predicted:
+        raise ValueError("Changed checkpoint prediction")
+    return predicted, probs
+
+
+def validate_receipt_prefix(out, names):
+    """Only an unfinished suffix can safely be submitted in a sequential campaign."""
+    records = out / "records"
+    present = {p.name for p in records.iterdir()} if records.exists() else set()
+    if len(set(names)) != len(names) or present != set(names[: len(present)]):
+        raise ValueError("Unexpected checkpoint or gap in campaign history")
+    if len(present) < len(names) and (out / "predictions.csv").exists():
+        raise ValueError("Missing checkpoint from published campaign")
+
+
 def collect_compatibility_csv(
+    vocabulary_csv, package_dir, output_dir, *, model, http=None, runtime=None, variant="joint"
+):
+    with acquire_output_lock(Path(output_dir) / "campaign"):
+        return _collect(
+            vocabulary_csv,
+            package_dir,
+            output_dir,
+            model=model,
+            http=http,
+            runtime=runtime,
+            variant=variant,
+        )
+
+
+def _collect(
     vocabulary_csv, package_dir, output_dir, *, model, http=None, runtime=None, variant="joint"
 ):
     question = compatibility_question(variant)
@@ -150,33 +206,20 @@ def collect_compatibility_csv(
         config["variant"] = variant
     manifest = out / "manifest.json"
     if manifest.exists():
-        if json.loads(manifest.read_text()) != config:
+        if read_bound_manifest(manifest) != config:
             raise ValueError("Campaign configuration changed")
     else:
         if list((out / "records").iterdir()):
             raise ValueError("Orphan checkpoints")
-        _save(manifest, config)
+        _save(manifest, dict(config, inputs=relative_inputs(out, hashes)))
     scorer = D1Scorer(model=model, http=http)
     predictions = []
-    expected_files = {r["context_id"] + ".json" for r in rows}
-    if any(p.name not in expected_files for p in (out / "records").iterdir()):
-        raise ValueError("Unexpected checkpoint")
+    validate_receipt_prefix(out, [row["context_id"] + ".json" for row in rows])
     for row in rows:
         path = out / "records" / (row["context_id"] + ".json")
         if path.exists():
             receipt = json.loads(path.read_text())
-            if receipt.get("status") != "complete":
-                raise RuntimeError("Incomplete/failed checkpoint; explicit recovery required")
-            if any(receipt.get(k) != v for k, v in row.items()) or (
-                receipt["request"]["state"] != row["state"]
-                or receipt["request"]["questions"] != dict(compatibility=question)
-            ):
-                raise ValueError("Changed checkpoint")
-            predicted, probs = decode_compatibility(
-                receipt["response"], labels=question["criteria"]
-            )
-            if receipt["prediction"] != predicted:
-                raise ValueError("Changed checkpoint prediction")
+            predicted, probs = validate_compatibility_receipt(receipt, row, question, model)
         else:
             identity = scorer.preflight()
             payload = dict(
@@ -229,7 +272,7 @@ def compare_compatibility_csv(
         *sorted((campaign / "records").glob("*.json")),
     ]:
         hashes[str(path.resolve())] = _sha256(path)
-    config = json.loads((campaign / "manifest.json").read_text())
+    config = read_bound_manifest(campaign / "manifest.json")
     if config["inputs"] != input_hashes:
         raise ValueError("Campaign input provenance differs")
     _check_hashes(config["inputs"])
@@ -264,21 +307,7 @@ def compare_compatibility_csv(
         receipt = json.loads((campaign / "records" / (cid + ".json")).read_text())
         if receipt.get("status") != "complete" or any(receipt.get(k) != v for k, v in row.items()):
             raise ValueError("Changed receipt")
-        request = receipt["request"]
-        identity = receipt["model_identity"]
-        if (
-            identity["key"] != config["model"]
-            or identity["type"] != "decision"
-            or len(identity["loaded_instances"]) != 1
-            or request["model"] != identity["loaded_instances"][0]["id"]
-        ):
-            raise ValueError("Receipt model provenance differs")
-        if (
-            set(request) != {"model", "state", "questions"}
-            or request["state"] != row["state"]
-            or request["questions"] != dict(compatibility=question)
-        ):
-            raise ValueError("Receipt request differs from frozen inputs")
+        _validate_request(receipt, row, question, config["model"])
         predicted, probs = decode_compatibility(receipt["response"], labels=question["criteria"])
         prediction = dict(
             context_id=cid,

@@ -1,4 +1,5 @@
 import json
+from classificator.evaluation.dataset import read_bound_manifest
 
 from tests.test_occurrence_evidence import fixture, sense, ro_detector
 from tests.test_usage_evidence import read
@@ -179,7 +180,7 @@ def test_preparation_freezes_dynamic_questions_and_budget_before_model_loading(t
     evidence, base = pack(tmp_path)
     prior = tmp_path / "prior"
     prior.mkdir()
-    protected = json.loads((evidence / "manifest.json").read_text())["inputs"]
+    protected = read_bound_manifest(evidence / "manifest.json")["inputs"]
     (prior / "protected-inputs.json").write_text(json.dumps(protected))
     write_csv(prior / "context-budget.csv", [dict(context_id="c1", historical_tokens=100)])
     (prior / "protocol.json").write_text(
@@ -212,7 +213,8 @@ def test_preparation_freezes_dynamic_questions_and_budget_before_model_loading(t
         prepare(prior, evidence, tmp_path / "run")
 
 
-def test_runner_rejects_changed_dynamic_request_before_loading_any_model(tmp_path):
+@pytest.mark.parametrize("damage", ["frozen", "checkpoint"])
+def test_runner_rejects_changed_dynamic_request_before_loading_any_model(tmp_path, damage):
     from scripts.prepare_d1_sense import prepare
     from scripts.run_d1_score_experiment import main
     from classificator.evaluation.dataset import _sha256
@@ -224,7 +226,7 @@ def test_runner_rejects_changed_dynamic_request_before_loading_any_model(tmp_pat
     model_file = tmp_path / "model.gguf"
     model_file.write_bytes(b"fixture")
     (prior / "protected-inputs.json").write_text(
-        json.dumps(json.loads((evidence / "manifest.json").read_text())["inputs"])
+        json.dumps(read_bound_manifest(evidence / "manifest.json")["inputs"])
     )
     write_csv(prior / "context-budget.csv", [dict(context_id="c1", historical_tokens=100)])
     (prior / "protocol.json").write_text(
@@ -244,6 +246,14 @@ def test_runner_rejects_changed_dynamic_request_before_loading_any_model(tmp_pat
     run = tmp_path / "run"
     prepare(prior, evidence, run)
     frozen = json.loads((run / "frozen-requests.json").read_text())
+    if damage == "checkpoint":
+        records = run / "campaigns/all/sense/records"
+        records.mkdir(parents=True)
+        (records / (frozen[0]["record_id"] + ".json")).write_text('{"status":"started"}')
+        with pytest.raises(ValueError, match="checkpoint"):
+            main(run)
+        assert not (run / "load.json").exists()
+        return
     frozen[0]["state"]["context"] = "changed"
     (run / "frozen-requests.json").write_text(json.dumps(frozen))
     protocol = json.loads((run / "protocol.json").read_text())
@@ -297,7 +307,7 @@ def runtime_fixture(tmp_path):
     weight = tmp_path / "model.gguf"
     weight.write_bytes(b"fixture")
     (prior / "protected-inputs.json").write_text(
-        json.dumps(json.loads((evidence / "manifest.json").read_text())["inputs"])
+        json.dumps(read_bound_manifest(evidence / "manifest.json")["inputs"])
     )
     write_csv(prior / "context-budget.csv", [dict(context_id="c1", historical_tokens=100)])
     (prior / "protocol.json").write_text(

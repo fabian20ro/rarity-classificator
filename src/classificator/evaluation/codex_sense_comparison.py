@@ -1,8 +1,6 @@
 """Offline native-receipt comparison of GPT single-sense labels with frozen D1."""
 
 import json
-import math
-import shutil
 from collections import defaultdict, Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -24,31 +22,9 @@ def compare_pairs_csv(package, frozen, campaign, choice_campaign, d1_campaign, b
         for p in [campaign / "manifest.json", *sorted((campaign / "records").glob("*.json"))]
     }
 
-    def forbidden(_):
-        raise RuntimeError("Offline comparison cannot call models")
-
-    projected, _, _ = pair_inputs(package)
-    expected = {r["pair_id"] + ".json" for r in projected if r["variant"] == "normal"}
-    if {p.name for p in (campaign / "records").glob("*.json")} != expected:
-        raise ValueError("Unexpected pair receipt set")
-    for path in (campaign / "records").glob("*.json"):
-        receipt = json.loads(path.read_text())
-        if (
-            any(
-                type(receipt[k]) not in [int, float] or not math.isfinite(receipt[k])
-                for k in ["started", "finished"]
-            )
-            or receipt["finished"] < receipt["started"]
-        ):
-            raise ValueError("Invalid receipt timestamps")
-    with TemporaryDirectory() as replay_temp:
-        copied = Path(replay_temp) / "campaign"
-        shutil.copytree(campaign, copied)
-        gpt = collect_pairs_csv(
-            package, frozen, copied, executor=forbidden, runtime=manifest["runtime"]
-        )
-        if (copied / "predictions.csv").read_bytes() != (campaign / "predictions.csv").read_bytes():
-            raise ValueError("Prediction CSV differs from native receipts")
+    gpt = collect_pairs_csv(
+        package, frozen, campaign, executor=None, runtime=manifest["runtime"], offline=True
+    )
     hashes[str(campaign / "predictions.csv")] = _sha256(campaign / "predictions.csv")
     rows, selected, inputs = pair_inputs(package)
     hashes.update(inputs)

@@ -3,12 +3,19 @@
 import json
 from collections import defaultdict, Counter
 from pathlib import Path
+from ..lock_manager import acquire_output_lock
 from tempfile import TemporaryDirectory
 import requests
 
-from .dataset import _read_csv, _write_csv, _sha256
+from .dataset import relative_inputs, read_bound_manifest, _read_csv, _write_csv, _sha256
 from .d1_sense import sense_inputs, compare_sense_csv
-from .d1_compatibility import _save, _check_hashes, decode_compatibility, compatibility_metrics
+from .d1_compatibility import (
+    _save,
+    _check_hashes,
+    decode_compatibility,
+    compatibility_metrics,
+    validate_receipt_prefix,
+)
 from .d1_context_axes import aggregate_axes
 from .occurrence_evidence import _digest
 from ..scoring.d1 import D1Scorer
@@ -183,6 +190,13 @@ def _project(row, receipt, model):
 
 
 def collect_pairs_csv(package_dir, output_dir, *, model, http=None, runtime=None, policy=None):
+    with acquire_output_lock(Path(output_dir) / "campaign"):
+        return _collect(
+            package_dir, output_dir, model=model, http=http, runtime=runtime, policy=policy
+        )
+
+
+def _collect(package_dir, output_dir, *, model, http=None, runtime=None, policy=None):
     policy = policy or POLICY
     rows, selected, hashes = pair_inputs(package_dir, policy=policy)
     out = Path(output_dir)
@@ -198,17 +212,13 @@ def collect_pairs_csv(package_dir, output_dir, *, model, http=None, runtime=None
     )
     manifest = out / "manifest.json"
     if manifest.exists():
-        if json.loads(manifest.read_text()) != config:
+        if read_bound_manifest(manifest) != config:
             raise ValueError("Pair campaign changed")
     else:
         if list((out / "records").iterdir()):
             raise ValueError("Orphan pair receipts")
-        _save(manifest, config)
-    expected = {r["request_id"] + ".json": r for r in rows}
-    for path in (out / "records").iterdir():
-        if path.name not in expected:
-            raise ValueError("Foreign pair checkpoint")
-        _project(expected[path.name], json.loads(path.read_text()), model)
+        _save(manifest, dict(config, inputs=relative_inputs(out, hashes)))
+    validate_receipt_prefix(out, [row["request_id"] + ".json" for row in rows])
     scorer = D1Scorer(model=model, http=http)
     predictions = []
     for row in rows:
@@ -246,7 +256,7 @@ def compare_pairs_csv(package_dir, choice_campaign, pair_campaign, baseline_csv,
     campaign, out = map(Path, [pair_campaign, output_dir])
     if out.exists():
         raise FileExistsError(out)
-    config = json.loads((campaign / "manifest.json").read_text())
+    config = read_bound_manifest(campaign / "manifest.json")
     rows, selected, hashes = pair_inputs(package_dir, policy=config["policy"])
     if (
         config["schema"] != "sense-pair-campaign-v1"

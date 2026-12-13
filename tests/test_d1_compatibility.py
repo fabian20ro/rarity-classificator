@@ -287,3 +287,23 @@ def test_report_rejects_misattributed_provenance(tmp_path, defect):
     with pytest.raises(ValueError):
         compare_compatibility_csv(vocab, pack, out, tmp_path / "report")
     assert not (tmp_path / "report/report.json").exists()
+
+
+@pytest.mark.parametrize("damage", ["model", "missing"])
+def test_resume_validates_saved_model_and_published_receipts_before_http(tmp_path, damage):
+    vocab, pack = fixture(tmp_path)
+    http = session()
+    http.post.return_value = response(native())
+    out = tmp_path / "out"
+    collect_compatibility_csv(vocab, pack, out, model="d1-3b", http=http)
+    path = next((out / "records").glob("*.json"))
+    if damage == "missing":
+        path.unlink()
+    else:
+        receipt = json.loads(path.read_text())
+        receipt["request"]["model"] = "stale"
+        path.write_text(json.dumps(receipt))
+    http.reset_mock()
+    with pytest.raises(ValueError):
+        collect_compatibility_csv(vocab, pack, out, model="d1-3b", http=http)
+    assert not http.mock_calls

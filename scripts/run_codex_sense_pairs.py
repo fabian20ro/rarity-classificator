@@ -27,6 +27,21 @@ def options(config):
     return args
 
 
+def replay_receipts(directory, *, package=None, frozen=None):
+    """Check only the frozen data, protocol digest, native receipts and CSV."""
+    directory = directory.resolve()
+    path = directory / "protocol.json"
+    protocol = json.loads(path.read_text())
+    return collect_pairs_csv(
+        (package or directory / protocol["package"]).resolve(),
+        (frozen or directory / protocol["frozen"]).resolve(),
+        directory / "campaign",
+        executor=None,
+        runtime={"protocol_sha256": _sha256(path)},
+        offline=True,
+    )
+
+
 def run(directory, *, offline=False):
     directory = directory.resolve()
     protocol = json.loads((directory / "protocol.json").read_text())
@@ -100,6 +115,7 @@ def run(directory, *, offline=False):
             Path(protocol["frozen"]),
             directory / "campaign",
             executor=execute,
+            offline=offline,
             runtime={"protocol_sha256": _sha256(directory / "protocol.json")},
         )
     finally:
@@ -109,6 +125,20 @@ def run(directory, *, offline=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    parser.add_argument("--offline", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--offline", action="store_true")
+    mode.add_argument(
+        "--receipts-only",
+        action="store_true",
+        help="Offline CSV replay without attesting the historical runtime or unrelated files",
+    )
+    parser.add_argument("--package", type=Path)
+    parser.add_argument("--frozen", type=Path)
     args = parser.parse_args()
-    print("Verified pairs:", len(run(args.directory, offline=args.offline)))
+    if args.receipts_only:
+        rows = replay_receipts(args.directory, package=args.package, frozen=args.frozen)
+        print("Receipt-only replay (runtime not verified), pairs:", len(rows))
+    elif args.package or args.frozen:
+        parser.error("--package and --frozen require --receipts-only")
+    else:
+        print("Verified pairs:", len(run(args.directory, offline=args.offline)))

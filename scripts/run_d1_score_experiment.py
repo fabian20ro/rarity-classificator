@@ -228,6 +228,50 @@ def main(out):
                 items,
                 allow_historical_incomplete=(arm == "A"),
             )
+        if pairs or sense or semantic:
+            campaign = out / "campaigns" / cohort / arm
+            from classificator.evaluation.d1_compatibility import validate_receipt_prefix
+            from classificator.evaluation.dataset import read_bound_manifest
+
+            key = "request_id" if pairs else "record_id" if sense else "context_id"
+            names = [row[key] + ".json" for row in rows]
+            validate_receipt_prefix(campaign, names)
+            manifest = campaign / "manifest.json"
+            if not manifest.exists():
+                if (campaign / "records").exists() and any((campaign / "records").iterdir()):
+                    raise ValueError("Orphan checkpoint before model load")
+                continue
+            saved = read_bound_manifest(manifest)
+            previous = saved["runtime"]
+            if (
+                saved["model"] != model
+                or previous["protocol_sha256"] != sha(out / "protocol.json")
+                or previous["runner_sha256"] != sha(__file__)
+                or previous["load_config"] != protocol["runtime"]
+                or previous["model_file_sha256"] != protocol["model_file_sha256"]
+            ):
+                raise ValueError("Campaign checkpoint runtime changed")
+            if pairs:
+                from classificator.evaluation.d1_sense_pairs import _project
+            elif sense:
+                from classificator.evaluation.d1_sense import _project
+            else:
+                from classificator.evaluation.d1_compatibility import validate_compatibility_receipt
+
+            for row, name in zip(rows, names):
+                path = campaign / "records" / name
+                if not path.exists():
+                    break
+                receipt = json.loads(path.read_text())
+                if semantic:
+                    validate_compatibility_receipt(
+                        receipt,
+                        row,
+                        compatibility_question(arm if axes or observed else "joint"),
+                        model,
+                    )
+                else:
+                    _project(row, receipt, model)
     check_protected()
     generator_idle()
     try:

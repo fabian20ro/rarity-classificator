@@ -707,3 +707,9 @@ cannot establish the quality of the target passage.
 even with perfect Jaccard, precision and recall. Reject ambiguous identities
 before aggregation and plan writes from the exact rows that passed. Keep the
 row snapshot out of serialized audit summaries used by other workflows.
+
+**[2026-12-13]** A missing receipt inside a sequential history is different
+from an unfinished suffix. Validate the full filename sequence and published
+CSV presence before resuming. Verify archived predictions without writing
+into the campaign. Report historical runtime verification separately when the
+pinned executable has disappeared.

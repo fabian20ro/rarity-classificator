@@ -46,7 +46,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from ..models import BaseWordRow
-from .dataset import _read_csv, _write_csv, _sha256
+from .dataset import resolve_inputs, _read_csv, _write_csv, _sha256
 from .lexical_evidence import read_lexical_evidence
 
 
@@ -204,7 +204,7 @@ def compare_observed_pos_csv(
             {str(p.resolve()): _sha256(p) for p in Path(folder).rglob("*") if p.is_file()}
         )
     manifest = json.loads((pack / "manifest.json").read_text())
-    lexical = [Path(p) for p in manifest["inputs"] if Path(p).name == "lexical.csv"]
+    lexical = [Path(p) for p in resolve_inputs(pack, manifest["inputs"]) if Path(p).name == "lexical.csv"]
     if len(lexical) != 1:
         raise ValueError("Require single bound lexical source")
     references = {

@@ -14,7 +14,7 @@ from .fineweb_fallback import _evidence as read_fineweb
 from .wordfreq_baseline import _source as read_wordfreq
 from .lexical_evidence import read_lexical_evidence, missing_definition_pos
 from .definition_frequency import TOKEN
-from .dataset import _lexeme, _sha256, _vocabulary, _write_csv, _read_csv
+from .dataset import relative_inputs, _lexeme, _sha256, _vocabulary, _write_csv, _read_csv
 from .judge_comparison import _indexed
 
 POLICY = "local-usage-evidence-v1"
@@ -298,7 +298,6 @@ def build_usage_evidence(
         )
     provenance = dict(
         policy=POLICY,
-        inputs=hashes,
         wordfreq=wf_source,
         fineweb=dict(
             revision=fm["protocol"]["revision"],
@@ -338,6 +337,7 @@ def build_usage_evidence(
         (staged / "prompt-evidence.jsonl").write_text(
             "".join(json.dumps(r, ensure_ascii=False, allow_nan=False) + "\n" for r in prompt)
         )
+        provenance["inputs"] = relative_inputs(output_dir, hashes)
         for name, value in [("coverage.json", coverage), ("source-provenance.json", provenance)]:
             (staged / name).write_text(
                 json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
@@ -348,7 +348,7 @@ def build_usage_evidence(
             json.dumps(
                 dict(
                     policy=POLICY,
-                    inputs=hashes,
+                    inputs=provenance["inputs"],
                     artifacts={p.name: _sha256(p) for p in staged.iterdir()},
                 ),
                 indent=2,
