@@ -713,3 +713,7 @@ from an unfinished suffix. Validate the full filename sequence and published
 CSV presence before resuming. Verify archived predictions without writing
 into the campaign. Report historical runtime verification separately when the
 pinned executable has disappeared.
+
+**[2026-12-13]** Mapping equality ignores key order. In a Choice experiment,
+compare the ordered criterion keys as well as their definitions. The same
+permutation passed two former validators and failed the paired-sense validator.

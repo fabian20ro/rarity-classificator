@@ -1,24 +1,17 @@
 """Bounded exact-occurrence/single-sense verification; no rarity or DB operations."""
 
 import json
-from collections import defaultdict, Counter
+from collections import Counter, defaultdict
 from pathlib import Path
-from ..lock_manager import acquire_output_lock
 from tempfile import TemporaryDirectory
-import requests
 
-from .dataset import relative_inputs, read_bound_manifest, _read_csv, _write_csv, _sha256
-from .d1_sense import sense_inputs, compare_sense_csv
-from .d1_compatibility import (
-    _save,
-    _check_hashes,
-    decode_compatibility,
-    compatibility_metrics,
-    validate_receipt_prefix,
-)
+from .d1_choice import collect_choices, validate_compatibility_receipt
+from .d1_compatibility import compatibility_metrics
 from .d1_context_axes import aggregate_axes
+from .d1_sense import compare_sense_csv, sense_inputs
+from .dataset import _read_csv, _sha256, _write_csv, read_bound_manifest
 from .occurrence_evidence import _digest
-from ..scoring.d1 import D1Scorer
+from .semantic_campaign import _check_hashes, _save
 
 POLICY = dict(
     schema="sense-pairs-v1",
@@ -155,32 +148,7 @@ def pair_inputs(package_dir, *, policy=None):
 
 
 def _project(row, receipt, model):
-    if any(receipt.get(k) != v for k, v in row.items()):
-        raise ValueError("Pair checkpoint input changed")
-    if receipt["status"] != "complete":
-        raise RuntimeError("Incomplete pair checkpoint")
-    identity = receipt["model_identity"]
-    if (
-        identity["key"] != model
-        or identity["type"] != "decision"
-        or len(identity["loaded_instances"]) != 1
-    ):
-        raise ValueError("Pair model identity changed")
-    expected = dict(
-        model=identity["loaded_instances"][0]["id"],
-        state=row["state"],
-        questions=dict(compatibility=row["question"]),
-    )
-    if (
-        receipt["request"] != expected
-        or list(receipt["request"]["questions"]["compatibility"]["criteria"])
-        != list(row["question"]["criteria"])
-        or list(receipt["question"]["criteria"]) != list(row["question"]["criteria"])
-    ):
-        raise ValueError("Pair request/order changed")
-    label, probs = decode_compatibility(receipt["response"], labels=QUESTION["criteria"])
-    if receipt["prediction"] != label:
-        raise ValueError("Pair prediction changed")
+    label, probs = validate_compatibility_receipt(receipt, row, row["question"], model)
     return {
         **{k: row[k] for k in FIELDS if k in row},
         "word": row["state"]["word"],
@@ -190,17 +158,8 @@ def _project(row, receipt, model):
 
 
 def collect_pairs_csv(package_dir, output_dir, *, model, http=None, runtime=None, policy=None):
-    with acquire_output_lock(Path(output_dir) / "campaign"):
-        return _collect(
-            package_dir, output_dir, model=model, http=http, runtime=runtime, policy=policy
-        )
-
-
-def _collect(package_dir, output_dir, *, model, http=None, runtime=None, policy=None):
     policy = policy or POLICY
     rows, selected, hashes = pair_inputs(package_dir, policy=policy)
-    out = Path(output_dir)
-    (out / "records").mkdir(parents=True, exist_ok=True)
     config = dict(
         schema="sense-pair-campaign-v1",
         model=model,
@@ -210,46 +169,9 @@ def _collect(package_dir, output_dir, *, model, http=None, runtime=None, policy=
         runtime=runtime or {},
         selected=selected,
     )
-    manifest = out / "manifest.json"
-    if manifest.exists():
-        if read_bound_manifest(manifest) != config:
-            raise ValueError("Pair campaign changed")
-    else:
-        if list((out / "records").iterdir()):
-            raise ValueError("Orphan pair receipts")
-        _save(manifest, dict(config, inputs=relative_inputs(out, hashes)))
-    validate_receipt_prefix(out, [row["request_id"] + ".json" for row in rows])
-    scorer = D1Scorer(model=model, http=http)
-    predictions = []
-    for row in rows:
-        path = out / "records" / (row["request_id"] + ".json")
-        if path.exists():
-            receipt = json.loads(path.read_text())
-        else:
-            identity = scorer.preflight()
-            payload = dict(
-                model=identity["loaded_instances"][0]["id"],
-                state=row["state"],
-                questions=dict(compatibility=row["question"]),
-            )
-            receipt = dict(**row, status="started", request=payload, response="")
-            _save(path, receipt)
-            try:
-                reply = scorer.http.post(
-                    scorer.base_url + "/v1/systemone", json=payload, timeout=120
-                )
-                receipt["response"] = reply.text
-                reply.raise_for_status()
-                label, _ = decode_compatibility(reply.text, labels=QUESTION["criteria"])
-            except (ValueError, KeyError, TypeError, requests.RequestException) as exc:
-                _save(path, dict(receipt, status="failed", error=str(exc)))
-                raise RuntimeError("Pair request failed; explicit recovery required") from exc
-            receipt.update(status="complete", prediction=label, model_identity=identity)
-            _save(path, receipt)
-        predictions.append(_project(row, receipt, model))
-    _check_hashes(hashes)
-    _write_csv(out / "predictions.csv", FIELDS, predictions)
-    return predictions
+    return collect_choices(
+        output_dir, rows, config, key="request_id", project=_project, http=http, fields=FIELDS
+    )
 
 
 def compare_pairs_csv(package_dir, choice_campaign, pair_campaign, baseline_csv, output_dir):

@@ -1,16 +1,14 @@
 """Exact-occurrence semantic Choice, separate from rarity and corpus eligibility."""
 
 import json
-import requests
 from pathlib import Path
-from ..lock_manager import acquire_output_lock
 
-from .dataset import relative_inputs, read_bound_manifest, _read_csv, _write_csv, _sha256
-from .d1_compatibility import _check_hashes, _save, decode_compatibility, validate_receipt_prefix
-from .occurrence_evidence import _digest
-from ..scoring.d1 import D1Scorer
 from ..models import BaseWordRow
+from .d1_choice import collect_choices, validate_compatibility_receipt
+from .dataset import _read_csv, _sha256, _write_csv, read_bound_manifest
 from .lexical_evidence import read_lexical_evidence
+from .occurrence_evidence import _digest
+from .semantic_campaign import _check_hashes, _save
 
 QUESTION = dict(
     type="choice",
@@ -149,33 +147,19 @@ def sense_inputs(package_dir):
     return sorted(rows, key=lambda r: r["occurrence_id"]), hashes
 
 
+def _local_receipt(row):
+    if row["sense_map"]:
+        return None
+    return dict(**row, status="no_local_senses", request=None, response=None, prediction="unclear")
+
+
 def _project(row, receipt, model):
-    if any(receipt.get(k) != v for k, v in row.items()):
-        raise ValueError("Changed checkpoint input")
-    if not row["sense_map"]:
-        if receipt["status"] != "no_local_senses" or receipt.get("request") is not None:
+    if row["sense_map"]:
+        label, probs = validate_compatibility_receipt(receipt, row, row["question"], model)
+    else:
+        if receipt != _local_receipt(row):
             raise ValueError("Invalid deterministic abstention")
         label, probs = "unclear", {}
-    else:
-        if receipt["status"] != "complete":
-            raise RuntimeError("Incomplete/failed checkpoint")
-        request = receipt["request"]
-        identity = receipt["model_identity"]
-        if (
-            identity["key"] != model
-            or identity["type"] != "decision"
-            or len(identity["loaded_instances"]) != 1
-            or request
-            != dict(
-                model=identity["loaded_instances"][0]["id"],
-                state=row["state"],
-                questions=dict(compatibility=row["question"]),
-            )
-        ):
-            raise ValueError("Changed model/request checkpoint")
-        label, probs = decode_compatibility(receipt["response"], labels=row["question"]["criteria"])
-    if receipt["prediction"] != label:
-        raise ValueError("Changed checkpoint prediction")
     selected = row["sense_map"].get(label, {})
     return dict(
         occurrence_id=row["occurrence_id"],
@@ -197,14 +181,7 @@ def _project(row, receipt, model):
 
 
 def collect_sense_csv(package_dir, output_dir, *, model, http=None, runtime=None):
-    with acquire_output_lock(Path(output_dir) / "campaign"):
-        return _collect(package_dir, output_dir, model=model, http=http, runtime=runtime)
-
-
-def _collect(package_dir, output_dir, *, model, http=None, runtime=None):
     rows, hashes = sense_inputs(package_dir)
-    out = Path(output_dir)
-    (out / "records").mkdir(parents=True, exist_ok=True)
     config = dict(
         schema="occurrence-sense-choice-v1",
         inputs=hashes,
@@ -212,57 +189,22 @@ def _collect(package_dir, output_dir, *, model, http=None, runtime=None):
         question=QUESTION,
         runtime=runtime or {},
     )
-    manifest = out / "manifest.json"
-    if manifest.exists():
-        if read_bound_manifest(manifest) != config:
-            raise ValueError("Campaign configuration changed")
-    else:
-        if list((out / "records").iterdir()):
-            raise ValueError("Orphan checkpoints")
-        _save(manifest, dict(config, inputs=relative_inputs(out, hashes)))
-    validate_receipt_prefix(out, [row["record_id"] + ".json" for row in rows])
-    scorer = D1Scorer(model=model, http=http)
-    predictions = []
-    for row in rows:
-        path = out / "records" / (row["record_id"] + ".json")
-        if path.exists():
-            receipt = json.loads(path.read_text())
-        elif not row["sense_map"]:
-            receipt = dict(
-                **row, status="no_local_senses", request=None, response=None, prediction="unclear"
-            )
-            _save(path, receipt)
-        else:
-            identity = scorer.preflight()
-            payload = dict(
-                model=identity["loaded_instances"][0]["id"],
-                state=row["state"],
-                questions=dict(compatibility=row["question"]),
-            )
-            receipt = dict(**row, status="started", request=payload, response="")
-            _save(path, receipt)
-            try:
-                response = scorer.http.post(
-                    scorer.base_url + "/v1/systemone", json=payload, timeout=120
-                )
-                receipt["response"] = response.text
-                response.raise_for_status()
-                label, _ = decode_compatibility(response.text, labels=row["question"]["criteria"])
-            except (ValueError, KeyError, TypeError, requests.RequestException) as error:
-                _save(path, dict(receipt, status="failed", error=str(error)))
-                raise RuntimeError("Sense request failed; checkpoint retained") from error
-            receipt.update(status="complete", prediction=label, model_identity=identity)
-            _save(path, receipt)
-        predictions.append(_project(row, receipt, model))
-    _check_hashes(hashes)
-    _write_csv(out / "predictions.csv", list(predictions[0]), predictions)
-    return predictions
+    return collect_choices(
+        output_dir,
+        rows,
+        config,
+        key="record_id",
+        project=_project,
+        http=http,
+        local_receipt=_local_receipt,
+    )
 
 
 def compare_sense_csv(package_dir, campaign_dir, baseline_csv, output_dir):
-    from collections import defaultdict, Counter
+    from collections import Counter, defaultdict
     from tempfile import TemporaryDirectory
-    from .d1_compatibility import compatibility_metrics, LABELS
+
+    from .d1_compatibility import LABELS, compatibility_metrics
     from .d1_context_axes import aggregate_axes
 
     campaign, base, out = map(Path, [campaign_dir, baseline_csv, output_dir])

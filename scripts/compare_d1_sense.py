@@ -9,7 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from classificator.evaluation.dataset import _read_csv, _sha256
-from classificator.evaluation.d1_compatibility import _check_hashes, _save
+from classificator.evaluation.semantic_campaign import _check_hashes, _save
 from classificator.evaluation.d1_sense import sense_inputs, compare_sense_csv, QUESTION
 
 

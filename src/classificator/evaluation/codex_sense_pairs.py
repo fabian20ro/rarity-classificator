@@ -1,16 +1,16 @@
 """Blinded single-sense Codex comparison. No probabilities or rarity predictions."""
 
 import json
-from contextlib import nullcontext
 import math
 import time
-from tempfile import TemporaryDirectory
+from contextlib import nullcontext
 from pathlib import Path
+
 from ..lock_manager import acquire_output_lock
 from .codex_judge import native_answer
 from .d1_sense_pairs import pair_inputs
-from .d1_compatibility import _save, _check_hashes, validate_receipt_prefix
-from .dataset import relative_inputs, read_bound_manifest, _sha256, _write_csv
+from .dataset import _sha256
+from .semantic_campaign import _save, prepare_records, publish_predictions
 
 MODEL = "gpt-6-luna"
 SCHEMA = dict(
@@ -49,19 +49,7 @@ def _collect(package_dir, frozen_json, out, *, executor, runtime, offline=False)
         inputs=hashes,
         runtime=runtime,
     )
-    if not offline:
-        out.mkdir(parents=True, exist_ok=True)
-    manifest = out / "manifest.json"
-    if manifest.exists() and read_bound_manifest(manifest) != config:
-        raise ValueError("Campaign configuration changed")
-    records = out / "records"
-    if not manifest.exists():
-        if offline or (records.exists() and any(records.iterdir())):
-            raise ValueError("Missing campaign manifest")
-        _save(manifest, dict(config, inputs=relative_inputs(out, hashes)))
-    if not offline:
-        records.mkdir(exist_ok=True)
-    validate_receipt_prefix(out, [row["pair_id"] + ".json" for row in rows])
+    records = prepare_records(out, config, rows, "pair_id", offline=offline)
     predictions = []
     sessions = set()
     previous_finish = 0
@@ -127,14 +115,4 @@ def _collect(package_dir, frozen_json, out, *, executor, runtime, offline=False)
             }
             | dict(prediction=answer["label"])
         )
-    _check_hashes(hashes)
-    with TemporaryDirectory(dir=None if offline else out) as temp:
-        rebuilt = Path(temp) / "predictions.csv"
-        _write_csv(rebuilt, list(predictions[0]), predictions)
-        saved = out / "predictions.csv"
-        if offline:
-            if not saved.is_file() or rebuilt.read_bytes() != saved.read_bytes():
-                raise ValueError("Prediction CSV differs from native receipts")
-        else:
-            rebuilt.replace(saved)
-    return predictions
+    return publish_predictions(out, hashes, predictions, offline=offline)
