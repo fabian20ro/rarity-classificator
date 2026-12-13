@@ -726,3 +726,8 @@ correct. Compare per-method cohort counts, never CSV sizes across experiments.
 empty destination despite an earlier existence check. Use atomic no-replace
 semantics. Before sealing nested predictions, compare their current digests
 to the inner manifest or the parent can certify a changed comparator.
+
+**[2026-12-14]** Verify nested manifests independently. A regenerated outer
+digest can cover an altered child result that still contradicts its own
+manifest. Historical D1 directories also contain unsealed audit files.
+Report these separately and never execute them during integrity checks.

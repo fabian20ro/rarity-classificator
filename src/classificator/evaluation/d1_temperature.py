@@ -7,9 +7,10 @@ from pathlib import Path
 
 from .d1_calibration import evaluate_d1_calibration
 from . import d1_reporting as reporting
+from .d1_archive import TEMPERATURE
 from .d1_publication import publication
 
-POLICY = "d1-relative-temperature-v1"
+POLICY = TEMPERATURE
 METHODS = ["baseline", "d1_native", "d1_calibrated", "d1_temperature"]
 EPSILON = 1e-12
 BETA_BOUNDS = (0.05, 20.0)
@@ -130,7 +131,6 @@ def evaluate_d1_temperature(input_dir, references_csv, output_dir):
         POLICY,
         input_dir,
         references_csv,
-        required=("protocol.json", "fits.json", "comparators/manifest.json"),
     ) as (
         staged,
         inputs,

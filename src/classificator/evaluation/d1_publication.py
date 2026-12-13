@@ -9,6 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from .dataset import _sha256
+from .d1_archive import CHILD, required_files
 
 
 def _fingerprints(paths):
@@ -32,7 +33,6 @@ def publication(
     *,
     extra_inputs=(),
     metadata=None,
-    required,
 ):
     """Capture provenance before evaluation and validate again before publishing."""
     output = Path(output_dir)
@@ -51,7 +51,9 @@ def publication(
         staged.mkdir()
         yield staged, inputs
         artifacts = _artifacts(staged)
-        expected = {"predictions.csv", "severe-cases.csv", "report.json", *required}
+        expected = required_files(policy)
+        if policy in CHILD:
+            expected.add("comparators/manifest.json")
         if missing := expected.difference(artifacts):
             raise ValueError(f"Incomplete D1 output: {sorted(missing)}")
         if "comparators/manifest.json" in expected:

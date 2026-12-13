@@ -7,9 +7,10 @@ from pathlib import Path
 
 from .d1_temperature import evaluate_d1_temperature
 from . import d1_reporting as reporting
+from .d1_archive import BIAS
 from .d1_publication import publication
 
-POLICY = "d1-regularized-class-bias-v1"
+POLICY = BIAS
 METHODS = ["baseline", "d1_native", "d1_calibrated", "d1_temperature", "d1_class_bias"]
 EPSILON = 1e-12
 LAMBDAS = [None, 10.0, 1.0, 0.1, 0.01]  # None = identity, strongest regularization.
@@ -139,7 +140,6 @@ def evaluate_d1_class_bias(input_dir, references_csv, output_dir):
         POLICY,
         input_dir,
         references_csv,
-        required=("protocol.json", "fits.json", "comparators/manifest.json"),
     ) as (
         staged,
         inputs,

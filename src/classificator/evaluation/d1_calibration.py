@@ -6,11 +6,12 @@ from pathlib import Path
 
 from .dataset import _sha256, _game_key
 from . import d1_reporting as reporting
+from .d1_archive import AFFINE
 from .d1_publication import publication
 from .frequency_calibration import _fit as fit_frequency
 from .judge_comparison import _indexed, _metrics
 
-POLICY = "d1-monotone-affine-v3"
+POLICY = AFFINE
 METHODS = [
     "historical_baseline",
     "baseline",
@@ -207,9 +208,7 @@ def evaluate_d1_calibration(input_dir, references_csv, output_dir):
     metadata = dict(
         implementation_sha256=implementation[Path(__file__).name], implementation=implementation
     )
-    with publication(
-        output_dir, POLICY, input_dir, references_csv, required=("fits.json",), metadata=metadata
-    ) as (
+    with publication(output_dir, POLICY, input_dir, references_csv, metadata=metadata) as (
         staged,
         _,
     ):
