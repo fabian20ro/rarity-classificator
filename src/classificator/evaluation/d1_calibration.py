@@ -3,10 +3,10 @@
 import json
 import math
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 from .dataset import _sha256, _game_key
 from . import d1_reporting as reporting
+from .d1_publication import publication
 from .frequency_calibration import _fit as fit_frequency
 from .judge_comparison import _indexed, _metrics
 
@@ -203,83 +203,67 @@ def load_d1_evaluation_inputs(input_dir, references_csv):
 
 def evaluate_d1_calibration(input_dir, references_csv, output_dir):
     """Frozen feature CSV + references -> OOF150 / full150-to50 CSVs and fit ledger."""
-    input_dir, output_dir = Path(input_dir), Path(output_dir)
-    if output_dir.exists() or output_dir.is_symlink():
-        raise FileExistsError(output_dir)
-    rows, manifest = load_d1_evaluation_inputs(input_dir, references_csv)
-    pilot = [r for r in rows if r["cohort"] == "150"]
-    challenge = [r for r in rows if r["cohort"] == "50"]
-    fits, predictions = {}, []
-    for fold in manifest["folds"]:
-        result, fitted = _run_split(
-            [r for r in pilot if r["fold"] != fold], [r for r in pilot if r["fold"] == fold]
-        )
+    implementation = reporting.implementation_hashes()
+    metadata = dict(
+        implementation_sha256=implementation[Path(__file__).name], implementation=implementation
+    )
+    with publication(
+        output_dir, POLICY, input_dir, references_csv, required=("fits.json",), metadata=metadata
+    ) as (
+        staged,
+        _,
+    ):
+        rows, manifest = load_d1_evaluation_inputs(input_dir, references_csv)
+        pilot = [r for r in rows if r["cohort"] == "150"]
+        challenge = [r for r in rows if r["cohort"] == "50"]
+        fits, predictions = {}, []
+        for fold in manifest["folds"]:
+            result, fitted = _run_split(
+                [r for r in pilot if r["fold"] != fold], [r for r in pilot if r["fold"] == fold]
+            )
+            predictions.extend(result)
+            fits["outer:" + fold] = fitted
+        result, fits["full150"] = _run_split(pilot, challenge)
         predictions.extend(result)
-        fits["outer:" + fold] = fitted
-    result, fits["full150"] = _run_split(pilot, challenge)
-    predictions.extend(result)
-    predictions.sort(key=lambda r: (r["cohort"] != "150", int(r["word_id"])))
-    report = dict(policy=POLICY, cohorts={}, paired={}, decisions={}, automatic_promotion=False)
-    for cohort in ["150", "50"]:
-        group = [r for r in predictions if r["cohort"] == cohort]
-        subsets = reporting.subsets(group)
-        report["paired"][cohort] = {
-            m: reporting.paired(subsets, m, "baseline")
-            for m in ["d1_calibrated", "baseline_calibrated", "combined"]
-        }
-        report["cohorts"][cohort] = reporting.metrics(subsets, METHODS)
+        predictions.sort(key=lambda r: (r["cohort"] != "150", int(r["word_id"])))
+        report = dict(policy=POLICY, cohorts={}, paired={}, decisions={}, automatic_promotion=False)
+        for cohort in ["150", "50"]:
+            group = [r for r in predictions if r["cohort"] == cohort]
+            subsets = reporting.subsets(group)
+            report["paired"][cohort] = {
+                m: reporting.paired(subsets, m, "baseline")
+                for m in ["d1_calibrated", "baseline_calibrated", "combined"]
+            }
+            report["cohorts"][cohort] = reporting.metrics(subsets, METHODS)
 
-    for candidate in ["d1_calibrated", "baseline_calibrated", "combined"]:
-        primary = reporting.gate(report["cohorts"], candidate, "baseline")
-        added = reporting.gate(report["cohorts"], candidate, "baseline_calibrated")
-        report["decisions"][candidate] = dict(
-            passes_vs_baseline=primary["passes"],
-            adds_value_vs_baseline_calibrated=added["passes"],
-            baseline_gate=primary,
-            added_value_gate=added,
-        )
-    report["by_fold"] = {
-        fold: {
-            m: _metrics([r for r in predictions if r["cohort"] == "150" and r["fold"] == fold], m)
-            for m in METHODS
+        for candidate in ["d1_calibrated", "baseline_calibrated", "combined"]:
+            primary = reporting.gate(report["cohorts"], candidate, "baseline")
+            added = reporting.gate(report["cohorts"], candidate, "baseline_calibrated")
+            report["decisions"][candidate] = dict(
+                passes_vs_baseline=primary["passes"],
+                adds_value_vs_baseline_calibrated=added["passes"],
+                baseline_gate=primary,
+                added_value_gate=added,
+            )
+        report["by_fold"] = {
+            fold: {
+                m: _metrics(
+                    [r for r in predictions if r["cohort"] == "150" and r["fold"] == fold], m
+                )
+                for m in METHODS
+            }
+            for fold in manifest["folds"]
         }
-        for fold in manifest["folds"]
-    }
-    report["limitations"] = [
-        "Reused development labels; 50 is an explored risk-selected challenge set, not independent validation.",
-        "Wordfreq thresholds refitted inside each outer training fold; historical LOGO baseline is descriptive only.",
-        "Meta-training baseline covariates are in-sample for the outer training set; all reported150 predictions remain out-of-fold.",
-        "Squared-error fit and nonnegative coefficients fixed before results; no parameter search or loss tuning.",
-        "No automatic promotion, new labels, model calls or database access.",
-    ]
-    output_dir.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(dir=output_dir.parent, prefix=".d1-calibration-") as temporary:
-        staged = Path(temporary) / "output"
-        staged.mkdir()
+        report["limitations"] = [
+            "Reused development labels; 50 is an explored risk-selected challenge set, not independent validation.",
+            "Wordfreq thresholds refitted inside each outer training fold; historical LOGO baseline is descriptive only.",
+            "Meta-training baseline covariates are in-sample for the outer training set; all reported150 predictions remain out-of-fold.",
+            "Squared-error fit and nonnegative coefficients fixed before results; no parameter search or loss tuning.",
+            "No automatic promotion, new labels, model calls or database access.",
+        ]
         reporting.write_predictions(staged, predictions, METHODS)
         for name, value in [("fits.json", fits), ("report.json", report)]:
             (staged / name).write_text(
                 json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
             )
-        (staged / "manifest.json").write_text(
-            json.dumps(
-                dict(
-                    policy=POLICY,
-                    inputs={
-                        str(p.resolve()): _sha256(p)
-                        for p in [
-                            input_dir / "features.csv",
-                            input_dir / "inputs.json",
-                            Path(references_csv),
-                        ]
-                    },
-                    implementation_sha256=_sha256(Path(__file__)),
-                    implementation=reporting.implementation_hashes(),
-                    artifacts={p.name: _sha256(p) for p in staged.iterdir()},
-                ),
-                indent=2,
-            )
-            + "\n"
-        )
-        staged.rename(output_dir)
     return report
