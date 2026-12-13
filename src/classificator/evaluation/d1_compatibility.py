@@ -1,18 +1,17 @@
 """Source-bounded semantic compatibility. No rarity scores or database operations."""
 
 import json
-import math
 import re
-import requests
 from pathlib import Path
-from ..lock_manager import acquire_output_lock
 
-from ..scoring.d1 import D1Scorer, _unique_object
-from .dataset import relative_inputs, read_bound_manifest, _read_csv, _write_csv, _sha256
-from .d1_usage import usage_inputs
+from .d1_choice import LABELS, collect_choices, validate_compatibility_receipt
+from .d1_choice import decode_compatibility as decode_compatibility
 from .d1_context_questions import QUESTIONS
+from .d1_usage import usage_inputs
+from .dataset import _read_csv, _sha256, _write_csv, read_bound_manifest
+from .semantic_campaign import _check_hashes, _save
+from .semantic_campaign import validate_receipt_prefix as validate_receipt_prefix
 
-LABELS = ("compatible", "incompatible", "unclear")
 QUESTION = {
     "type": "choice",
     "instructions": (
@@ -83,35 +82,6 @@ def compatibility_inputs(vocabulary_csv, package_dir, *, variant="joint"):
     return sorted(result, key=lambda r: r["context_id"])
 
 
-def decode_compatibility(raw, *, labels=LABELS):
-    value = json.loads(raw, object_pairs_hook=_unique_object)
-    if set(value["answers"]) != {"compatibility"}:
-        raise ValueError("Expected only compatibility answer")
-    answer = value["answers"]["compatibility"]
-    probs = answer["probabilities"]
-    if answer.get("type") != "choice" or set(probs) != set(labels):
-        raise ValueError("Expected configured Choice probabilities")
-    if any(
-        type(p) not in (int, float) or not math.isfinite(p) or not 0 <= p <= 1
-        for p in probs.values()
-    ):
-        raise ValueError("Invalid probability")
-    if not math.isclose(sum(probs.values()), 1, abs_tol=1e-6):
-        raise ValueError("Probabilities must sum to one")
-    choice = answer["choice"]
-    if choice not in labels or probs[choice] != max(probs.values()):
-        raise ValueError("Choice must be a maximal-probability label")
-    # Conservative deterministic tie policy: abstain even if API picks a tied class.
-    predicted = choice if sum(p == probs[choice] for p in probs.values()) == 1 else "unclear"
-    return predicted, probs
-
-
-def _save(path, value):
-    temp = path.with_suffix(".tmp")
-    temp.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
-    temp.replace(path)
-
-
 def _input_hashes(vocabulary_csv, package_dir):
     pack = Path(package_dir)
     manifest_path = pack / "manifest.json"
@@ -127,74 +97,12 @@ def _input_hashes(vocabulary_csv, package_dir):
     return result
 
 
-def _check_hashes(hashes):
-    if any(_sha256(Path(p)) != digest for p, digest in hashes.items()):
-        raise ValueError("Source changed")
-
-
-def _validate_request(receipt, row, question, model):
-    request = receipt["request"]
-    identity = receipt["model_identity"]
-    if (
-        identity["key"] != model
-        or identity["type"] != "decision"
-        or len(identity["loaded_instances"]) != 1
-        or request["model"] != identity["loaded_instances"][0]["id"]
-    ):
-        raise ValueError("Receipt model provenance differs")
-    if (
-        set(request) != {"model", "state", "questions"}
-        or request["state"] != row["state"]
-        or request["questions"] != dict(compatibility=question)
-    ):
-        raise ValueError("Receipt checkpoint request differs from frozen inputs")
-
-
-def validate_compatibility_receipt(receipt, row, question, model):
-    if receipt.get("status") != "complete":
-        raise RuntimeError("Incomplete/failed checkpoint; explicit recovery required")
-    if any(receipt.get(k) != v for k, v in row.items()):
-        raise ValueError("Changed checkpoint")
-    _validate_request(receipt, row, question, model)
-    predicted, probs = decode_compatibility(receipt["response"], labels=question["criteria"])
-    if receipt["prediction"] != predicted:
-        raise ValueError("Changed checkpoint prediction")
-    return predicted, probs
-
-
-def validate_receipt_prefix(out, names):
-    """Only an unfinished suffix can safely be submitted in a sequential campaign."""
-    records = out / "records"
-    present = {p.name for p in records.iterdir()} if records.exists() else set()
-    if len(set(names)) != len(names) or present != set(names[: len(present)]):
-        raise ValueError("Unexpected checkpoint or gap in campaign history")
-    if len(present) < len(names) and (out / "predictions.csv").exists():
-        raise ValueError("Missing checkpoint from published campaign")
-
-
 def collect_compatibility_csv(
-    vocabulary_csv, package_dir, output_dir, *, model, http=None, runtime=None, variant="joint"
-):
-    with acquire_output_lock(Path(output_dir) / "campaign"):
-        return _collect(
-            vocabulary_csv,
-            package_dir,
-            output_dir,
-            model=model,
-            http=http,
-            runtime=runtime,
-            variant=variant,
-        )
-
-
-def _collect(
     vocabulary_csv, package_dir, output_dir, *, model, http=None, runtime=None, variant="joint"
 ):
     question = compatibility_question(variant)
     hashes = _input_hashes(vocabulary_csv, package_dir)
     rows = compatibility_inputs(vocabulary_csv, package_dir, variant=variant)
-    out = Path(output_dir)
-    (out / "records").mkdir(parents=True, exist_ok=True)
     config = dict(
         schema="semantic-choice-v1",
         inputs=hashes,
@@ -204,58 +112,18 @@ def _collect(
     )
     if variant != "joint":
         config["variant"] = variant
-    manifest = out / "manifest.json"
-    if manifest.exists():
-        if read_bound_manifest(manifest) != config:
-            raise ValueError("Campaign configuration changed")
-    else:
-        if list((out / "records").iterdir()):
-            raise ValueError("Orphan checkpoints")
-        _save(manifest, dict(config, inputs=relative_inputs(out, hashes)))
-    scorer = D1Scorer(model=model, http=http)
-    predictions = []
-    validate_receipt_prefix(out, [row["context_id"] + ".json" for row in rows])
-    for row in rows:
-        path = out / "records" / (row["context_id"] + ".json")
-        if path.exists():
-            receipt = json.loads(path.read_text())
-            predicted, probs = validate_compatibility_receipt(receipt, row, question, model)
-        else:
-            identity = scorer.preflight()
-            payload = dict(
-                model=identity["loaded_instances"][0]["id"],
-                state=row["state"],
-                questions=dict(compatibility=question),
-            )
-            receipt = dict(**row, request=payload, status="started", response="")
-            _save(
-                path, receipt
-            )  # durable intent: an uncertain transport is never silently repeated
-            try:
-                response = scorer.http.post(
-                    scorer.base_url + "/v1/systemone", json=payload, timeout=120
-                )
-                receipt["response"] = response.text
-                response.raise_for_status()
-                predicted, probs = decode_compatibility(response.text, labels=question["criteria"])
-            except (ValueError, KeyError, TypeError, requests.RequestException) as exc:
-                receipt.update(status="failed", error=str(exc))
-                _save(path, receipt)
-                raise RuntimeError("Semantic request failed; checkpoint retained") from exc
-            receipt.update(status="complete", prediction=predicted, model_identity=identity)
-            _save(path, receipt)
-        predictions.append(
-            dict(
-                context_id=row["context_id"],
-                word_id=row["word_id"],
-                word=row["state"]["word"],
-                prediction=predicted,
-                **{"p_" + k: probs[k] for k in question["criteria"]},
-            )
+
+    def project(row, receipt, model):
+        predicted, probs = validate_compatibility_receipt(receipt, row, question, model)
+        return dict(
+            context_id=row["context_id"],
+            word_id=row["word_id"],
+            word=row["state"]["word"],
+            prediction=predicted,
+            **{"p_" + k: probs[k] for k in question["criteria"]},
         )
-    _check_hashes(hashes)
-    _write_csv(out / "predictions.csv", list(predictions[0]), predictions)
-    return predictions
+
+    return collect_choices(output_dir, rows, config, key="context_id", project=project, http=http)
 
 
 def compare_compatibility_csv(
@@ -305,20 +173,15 @@ def compare_compatibility_csv(
     for row in projected:
         cid = row["context_id"]
         receipt = json.loads((campaign / "records" / (cid + ".json")).read_text())
-        if receipt.get("status") != "complete" or any(receipt.get(k) != v for k, v in row.items()):
-            raise ValueError("Changed receipt")
-        _validate_request(receipt, row, question, config["model"])
-        predicted, probs = decode_compatibility(receipt["response"], labels=question["criteria"])
+        predicted, probs = validate_compatibility_receipt(receipt, row, question, config["model"])
         prediction = dict(
             context_id=cid,
             word_id=str(row["word_id"]),
             word=row["state"]["word"],
             prediction=predicted,
         )
-        if (
-            receipt["prediction"] != predicted
-            or any(saved[cid][k] != v for k, v in prediction.items())
-            or any(float(saved[cid]["p_" + k]) != probs[k] for k in question["criteria"])
+        if any(saved[cid][k] != v for k, v in prediction.items()) or any(
+            float(saved[cid]["p_" + k]) != probs[k] for k in question["criteria"]
         ):
             raise ValueError("Changed prediction")
         lexical = lexical_by_id[cid]

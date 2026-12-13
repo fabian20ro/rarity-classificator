@@ -7,7 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from classificator.evaluation.codex_sense_comparison import compare_pairs_csv
 from classificator.evaluation.dataset import _sha256
-from classificator.evaluation.d1_compatibility import _save, _check_hashes
+from classificator.evaluation.semantic_campaign import _save, _check_hashes
 from compare_d1_sense import compare as verify_d1
 from run_codex_sense_pairs import run
 

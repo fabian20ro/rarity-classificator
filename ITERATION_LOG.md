@@ -2205,3 +2205,13 @@ was absent. Documented the narrower receipts-only CLI and path compatibility.
 Offline full run passed 1386 tests, 479 subtests, 78 skipped. Final focused
 run including the extra receipts-only CLI regression passed all 97 tests.
 Ruff passed. No live inference or database activity.
+
+## 2026-12-13 · Semantic campaign consolidation
+
+Merged #94 verified at 3ed1506. Shared manifest, history and atomic CSV handling
+between Luna and D1. Consolidated D1 Choice transport and receipt validation.
+Red/green regressions reproduced reordered criteria, orphan CSV adoption,
+partial writes and unexpected model output on a local abstention.
+Offline replay reproduced seven D1 CSVs (2358 rows) and 209 Luna pairs.
+All 211 Luna campaign files retained their bytes and mtimes.
+Offline scripts/check.py passed Ruff, 1397 tests and 479 subtests with 78 skipped.

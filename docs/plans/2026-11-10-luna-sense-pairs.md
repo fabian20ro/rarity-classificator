@@ -291,3 +291,22 @@ La reluare, fiecare campanie semantică acceptă doar o secvență inițială co
 de răspunsuri valide. Un rezultat incert, o întrerupere în interiorul secvenței
 sau lipsa unui răspuns după publicarea CSV-ului impune verificarea arhivei
 înainte de recuperare. Un singur proces poate scrie într-o campanie.
+
+## 2026-12-13 · Consolidarea experimentelor semantice
+
+D1 și Luna folosesc aceleași reguli pentru manifest, ordinea fișierelor de
+răspuns și publicarea CSV-ului în `semantic_campaign.py`. Verificarea înainte
+de încărcare citește același istoric ca reluarea. Publicarea scrie temporar pe
+același volum și înlocuiește rezultatul numai după finalizarea scrierii.
+
+Cele trei experimente D1 Choice folosesc `d1_choice.py` pentru apeluri
+secvențiale, verificarea modelului și a ordinii opțiunilor, decodare și
+reluare. Fiecare experiment definește întrebările, selecția și coloanele
+proprii. Experimentul de sens decide local când lipsesc sensurile candidate.
+Luna validează separat identitatea și cronologia sesiunilor.
+
+Verificarea pe copii locale a reprodus octet cu octet șapte CSV-uri D1
+(321 contexte × 5 variante, 335 ocurențe și 418 perechi în cele două ordini).
+Verificarea Luna a reprodus 209 predicții din răspunsurile salvate. Toate
+cele 211 fișiere ale campaniei au păstrat conținutul și timpii de modificare.
+Aceste verificări măsoară compatibilitatea cu rezultatele istorice.

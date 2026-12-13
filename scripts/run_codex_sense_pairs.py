@@ -8,7 +8,7 @@ import time
 from pathlib import Path
 from classificator.evaluation.codex_sense_pairs import collect_pairs_csv
 from classificator.evaluation.dataset import _sha256
-from classificator.evaluation.d1_compatibility import _check_hashes
+from classificator.evaluation.semantic_campaign import _check_hashes
 
 
 def options(config):

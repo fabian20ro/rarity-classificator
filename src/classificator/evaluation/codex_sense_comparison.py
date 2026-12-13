@@ -1,15 +1,18 @@
 """Offline native-receipt comparison of GPT single-sense labels with frozen D1."""
 
 import json
-from collections import defaultdict, Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 from tempfile import TemporaryDirectory
+
 from .codex_sense_pairs import collect_pairs_csv
-from .d1_sense_pairs import pair_inputs, compare_pairs_csv as compare_d1
-from .d1_sense import sense_inputs
+from .d1_compatibility import compatibility_metrics
 from .d1_context_axes import aggregate_axes
-from .d1_compatibility import _check_hashes, _save, compatibility_metrics
-from .dataset import _read_csv, _write_csv, _sha256
+from .d1_sense import sense_inputs
+from .d1_sense_pairs import compare_pairs_csv as compare_d1
+from .d1_sense_pairs import pair_inputs
+from .dataset import _read_csv, _sha256, _write_csv
+from .semantic_campaign import _check_hashes, _save
 
 
 def compare_pairs_csv(package, frozen, campaign, choice_campaign, d1_campaign, baseline, out):

@@ -230,18 +230,12 @@ def main(out):
             )
         if pairs or sense or semantic:
             campaign = out / "campaigns" / cohort / arm
-            from classificator.evaluation.d1_compatibility import validate_receipt_prefix
-            from classificator.evaluation.dataset import read_bound_manifest
+            from classificator.evaluation.semantic_campaign import campaign_history
 
             key = "request_id" if pairs else "record_id" if sense else "context_id"
-            names = [row[key] + ".json" for row in rows]
-            validate_receipt_prefix(campaign, names)
-            manifest = campaign / "manifest.json"
-            if not manifest.exists():
-                if (campaign / "records").exists() and any((campaign / "records").iterdir()):
-                    raise ValueError("Orphan checkpoint before model load")
+            saved = campaign_history(campaign, rows, key)
+            if saved is None:
                 continue
-            saved = read_bound_manifest(manifest)
             previous = saved["runtime"]
             if (
                 saved["model"] != model
@@ -256,10 +250,10 @@ def main(out):
             elif sense:
                 from classificator.evaluation.d1_sense import _project
             else:
-                from classificator.evaluation.d1_compatibility import validate_compatibility_receipt
+                from classificator.evaluation.d1_choice import validate_compatibility_receipt
 
-            for row, name in zip(rows, names):
-                path = campaign / "records" / name
+            for row in rows:
+                path = campaign / "records" / (row[key] + ".json")
                 if not path.exists():
                     break
                 receipt = json.loads(path.read_text())

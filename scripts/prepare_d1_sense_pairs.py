@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from classificator.evaluation.dataset import _write_csv, _sha256
-from classificator.evaluation.d1_compatibility import _save, _check_hashes
+from classificator.evaluation.semantic_campaign import _save, _check_hashes
 from classificator.evaluation.d1_sense_pairs import pair_inputs, POLICY, QUESTION
 
 if __package__:
