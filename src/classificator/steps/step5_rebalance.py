@@ -191,6 +191,10 @@ def _load_dataset(path: Path, repo: RunCsvRepository) -> RebalanceDataset:
         if level < 1 or level > 5:
             raise CsvFormatError(f"{level_column} out of range at {path}:{idx}")
 
+        if word_id in words_by_id:
+            raise CsvFormatError(f"Duplicate word_id={word_id} at {path}:{idx}")
+        if not row["word"].strip() or not row["type"].strip():
+            raise CsvFormatError(f"Blank word or type at {path}:{idx}")
         words_by_id[word_id] = RebalanceWord(
             word_id=word_id,
             word=row.get("word", ""),

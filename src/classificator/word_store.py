@@ -33,9 +33,9 @@ class WordStore:
 
     def fetch_all_word_levels(self) -> list[WordLevel]:
         with self._connect() as conn, conn.cursor() as cur:
-            cur.execute("SELECT id, rarity_level FROM words ORDER BY id")
+            cur.execute("SELECT id, rarity_level, word, type FROM words ORDER BY id")
             rows = cur.fetchall()
-        return [WordLevel(word_id=r[0], rarity_level=r[1]) for r in rows]
+        return [WordLevel(*r) for r in rows]
 
     @staticmethod
     def _validate_update_payload(updates: dict[int, int]) -> None:
@@ -56,7 +56,10 @@ class WordStore:
             cur.executemany("UPDATE words SET rarity_level = %s WHERE id = %s", payload)
             conn.commit()
 
-    def update_rarity_levels_chunked(self, updates: dict[int, int], chunk_size: int = 5000) -> None:
+    def update_rarity_levels_chunked(
+        self, updates: dict[int, int], chunk_size: int = 5000, *,
+        expected: dict[int, WordLevel] | None = None,
+    ) -> None:
         if chunk_size <= 0:
             raise ValueError("chunk_size must be positive")
         self._validate_update_payload(updates)
@@ -66,6 +69,24 @@ class WordStore:
         with self._connect() as conn, conn.cursor() as cur:
             for i in range(0, len(items), chunk_size):
                 chunk = items[i : i + chunk_size]
-                payload = [(lvl, wid) for wid, lvl in chunk]
-                cur.executemany("UPDATE words SET rarity_level = %s WHERE id = %s", payload)
+                if expected is None:
+                    cur.executemany(
+                        "UPDATE words SET rarity_level = %s WHERE id = %s",
+                        [(level, wid) for wid, level in chunk],
+                    )
+                    continue
+
+                payload = [
+                    (level, wid, expected[wid].rarity_level, expected[wid].word, expected[wid].type)
+                    for wid, level in chunk
+                ]
+                cur.executemany(
+                    "UPDATE words SET rarity_level = %s WHERE id = %s "
+                    "AND rarity_level IS NOT DISTINCT FROM %s "
+                    "AND word = %s AND type IS NOT DISTINCT FROM %s",
+                    payload,
+                )
+                if cur.rowcount != len(chunk):
+                    # Raising inside the connection context rolls back earlier chunks too.
+                    raise RuntimeError("Word identity or level changed during upload")
             conn.commit()

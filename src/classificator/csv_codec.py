@@ -35,6 +35,8 @@ class CsvCodec:
             raise CsvFormatError(f"CSV file is empty: {path}")
 
         headers = [str(x) for x in rows[0]]
+        if len(set(headers)) != len(headers):
+            raise CsvFormatError(f"Duplicate CSV header in {path}")
         if not headers:
             raise CsvFormatError(f"CSV has empty header row: {path}")
         for i, cell in enumerate(headers):

@@ -45,3 +45,61 @@ def test_comparison_and_rebalance_outputs_pass_real_semantic_audit(tmp_path):
         transitions=[LevelTransition(3, 2)], skip_preflight=True,
     ), repo=repo, lm_client=lm, output_dir=tmp_path)
     assert audit(rebalanced).distribution == {1: 1, 2: 1, 3: 0, 4: 0, 5: 0}
+
+
+def test_comparison_requires_each_named_run_and_coverage(tmp_path):
+    import pytest
+    from classificator.constants import RUN_CSV_HEADERS
+
+    repo = RunCsvRepository()
+    base, a, b, c, out, errors = [tmp_path / name for name in "b123oe"]
+    base.write_text("word_id,word,type\n1,om,N\n2,casă,N\n")
+    row = RunCsvRow(1, "om", "N", 1, "", .9, "", "", "")
+    repo.append_run_rows(a, [row])
+    options = Step3Options(a, b, c, out, errors, base)
+    for missing in (b, c):
+        with pytest.raises(FileNotFoundError):
+            run_step3(options, repo=repo)
+        repo.append_run_rows(missing, [row])
+    with pytest.raises(ValueError, match="word_id=2"):
+        run_step3(options, repo=repo)
+    repo.write_rows(c, RUN_CSV_HEADERS, [])
+    with pytest.raises(ValueError, match="Empty"):
+        run_step3(options, repo=repo)
+    assert not out.exists() and not errors.exists()
+    repo.append_run_rows(c, [RunCsvRow(2, "casă", "N", 3, "", .9, "", "", "")])
+    run_step3(options, repo=repo)
+    assert repo.load_final_levels(out) == {1: 1, 2: 3}
+
+
+def test_comparison_checks_spelling_and_pos_even_when_other_run_matches(tmp_path):
+    import pytest
+    from dataclasses import replace
+
+    repo = RunCsvRepository()
+    base, a, b, out, errors = [tmp_path / name for name in "b12oe"]
+    base.write_text("word_id,word,type\n1,ată,N\n")
+    row = RunCsvRow(1, "ată", "N", 1, "", .9, "", "", "")
+    repo.append_run_rows(a, [row])
+    for stale in (replace(row, word="ata"), replace(row, type="V")):
+        repo.rewrite_run_rows_atomic(b, [stale])
+        with pytest.raises(ValueError, match="identity.*word_id=1"):
+            run_step3(Step3Options(a, b, None, out, errors, base), repo=repo)
+    assert not out.exists()
+
+
+def test_rebalance_rejects_bad_identity_before_endpoint_resolution(tmp_path):
+    import pytest
+    from classificator.csv_codec import CsvFormatError
+
+    source = tmp_path / "input.csv"
+    client = MagicMock()
+    for bad in ["1,alt,N,5", "2, ,N,1", "2,om,,2"]:
+        source.write_text(f"word_id,word,type,final_level\n1,om,N,1\n{bad}\n")
+        with pytest.raises(CsvFormatError, match="Duplicate|Blank"):
+            run_step5(
+                Step5Options("check", "model", source, tmp_path / "out.csv",
+                             transitions=[LevelTransition(3, 2)]),
+                repo=RunCsvRepository(), lm_client=client, output_dir=tmp_path,
+            )
+        client.resolve_endpoint.assert_not_called()

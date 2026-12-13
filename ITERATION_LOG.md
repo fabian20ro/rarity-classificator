@@ -1747,3 +1747,13 @@ Rechecked all three artifact manifests and auditPASS; prior1088passed/78skipped/
 479subtests remains applicable: no runtime code changes during publication.
 Diff whitespace check accepts CSV CRLF via command-local cr-at-eol; frozen CSV
 bytes and hashes preserved. No model calls, DB changes, inference or new labels.
+
+## 2026-12-13 · Pipeline integrity
+
+Published 15 D1 commits separately at 9e46192. Branched from main 1696998.
+Reproduced contradictory IDs, blank words, missing inputs, stale form/POS,
+and late write conflicts with offline regression tests. Added guards before
+scoring, comparison, rebalance and upload. Preserved partial run coverage,
+human-policy row diagnostics and wordfreq validation errors. The test suite
+used fake cursors and model clients with network and DB access blocked.
+scripts/check.py passed with Ruff, 1103 tests and 479 subtests. 78 skipped.

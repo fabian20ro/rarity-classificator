@@ -38,8 +38,8 @@ class TestStep4Upload(unittest.TestCase):
         
         # Mock DB levels
         self.mock_word_store.fetch_all_word_levels.return_value = [
-            WordLevel(word_id=1, rarity_level=1),
-            WordLevel(word_id=2, rarity_level=1)
+            WordLevel(word_id=1, word="apple", type="fruit", rarity_level=1),
+            WordLevel(word_id=2, word="banana", type="fruit", rarity_level=1)
         ]
         
         self.mock_marker_writer.mark_uploaded_rows.return_value = MagicMock(marker_path=self.test_dir/"marker.json")
@@ -78,8 +78,8 @@ class TestStep4Upload(unittest.TestCase):
     def test_partial_upload_prints_unchanged_count(self):
         # word 1 already at target level (2), word 2 differs (1 -> 3)
         self.mock_word_store.fetch_all_word_levels.return_value = [
-            WordLevel(word_id=1, rarity_level=2),
-            WordLevel(word_id=2, rarity_level=1),
+            WordLevel(word_id=1, word="apple", type="fruit", rarity_level=2),
+            WordLevel(word_id=2, word="banana", type="fruit", rarity_level=1),
         ]
         options = self.options(
             final_csv_path=self.final_csv,
@@ -114,8 +114,8 @@ class TestStep4Upload(unittest.TestCase):
     def test_full_upload(self):
         # Setup extra row in DB that isn't in final CSV to check fallback
         self.mock_word_store.fetch_all_word_levels.return_value = [
-            WordLevel(word_id=1, rarity_level=1),
-            WordLevel(word_id=2, rarity_level=1),
+            WordLevel(word_id=1, word="apple", type="fruit", rarity_level=1),
+            WordLevel(word_id=2, word="banana", type="fruit", rarity_level=1),
             WordLevel(word_id=3, rarity_level=1), # In DB but not in final CSV
         ]
         
@@ -139,7 +139,7 @@ class TestStep4Upload(unittest.TestCase):
     def test_partial_missing_db_word(self):
         # word_id 2 is in CSV but missing from db_levels → reported as missing_db_word, no update emitted
         self.mock_word_store.fetch_all_word_levels.return_value = [
-            WordLevel(word_id=1, rarity_level=1),
+            WordLevel(word_id=1, word="apple", type="fruit", rarity_level=1),
         ]
 
         options = self.options(
@@ -232,13 +232,11 @@ class TestStep4Upload(unittest.TestCase):
         )
 
         from unittest.mock import patch
+        from classificator.tools.quality_audit import run_quality_audit
 
-        with patch("classificator.tools.quality_audit.run_quality_audit") as mock_audit:
-            mock_result = MagicMock()
-            mock_result.passed = True
-            mock_result.failures = []
-            mock_audit.return_value = mock_result
-
+        with patch(
+            "classificator.tools.quality_audit.run_quality_audit", wraps=run_quality_audit
+        ) as mock_audit:
             run_step4(options, word_store=self.mock_word_store, repo=self.mock_repo, marker_writer=self.mock_marker_writer)
 
             # Upload must have been executed after the gate passed
@@ -264,14 +262,16 @@ class TestStep4Upload(unittest.TestCase):
             min_anchor_l1_recall=0.6,
         )
 
+        self.final_csv.write_text("word_id,word,type,rarity_level\n1,apple,fruit,1\n")
+        self.reference_csv.write_bytes(self.final_csv.read_bytes())
+        self.anchor_l1_file.write_text("apple\n")
+
         from unittest.mock import patch
+        from classificator.tools.quality_audit import run_quality_audit
 
-        with patch("classificator.tools.quality_audit.run_quality_audit") as mock_audit:
-            mock_result = MagicMock()
-            mock_result.passed = True
-            mock_result.failures = []
-            mock_audit.return_value = mock_result
-
+        with patch(
+            "classificator.tools.quality_audit.run_quality_audit", wraps=run_quality_audit
+        ) as mock_audit:
             run_step4(options, word_store=self.mock_word_store, repo=self.mock_repo, marker_writer=self.mock_marker_writer)
 
             self.assertTrue(mock_audit.called)

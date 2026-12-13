@@ -11,6 +11,7 @@ import unicodedata
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from ..csv_codec import CsvFormatError
 from ..run_csv_repository import RunCsvRepository
 
 
@@ -32,9 +33,12 @@ def export_wordfreq(vocabulary_csv: Path, output_csv: Path) -> dict:
         raise RuntimeError("Optional dependency missing: pip install wordfreq") from exc
 
     repo = RunCsvRepository()
-    vocabulary = repo.load_base_rows(vocabulary_csv)
+    try:
+        vocabulary = repo.load_base_rows(vocabulary_csv)
+    except CsvFormatError as exc:
+        raise ValueError(str(exc)) from exc
     ids = [row.word_id for row in vocabulary]
-    if not ids or min(ids) <= 0 or len(ids) != len(set(ids)):
+    if not ids or min(ids) <= 0:
         raise ValueError("Vocabulary must have positive unique IDs and at least one entry")
     frequencies = {}
     for word, value in wordfreq.get_frequency_dict("ro", wordlist="best").items():
