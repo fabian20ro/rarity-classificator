@@ -560,3 +560,8 @@ than extend nested evaluator/artifact chains. Bind source hashes and exact
 IDs/forms/partitions/probabilities/references, reuse the common input validator,
 recompute metrics, and export only new decisions/costs plus provenance. Validate
 loader extraction by byte-identical replay of historical comparison results.
+
+**[2026-12-13]** A set-based L1 audit and last-row-wins upload can disagree
+even with perfect Jaccard, precision and recall. Reject ambiguous identities
+before aggregation and plan writes from the exact rows that passed. Keep the
+row snapshot out of serialized audit summaries used by other workflows.

@@ -32,16 +32,33 @@ class Step3Options:
 
 def run_step3(options: Step3Options, *, repo: RunCsvRepository) -> None:
     base_rows = repo.load_base_rows(options.base_csv_path)
-    run_a = {r.word_id: r for r in repo.load_run_rows(options.run_a_csv_path)}
-    run_b = {r.word_id: r for r in repo.load_run_rows(options.run_b_csv_path)}
-    run_c = {r.word_id: r for r in repo.load_run_rows(options.run_c_csv_path)} if options.run_c_csv_path else {}
+    if not base_rows:
+        raise ValueError("Empty base inventory")
+
+    def required_run(path: Path) -> dict[int, RunCsvRow]:
+        if not path.is_file():
+            raise FileNotFoundError(path)
+        rows = repo.load_run_rows(path)
+        if not rows:
+            raise ValueError(f"Empty run: {path}")
+        return {row.word_id: row for row in rows}
+
+    run_a = required_run(options.run_a_csv_path)
+    run_b = required_run(options.run_b_csv_path)
+    run_c = required_run(options.run_c_csv_path) if options.run_c_csv_path else {}
 
     comparison_rows: list[list[str]] = []
     outlier_rows: list[list[str]] = []
     dist = RarityDistribution()
 
     for base in base_rows:
-        row = _build_comparison_row(base, run_a.get(base.word_id), run_b.get(base.word_id), run_c.get(base.word_id), options)
+        scores = [run.get(base.word_id) for run in (run_a, run_b, run_c)]
+        if not any(scores):
+            raise ValueError(f"No scores for word_id={base.word_id}")
+        for score in scores:
+            if score is not None:
+                score.check_identity(base)
+        row = _build_comparison_row(base, *scores, options)
         comparison_rows.append(_to_comparison_csv(row))
         dist.increment(row["final_level"])
         if row["is_outlier"]:

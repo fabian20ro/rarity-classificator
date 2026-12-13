@@ -179,11 +179,12 @@ class WordStoreTest(unittest.TestCase):
         fake_cursor = _FakeCursor()
         fake_conn = _FakeConnection(fake_cursor)
         store._connect = MagicMock(return_value=fake_conn)
-        fake_cursor.fetchall_rows = [[10, 3], [20, 5]]
+        fake_cursor.fetchall_rows = [[10, 3, "om", "N"], [20, 5, "a", "V"]]
 
         levels = store.fetch_all_word_levels()
 
         self.assertEqual(len(levels), 2)
+        self.assertEqual((levels[0].word, levels[0].type), ("om", "N"))
         self.assertEqual(levels[0].word_id, 10)
         self.assertEqual(levels[0].rarity_level, 3)
         self.assertEqual(levels[1].word_id, 20)
@@ -266,3 +267,27 @@ class WordStoreTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_guarded_update_aborts_on_stale_second_chunk():
+    import pytest
+    from classificator.models import WordLevel
+
+    cursor = _FakeCursor()
+    connection = _FakeConnection(cursor)
+    store = WordStore()
+    store._connect = MagicMock(return_value=connection)
+    expected = {1: WordLevel(1, 3, "om", "N"), 2: WordLevel(2, 4, "casă", "N")}
+
+    def execute(sql, payload):
+        assert "rarity_level IS NOT DISTINCT FROM %s" in sql
+        assert "word = %s" in sql and "type IS NOT DISTINCT FROM %s" in sql
+        cursor.executemany_calls.append((sql, payload))
+        cursor.rowcount = 1 if payload == [(1, 1, 3, "om", "N")] else 0
+
+    cursor.executemany = execute
+    with pytest.raises(RuntimeError, match="changed"):
+        store.update_rarity_levels_chunked({1: 1, 2: 2}, chunk_size=1, expected=expected)
+    assert len(cursor.executemany_calls) == 2
+    assert cursor.executemany_calls[1][1] == [(2, 2, 4, "casă", "N")]
+    assert connection.commit_calls == 0

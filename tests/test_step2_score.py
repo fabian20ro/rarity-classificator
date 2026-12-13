@@ -148,3 +148,11 @@ def test_force_keeps_strict_duplicate_validation(scoring_run):
         run_step2(options, repo=repo, lm_client=client, output_dir=output_dir)
 
     client.score_batch_resilient.assert_not_called()
+
+
+def test_resume_rejects_reassigned_id_before_inference(scoring_run):
+    repo, options, client, directory, existing = scoring_run
+    repo.rewrite_run_rows_atomic(options.output_csv_path, [replace(existing[0], type="verb"), *existing[1:]])
+    with pytest.raises(ValueError, match="identity.*word_id=1"):
+        run_step2(replace(options, force=False), repo=repo, lm_client=client, output_dir=directory)
+    client.resolve_endpoint.assert_not_called()
