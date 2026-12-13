@@ -2232,3 +2232,12 @@ concurrent empty-directory replacement, changed nested predictions and missing
 severe exports. All four evaluators now share publication. Fourteen regressions
 passed. Replayed 150/50 offline with 14 historical results byte-identical.
 Ruff clean, 1413 passed, 78 skipped, 479 subtests passed. No inference or DB.
+
+## 2026-12-14 · Offline archive verification
+
+Started at merged #97 (f98223b). Reproduced acceptance of a corrupted inner
+report through ordinal reuse. Added recursive checks and a read-only CLI.
+All four original and relocated archives passed. All 48 local files retained
+their bytes and mtimes. Offline replay matched 14 historical results.
+16 new tests. Ruff clean, 1429 passed, 78 skipped, 479 subtests passed.
+No inference, new labels or DB operations.

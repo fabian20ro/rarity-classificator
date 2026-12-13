@@ -7,10 +7,10 @@ from pathlib import Path
 from .d1_calibration import load_d1_evaluation_inputs
 from . import d1_reporting as reporting
 from .d1_publication import publication
-from .dataset import _sha256
+from .d1_archive import BIAS, ORDINAL, verify_archive
 from .judge_comparison import _indexed, _metrics
 
-POLICY = "d1-fixed-ordinal-excess-v1"
+POLICY = ORDINAL
 CONTROLS = [
     "baseline",
     "d1_native",
@@ -25,17 +25,8 @@ METHODS = [*CONTROLS, "d1_ordinal"]
 def _load(input_dir, references_csv, comparison_dir):
     rows, manifest = load_d1_evaluation_inputs(input_dir, references_csv)
     comparison_dir = Path(comparison_dir)
-    frozen = json.loads((comparison_dir / "manifest.json").read_text())
-    expected = [
-        _sha256(Path(input_dir) / "features.csv"),
-        _sha256(Path(input_dir) / "inputs.json"),
-        _sha256(Path(references_csv)),
-    ]
-    if (
-        frozen["policy"] != "d1-regularized-class-bias-v1"
-        or sorted(frozen["inputs"].values()) != sorted(expected)
-        or frozen["artifacts"]["predictions.csv"] != _sha256(comparison_dir / "predictions.csv")
-    ):
+    frozen = verify_archive(comparison_dir, input_dir, references_csv)
+    if frozen["policy"] != BIAS:
         raise ValueError("Frozen comparison provenance mismatch")
     saved = _indexed(
         comparison_dir / "predictions.csv",
@@ -125,7 +116,6 @@ def evaluate_d1_ordinal(input_dir, references_csv, comparison_dir, output_dir):
         POLICY,
         input_dir,
         references_csv,
-        required=("protocol.json",),
         extra_inputs=extra,
     ) as (
         staged,
