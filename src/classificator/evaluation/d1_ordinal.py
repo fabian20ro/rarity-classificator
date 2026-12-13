@@ -4,65 +4,23 @@ import json
 import math
 from pathlib import Path
 
-from .d1_calibration import load_d1_evaluation_inputs
 from . import d1_reporting as reporting
 from .d1_publication import publication
-from .d1_archive import BIAS, ORDINAL, verify_archive
+from .d1_predictions import BIAS, ORDINAL, METHODS_BY_POLICY, load_d1_evaluation_inputs, ordinal
+from .d1_archive import verify_archive
 from .judge_comparison import _indexed, _metrics
 
 POLICY = ORDINAL
-CONTROLS = [
-    "baseline",
-    "d1_native",
-    "d1_calibrated",
-    "d1_temperature",
-    "d1_class_bias",
-    "constant3",
-]
-METHODS = [*CONTROLS, "d1_ordinal"]
+METHODS = METHODS_BY_POLICY[POLICY]
 
 
 def _load(input_dir, references_csv, comparison_dir):
-    rows, manifest = load_d1_evaluation_inputs(input_dir, references_csv)
+    _, manifest = load_d1_evaluation_inputs(input_dir, references_csv)
     comparison_dir = Path(comparison_dir)
     frozen = verify_archive(comparison_dir, input_dir, references_csv)
     if frozen["policy"] != BIAS:
         raise ValueError("Frozen comparison provenance mismatch")
-    saved = _indexed(
-        comparison_dir / "predictions.csv",
-        {
-            "word",
-            "cohort",
-            "group",
-            "fold",
-            "wordfreq",
-            "historical_baseline",
-            "human_level",
-            *CONTROLS,
-            *[f"p_L{k}" for k in range(1, 6)],
-        },
-    )
-    if set(saved) != {r["word_id"] for r in rows}:
-        raise ValueError("Comparison must cover every frozen form exactly")
-    for row in rows:
-        other = saved[row["word_id"]]
-        if any(other[k] != row[k] for k in ["word", "cohort", "group", "fold"]):
-            raise ValueError("Comparison form or partition mismatch")
-        for k in ["human_level", "historical_baseline", *CONTROLS]:
-            if other[k] not in {"1", "2", "3", "4", "5"}:
-                raise ValueError("Invalid comparator level")
-        if (
-            any(
-                int(other[k]) != row[k] for k in ["human_level", "historical_baseline", "d1_native"]
-            )
-            or other["constant3"] != "3"
-        ):
-            raise ValueError("Comparison reference or native prediction mismatch")
-        if (
-            any(float(other[f"p_L{k}"]) != float(row[f"p_L{k}"]) for k in range(1, 6))
-            or (float(other["wordfreq"]) if other["wordfreq"] else None) != row["wordfreq"]
-        ):
-            raise ValueError("Comparison feature mismatch")
+    saved = _indexed(comparison_dir / "predictions.csv", set(METHODS[:-1]))
     return sorted(saved.values(), key=lambda r: (r["cohort"] != "150", int(r["word_id"]))), manifest
 
 
@@ -81,7 +39,7 @@ def _report(rows, folds):
         subsets = reporting.subsets(group)
         report["cohorts"][cohort] = reporting.metrics(subsets, METHODS)
         report["paired"][cohort] = {
-            control: reporting.paired(subsets, "d1_ordinal", control) for control in CONTROLS
+            control: reporting.paired(subsets, "d1_ordinal", control) for control in METHODS[:-1]
         }
         report["estimated_risk"][cohort] = {
             m: math.fsum(r[f"ordinal_risk_L{r[m]}"] for r in group) / len(group)
@@ -110,13 +68,12 @@ def _report(rows, folds):
 
 def evaluate_d1_ordinal(input_dir, references_csv, comparison_dir, output_dir):
     """Frozen feature/reference CSVs + saved comparisons -> label-free ordinal decisions."""
-    extra = [Path(comparison_dir) / name for name in ("predictions.csv", "manifest.json")]
     with publication(
         output_dir,
         POLICY,
         input_dir,
         references_csv,
-        extra_inputs=extra,
+        comparison_dir=comparison_dir,
     ) as (
         staged,
         hashes,
@@ -137,16 +94,7 @@ def evaluate_d1_ordinal(input_dir, references_csv, comparison_dir, output_dir):
             implementation=reporting.implementation_hashes(),
         )
         for row in rows:
-            p = [float(row[f"p_L{k}"]) for k in range(1, 6)]
-            total = math.fsum(p)
-            p = [v / total for v in p]
-            risks = [
-                math.fsum(prob * max(abs(k - y) - 1, 0) for y, prob in enumerate(p, 1))
-                for k in range(1, 6)
-            ]
-            candidates = [k for k in range(1, 6) if risks[k - 1] <= min(risks) + 1e-12]
-            row["d1_ordinal"] = min(candidates, key=lambda k: (abs(k - int(row["d1_native"])), k))
-            row.update({f"ordinal_risk_L{k}": v for k, v in enumerate(risks, 1)})
+            ordinal(row)
         report = _report(rows, manifest["folds"])
         for name, value in [("protocol.json", protocol), ("report.json", report)]:
             (staged / name).write_text(json.dumps(value, indent=2, allow_nan=False) + "\n")

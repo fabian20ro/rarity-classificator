@@ -1,15 +1,28 @@
 """Verify relocated D1 CSV archives without following stored absolute paths."""
 
 import json
+import math
 from pathlib import Path, PureWindowsPath
 
-from .dataset import _sha256
+from .dataset import _sha256, _read_csv
+from .d1_reporting import severe_rows
 
-AFFINE = "d1-monotone-affine-v3"
-TEMPERATURE = "d1-relative-temperature-v1"
-BIAS = "d1-regularized-class-bias-v1"
-ORDINAL = "d1-fixed-ordinal-excess-v1"
-CHILD = {BIAS: TEMPERATURE, TEMPERATURE: AFFINE}
+from .d1_predictions import (
+    METHODS_BY_POLICY,
+    AFFINE,
+    BIAS,
+    CHILD,
+    ORDINAL,
+    TEMPERATURE,
+    affine,
+    temperature,
+    class_bias,
+    ordinal,
+    load_d1_evaluation_inputs,
+    split_key,
+)
+from .judge_comparison import _indexed
+
 # Historical research directories also contain unsealed audit material.
 SUPPLEMENTS = {"audit.json", "audit.py", "test-check.log", "verification.json"}
 
@@ -103,4 +116,61 @@ def _verify(root, sources, references_csv, expected=None, comparison_dir=None):
 def verify_archive(directory, input_dir, references_csv, comparison_dir=None):
     """Check all sealed results against local sources, reporting unsealed supplements."""
     sources = {name: _sha256(Path(input_dir) / name) for name in ("features.csv", "inputs.json")}
-    return _verify(Path(directory), sources, references_csv, comparison_dir=comparison_dir)
+    root = Path(directory)
+    result = _verify(root, sources, references_csv, comparison_dir=comparison_dir)
+    validate_results(root, result["policy"], input_dir, references_csv, comparison_dir)
+    return result
+
+
+def validate_results(root, policy, input_dir, references_csv, comparison_dir=None):
+    """Replay saved parameters without training or writing any files."""
+    rows, _ = load_d1_evaluation_inputs(input_dir, references_csv)
+    _replay(root, policy, rows, comparison_dir)
+
+
+def _replay(root, policy, rows, comparison_dir=None):
+    if policy == ORDINAL:
+        _replay(Path(comparison_dir), BIAS, rows)
+        for row in rows:
+            ordinal(row)
+    else:
+        fits = json.loads((root / "fits.json").read_text(), object_pairs_hook=_unique)
+        if policy == AFFINE:
+            rows[:] = [affine(row, fits[split_key(row)]) for row in rows]
+        else:
+            _replay(root / "comparators", CHILD[policy], rows)
+            transform = temperature if policy == TEMPERATURE else class_bias
+            for row in rows:
+                transform(row, fits[split_key(row)])
+    _check_predictions(root, rows, policy)
+
+
+def _check_predictions(root, expected, policy):
+    saved = _indexed(root / "predictions.csv", set(expected[0]))
+    if set(next(iter(saved.values()))) != set(expected[0]):
+        raise ValueError(f"{root}: unexpected predictions.csv columns")
+    if set(saved) != {row["word_id"] for row in expected}:
+        raise ValueError(f"{root}: incorrect prediction coverage")
+    for row in expected:
+        actual = saved[row["word_id"]]
+        for field, value in row.items():
+            if not _matches(field, actual[field], value):
+                raise ValueError(f"{root}: inconsistent {field} for word_id={row['word_id']}")
+
+    severe = root / "severe-cases.csv"
+    if severe.exists():
+        actual = _read_csv(severe, set(expected[0]), exact=True)
+        if actual != severe_rows(saved.values(), METHODS_BY_POLICY[policy]):
+            raise ValueError(f"{severe}: inconsistent severe cases")
+
+
+def _matches(field, text, expected):
+    if not isinstance(expected, float):
+        return text == ("" if expected is None else str(expected))
+    try:
+        value = float(text)
+    except ValueError:
+        return False
+    if field.startswith(("q_L", "bias_p_L")) and not 0 <= value <= 1:
+        return False
+    return math.isfinite(value) and math.isclose(value, expected, rel_tol=1e-12, abs_tol=1e-14)

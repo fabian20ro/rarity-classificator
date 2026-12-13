@@ -7,40 +7,37 @@ from pathlib import Path
 
 from .d1_calibration import evaluate_d1_calibration
 from . import d1_reporting as reporting
-from .d1_archive import TEMPERATURE
 from .d1_publication import publication
+from .d1_predictions import (
+    TEMPERATURE,
+    METHODS_BY_POLICY,
+    BETA_BOUNDS,
+    EPSILON,
+    split_key,
+    temperature,
+    log_probabilities,
+    temperature_distribution,
+)
 
 POLICY = TEMPERATURE
-METHODS = ["baseline", "d1_native", "d1_calibrated", "d1_temperature"]
-EPSILON = 1e-12
-BETA_BOUNDS = (0.05, 20.0)
-
-
-def _logs(row):
-    return [math.log(max(float(row[f"p_L{k}"]), EPSILON)) for k in range(1, 6)]
-
-
-def _distribution(logs, beta):
-    scaled = [beta * value for value in logs]
-    peak = max(scaled)
-    weights = [math.exp(value - peak) for value in scaled]
-    normalizer = math.fsum(weights)
-    return [w / normalizer for w in weights], peak + math.log(normalizer)
+METHODS = METHODS_BY_POLICY[POLICY]
 
 
 def _nll(rows, beta):
     return math.fsum(
-        _distribution(_logs(row), beta)[1] - beta * _logs(row)[int(row["human_level"]) - 1]
+        temperature_distribution(log_probabilities(row), beta)[1]
+        - beta * log_probabilities(row)[int(row["human_level"]) - 1]
         for row in rows
     ) / len(rows)
 
 
 def _fit(rows):
-    data = [(_logs(r), int(r["human_level"]) - 1) for r in rows]
+    data = [(log_probabilities(r), int(r["human_level"]) - 1) for r in rows]
 
     def gradient(beta):
         return math.fsum(
-            math.fsum(p * v for p, v in zip(_distribution(logs, beta)[0], logs)) - logs[y]
+            math.fsum(p * v for p, v in zip(temperature_distribution(logs, beta)[0], logs))
+            - logs[y]
             for logs, y in data
         ) / len(data)
 
@@ -91,10 +88,12 @@ def _report(rows):
             losses, briers = [], []
             for r in group:
                 beta = 1 if name == "native" else 1 / r["temperature"]
-                logs = _logs(r)
-                losses.append(_distribution(logs, beta)[1] - beta * logs[r["human_level"] - 1])
+                logs = log_probabilities(r)
+                losses.append(
+                    temperature_distribution(logs, beta)[1] - beta * logs[r["human_level"] - 1]
+                )
                 probs = (
-                    _distribution(logs, 1)[0]
+                    temperature_distribution(logs, 1)[0]
                     if prefix == "p"
                     else [r[f"q_L{k}"] for k in range(1, 6)]
                 )
@@ -157,12 +156,7 @@ def evaluate_d1_temperature(input_dir, references_csv, output_dir):
         fits = {"outer:" + fold: _fit([r for r in pilot if r["fold"] != fold]) for fold in folds}
         fits["full150"] = _fit(pilot)
         for row in rows:
-            key = "outer:" + row["fold"] if row["cohort"] == "150" else "full150"
-            beta = fits[key]["inverse_temperature"]
-            probabilities, _ = _distribution(_logs(row), beta)
-            row.update({f"q_L{k}": p for k, p in enumerate(probabilities, 1)})
-            row["d1_temperature"] = 1 + sum(sum(probabilities[k:]) > 0.5 for k in range(1, 5))
-            row["temperature"] = 1 / beta
+            temperature(row, fits[split_key(row)])
         report = _report(rows)
         report["by_fold"] = {
             fold: reporting.metrics(

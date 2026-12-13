@@ -2241,3 +2241,12 @@ All four original and relocated archives passed. All 48 local files retained
 their bytes and mtimes. Offline replay matched 14 historical results.
 16 new tests. Ruff clean, 1429 passed, 78 skipped, 479 subtests passed.
 No inference, new labels or DB operations.
+
+## 2026-12-14 · Semantic D1 CSV replay
+
+Started from merged #98 (d0a04e7). Reproduced acceptance of resealed wrong
+labels, predictions, distributions, risks and severe lists. Shared deterministic
+prediction code between evaluation and read-only replay. Changed the old
+ordinal tampering test to require rejection while retaining label independence.
+25 new tests. Four historical archives verified, 14 replay files byte-identical.
+Ruff clean, 1454 passed, 78 skipped, 479 subtests passed. No inference or DB.

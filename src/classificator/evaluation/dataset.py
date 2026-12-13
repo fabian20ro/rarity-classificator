@@ -25,10 +25,12 @@ def _game_key(word: str) -> str:
     ).upper()
 
 
-def _read_csv(path: Path, required: set[str]) -> list[dict[str, str]]:
+def _read_csv(path: Path, required: set[str], *, exact=False) -> list[dict[str, str]]:
     with path.open(newline="", encoding="utf-8-sig") as stream:
         reader = csv.DictReader(stream)
         headers = reader.fieldnames or []
+        if exact and set(headers) != required:
+            raise ValueError(f"{path}: unexpected columns")
         if not required <= set(headers) or len(headers) != len(set(headers)):
             raise ValueError(
                 f"{path}: required columns {sorted(required)}; duplicate columns forbidden"

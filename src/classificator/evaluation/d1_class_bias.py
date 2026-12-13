@@ -7,45 +7,40 @@ from pathlib import Path
 
 from .d1_temperature import evaluate_d1_temperature
 from . import d1_reporting as reporting
-from .d1_archive import BIAS
 from .d1_publication import publication
+from .d1_predictions import (
+    BIAS,
+    METHODS_BY_POLICY,
+    EPSILON,
+    split_key,
+    class_bias,
+    log_probabilities,
+    bias_distribution,
+)
 
 POLICY = BIAS
-METHODS = ["baseline", "d1_native", "d1_calibrated", "d1_temperature", "d1_class_bias"]
-EPSILON = 1e-12
+METHODS = METHODS_BY_POLICY[POLICY]
 LAMBDAS = [None, 10.0, 1.0, 0.1, 0.01]  # None = identity, strongest regularization.
-
-
-def _logits(row):
-    return [math.log(max(float(row[f"p_L{k}"]), EPSILON)) for k in range(1, 6)]
-
-
-def _probabilities(logits, bias):
-    z = [v + b for v, b in zip(logits, bias)]
-    peak = max(z)
-    exp = [math.exp(v - peak) for v in z]
-    total = math.fsum(exp)
-    return [v / total for v in exp], peak + math.log(total)
 
 
 def _loss(rows, bias):
     return math.fsum(
-        _probabilities(_logits(r), bias)[1]
-        - _logits(r)[int(r["human_level"]) - 1]
+        bias_distribution(log_probabilities(r), bias)[1]
+        - log_probabilities(r)[int(r["human_level"]) - 1]
         - bias[int(r["human_level"]) - 1]
         for r in rows
     ) / len(rows)
 
 
 def _fit(rows, penalty):
-    data = [(_logits(r), int(r["human_level"]) - 1) for r in rows]
+    data = [(log_probabilities(r), int(r["human_level"]) - 1) for r in rows]
     bias = [0.0] * 5
     residual, iteration = 0.0, 0
     if penalty is not None:
         for iteration in range(10001):
             sums = [0.0] * 5
             for logits, y in data:
-                p, _ = _probabilities(logits, bias)
+                p, _ = bias_distribution(logits, bias)
                 for k in range(5):
                     sums[k] += p[k] - (k == y)
             gradient = [s / len(data) + penalty * b for s, b in zip(sums, bias)]
@@ -169,15 +164,7 @@ def evaluate_d1_class_bias(input_dir, references_csv, output_dir):
         fits = {"outer:" + fold: _select([r for r in pilot if r["fold"] != fold]) for fold in folds}
         fits["full150"] = _select(pilot)
         for row in rows:
-            fitted = fits["outer:" + row["fold"] if row["cohort"] == "150" else "full150"]
-            p, normalizer = _probabilities(_logits(row), fitted["fit"]["bias"])
-            row.update({f"bias_p_L{k}": v for k, v in enumerate(p, 1)})
-            row["d1_class_bias"] = 1 + sum(sum(p[k:]) > 0.5 for k in range(1, 5))
-            row["selected_lambda"] = (
-                fitted["selected_lambda"] if fitted["selected_lambda"] is not None else "identity"
-            )
-            y = int(row["human_level"]) - 1
-            row["bias_nll"] = normalizer - _logits(row)[y] - fitted["fit"]["bias"][y]
+            class_bias(row, fits[split_key(row)])
         report = _report(rows, json.loads((staged / "comparators/report.json").read_text()))
         (staged / "report.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
         reporting.write_predictions(staged, rows, METHODS)
