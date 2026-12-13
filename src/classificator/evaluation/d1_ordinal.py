@@ -3,10 +3,10 @@
 import json
 import math
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 from .d1_calibration import load_d1_evaluation_inputs
 from . import d1_reporting as reporting
+from .d1_publication import publication
 from .dataset import _sha256
 from .judge_comparison import _indexed, _metrics
 
@@ -119,63 +119,46 @@ def _report(rows, folds):
 
 def evaluate_d1_ordinal(input_dir, references_csv, comparison_dir, output_dir):
     """Frozen feature/reference CSVs + saved comparisons -> label-free ordinal decisions."""
-    output_dir = Path(output_dir)
-    if output_dir.exists() or output_dir.is_symlink():
-        raise FileExistsError(output_dir)
-    sources = [
-        Path(input_dir) / "features.csv",
-        Path(input_dir) / "inputs.json",
-        Path(references_csv),
-        Path(comparison_dir) / "predictions.csv",
-        Path(comparison_dir) / "manifest.json",
-    ]
-    hashes = {str(p.resolve()): _sha256(p) for p in sources}
-    rows, manifest = _load(input_dir, references_csv, comparison_dir)
-    protocol = dict(
-        policy=POLICY,
-        arm="A",
-        distribution="native",
-        fitted_parameters=0,
-        loss="max(abs(action-label)-1,0)",
-        tie_tolerance=1e-12,
-        tie_break="closest to existing native lower median, then lower action",
-        probability_preparation="normalize validated vector to sum1; no floor",
-        cohort_sizes=manifest["cohort_sizes"],
-        folds=manifest["folds"],
-        inputs=hashes,
-        implementation=reporting.implementation_hashes(),
-    )
-    for row in rows:
-        p = [float(row[f"p_L{k}"]) for k in range(1, 6)]
-        total = math.fsum(p)
-        p = [v / total for v in p]
-        risks = [
-            math.fsum(prob * max(abs(k - y) - 1, 0) for y, prob in enumerate(p, 1))
-            for k in range(1, 6)
-        ]
-        candidates = [k for k in range(1, 6) if risks[k - 1] <= min(risks) + 1e-12]
-        row["d1_ordinal"] = min(candidates, key=lambda k: (abs(k - int(row["d1_native"])), k))
-        row.update({f"ordinal_risk_L{k}": v for k, v in enumerate(risks, 1)})
-    output_dir.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(dir=output_dir.parent, prefix=".d1-ordinal-") as temporary:
-        staged = Path(temporary) / "output"
-        staged.mkdir()
+    extra = [Path(comparison_dir) / name for name in ("predictions.csv", "manifest.json")]
+    with publication(
+        output_dir,
+        POLICY,
+        input_dir,
+        references_csv,
+        required=("protocol.json",),
+        extra_inputs=extra,
+    ) as (
+        staged,
+        hashes,
+    ):
+        rows, manifest = _load(input_dir, references_csv, comparison_dir)
+        protocol = dict(
+            policy=POLICY,
+            arm="A",
+            distribution="native",
+            fitted_parameters=0,
+            loss="max(abs(action-label)-1,0)",
+            tie_tolerance=1e-12,
+            tie_break="closest to existing native lower median, then lower action",
+            probability_preparation="normalize validated vector to sum1; no floor",
+            cohort_sizes=manifest["cohort_sizes"],
+            folds=manifest["folds"],
+            inputs=hashes,
+            implementation=reporting.implementation_hashes(),
+        )
+        for row in rows:
+            p = [float(row[f"p_L{k}"]) for k in range(1, 6)]
+            total = math.fsum(p)
+            p = [v / total for v in p]
+            risks = [
+                math.fsum(prob * max(abs(k - y) - 1, 0) for y, prob in enumerate(p, 1))
+                for k in range(1, 6)
+            ]
+            candidates = [k for k in range(1, 6) if risks[k - 1] <= min(risks) + 1e-12]
+            row["d1_ordinal"] = min(candidates, key=lambda k: (abs(k - int(row["d1_native"])), k))
+            row.update({f"ordinal_risk_L{k}": v for k, v in enumerate(risks, 1)})
         report = _report(rows, manifest["folds"])
         for name, value in [("protocol.json", protocol), ("report.json", report)]:
             (staged / name).write_text(json.dumps(value, indent=2, allow_nan=False) + "\n")
         reporting.write_predictions(staged, rows, METHODS)
-        if any(_sha256(Path(path)) != digest for path, digest in hashes.items()):
-            raise ValueError("Inputs changed during evaluation")
-        (staged / "manifest.json").write_text(
-            json.dumps(
-                dict(
-                    policy=POLICY,
-                    inputs=hashes,
-                    artifacts={p.name: _sha256(p) for p in staged.iterdir()},
-                ),
-                indent=2,
-            )
-            + "\n"
-        )
-        staged.rename(output_dir)
     return report

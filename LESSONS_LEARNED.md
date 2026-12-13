@@ -721,3 +721,8 @@ permutation passed two former validators and failed the paired-sense validator.
 **[2026-12-14]** A severe-case CSV is a union over the methods in that
 experiment. Including constant3 selects every true 1 and 5 even if D1 is
 correct. Compare per-method cohort counts, never CSV sizes across experiments.
+
+**[2026-12-14]** A POSIX directory rename can replace a concurrently created
+empty destination despite an earlier existence check. Use atomic no-replace
+semantics. Before sealing nested predictions, compare their current digests
+to the inner manifest or the parent can certify a changed comparator.

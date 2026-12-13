@@ -4,11 +4,10 @@ import csv
 import json
 import math
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 from .d1_temperature import evaluate_d1_temperature
 from . import d1_reporting as reporting
-from .dataset import _sha256
+from .d1_publication import publication
 
 POLICY = "d1-regularized-class-bias-v1"
 METHODS = ["baseline", "d1_native", "d1_calibrated", "d1_temperature", "d1_class_bias"]
@@ -134,13 +133,17 @@ def _report(rows, report):
 
 def evaluate_d1_class_bias(input_dir, references_csv, output_dir):
     """Frozen CSV inputs -> nested OOF150 and train150-to50 bias comparison."""
-    input_dir, output_dir = Path(input_dir), Path(output_dir)
-    if output_dir.exists() or output_dir.is_symlink():
-        raise FileExistsError(output_dir)
-    output_dir.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(dir=output_dir.parent, prefix=".d1-class-bias-") as temporary:
-        staged = Path(temporary) / "output"
-        staged.mkdir()
+    input_dir = Path(input_dir)
+    with publication(
+        output_dir,
+        POLICY,
+        input_dir,
+        references_csv,
+        required=("protocol.json", "fits.json", "comparators/manifest.json"),
+    ) as (
+        staged,
+        inputs,
+    ):
         protocol = dict(
             policy=POLICY,
             arm="A",
@@ -152,14 +155,7 @@ def evaluate_d1_class_bias(input_dir, references_csv, output_dir):
             solver="centered gradient descent, step1/(.5+lambda), gradient max1e-9, limit10000",
             decoder="lower median; strict survival > .5",
             training="outer grouped CV150 with nested inner CV; full150-selected fit for50",
-            inputs={
-                str(p.resolve()): _sha256(p)
-                for p in [
-                    input_dir / "features.csv",
-                    input_dir / "inputs.json",
-                    Path(references_csv),
-                ]
-            },
+            inputs=inputs,
             implementation=reporting.implementation_hashes(),
         )
         (staged / "protocol.json").write_text(json.dumps(protocol, indent=2) + "\n")
@@ -186,22 +182,4 @@ def evaluate_d1_class_bias(input_dir, references_csv, output_dir):
         (staged / "report.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
         reporting.write_predictions(staged, rows, METHODS)
         (staged / "fits.json").write_text(json.dumps(fits, indent=2, allow_nan=False) + "\n")
-        if any(_sha256(Path(p)) != digest for p, digest in protocol["inputs"].items()):
-            raise ValueError("Inputs changed during evaluation")
-        (staged / "manifest.json").write_text(
-            json.dumps(
-                dict(
-                    policy=POLICY,
-                    inputs=protocol["inputs"],
-                    artifacts={
-                        str(p.relative_to(staged)): _sha256(p)
-                        for p in staged.rglob("*")
-                        if p.is_file()
-                    },
-                ),
-                indent=2,
-            )
-            + "\n"
-        )
-        staged.rename(output_dir)
     return report

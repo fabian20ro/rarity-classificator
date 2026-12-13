@@ -2224,3 +2224,11 @@ reports and removed recursive fold report generation. Replayed 150/50 offline
 in a temporary directory. All 14 historical result files matched byte for
 byte. The new affine union includes 102 forms across seven methods.
 Ruff clean, 1399 passed, 78 skipped, 479 subtests passed. No inference or DB.
+
+## 2026-12-14 · Atomic D1 evaluation publication
+
+Started from merged #96 (a4808d0). TDD reproduced late reference changes,
+concurrent empty-directory replacement, changed nested predictions and missing
+severe exports. All four evaluators now share publication. Fourteen regressions
+passed. Replayed 150/50 offline with 14 historical results byte-identical.
+Ruff clean, 1413 passed, 78 skipped, 479 subtests passed. No inference or DB.
