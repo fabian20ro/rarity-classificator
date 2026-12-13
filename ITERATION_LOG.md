@@ -1748,6 +1748,436 @@ Rechecked all three artifact manifests and auditPASS; prior1088passed/78skipped/
 Diff whitespace check accepts CSV CRLF via command-local cr-at-eol; frozen CSV
 bytes and hashes preserved. No model calls, DB changes, inference or new labels.
 
+## 2026-11-08 — Next-step recommendation after PR91 merge
+
+Confirmed PR91 merged at1696998. Reviewed negative v2 and postprocessing results,
+local lexical schema and existing FineWeb/CoRoLa artifacts. Recommendation for
+remaining Omni work: bounded evidence-grounded input experiment, not another
+postprocessor; separate raw exact-form corpus counts from vetted usage contexts,
+retain no-D1 comparator using same evidence, no human/predicted rarity in prompts.
+Prepare coverage/provenance first, then predeclare at most three Score arms on
+existing150/50; new inference requires a subsequent execution request. Local
+concordances may be noisy or unavailable; do not infer level5 from non-occurrence.
+Checked publisher card: Romanian not listed; publisher recommends d1-2B for
+non-audio tasks. Text-only switch remains deferred per user preference. No new
+model inference, DB changes or human evaluations. Advice only; no experiment run.
+
+## 2026-11-08 — Offline usage-evidence package for200 forms
+
+- Task: TDD local wordfreq/FineWeb/CoRoLa evidence pack and context/coverage audit;
+  no D1 loading, new human ratings or DB operations. Worked in existing isolated
+  d1-score-v3-code checkout, new branch codex/d1-usage-evidence; root checkout untouched.
+- Reused strict source/lexical loaders, pre-agreed CSV seam.13 red/green tests;
+  offline CLI, explicit missingness, source-bound identities/hash manifests,
+  all-context audit and eligible-only payload, deterministic replay, no scores.
+- Existing FineWeb retains321 snippets/166 forms, first two casefolded witnesses;
+  CoRoLa has counts but no local concordances. Source counts pool senses/POS/names;
+  never corrected total counts from a two-snippet audit.
+- Initial semantic review154 eligible/97 rejected/70 unresolved. Second review
+  corrected two „mai ales” POS labels and changed unsupported „cât despre…” to
+  unresolved. Final153 eligible/97 rejected/71 unresolved,91 forms (84/150,7/50).
+  Draft inputs/package retained locally; final inputs-reviewed/package distinct.
+- Numerical support wordfreq106, FineWeb166, CoRoLa193; union193/200. No local
+  definition for57 forms (19/150,38/50). This limits evidence readiness on50;
+  missing definitions/contexts are not proof of rarity. User scores unchanged.
+- Verification:1101passed,78skipped,479subtests; Ruff; all6 artifacts replay
+  byte-identical,15 input hashes unchanged; independent local audit. Audit script
+  initially assumed numeric strings everywhere; corrected to account for original
+  FineWeb empty frequency at count0 and frozen wordfreq missing cells.
+- Plan/report updated; package remains local under existing CoRoLa noncommercial
+  research regime. Next: fixed A lexical/B+frequencies/C+eligible-context experiment
+  with context-budget preflight, no retuning50; model run not part of this task.
+
+## 2026-11-08 — Three-arm D1 usage comparison,600 sequential requests
+
+- User authorized TDD + fresh A lexical, B +frequency/dispersion, C +eligible
+  contexts on existing150/50; no human scores in prompts, no DB writes.
+  Reused prior approved CSV/transport seams and planner review; no new ratings.
+- Added strict usage-pack collector on D1Scorer/run_campaign; preserves lexical
+  evidence in all arms, omits context key when unavailable. Common question and
+  native Score/median fixed before inference. Extended existing runner/comparator
+  via explicit usage-v1 path; legacy v2 tests retained. Reusable preparation script.
+- TDD red/green for projection, malformed inputs, bool-as-count, runner routing,
+  absent-generator connection refusal, and true1 regression detection; additional
+  freeze/budget/resume regressions.17 new tests, full1118passed/78skipped/
+  479subtests; Ruff PASS. No model inference in tests.
+- Frozen600 calls completed, zero failures/retries/overlap; original D1 F16 hash,
+  context16384,parallel1. Historical same-lexical token receipts + ASCII additions
+  +2048 reserve yielded bound10332; actual maximum6759. RAM proxy22.42GiB pre-load,
+  minimum13.57GiB. External Qwen reappeared:5 authorized unloads. Own D1 unloaded.
+- Audit independently checked every request/probability/native median/token count,
+  protected229 source files, strata/native control joins and all metrics/paired
+  effects.109 no-context forms had identical B/C requests, probabilities and levels.
+  Human references entered only post-inference analysis; original scores intact.
+- Severe150/50: baseline11/13,native historical43/7,constant3 73/6,A60/6,B58/5,C56/5.
+  B−A avoids8/1,introduces6/0; C−B avoids3/0,introduces1/0. True1 severe40→45→43
+  of51; true5 18→12→12 of22, and5→4→4 of6. No1/5 predictions in any new arm.
+  Both acceptance gates FAIL; no promotion or full-inventory extension.
+- Surprise: frequencies shifted28 forms toward rarer and only2 toward common;
+  overall mild gains conceal true1 regression. Prior same-lexical v2/B already
+  had59/6 severe errors, so fresh A's60/6 cannot be blamed entirely on new corpus
+  instructions. Contexual additions helped3 common forms but harmed cât; excluded
+  cât-despre context remained excluded. Context availability only7/50.
+- Reports/plans updated; corpus-containing requests stay local. Next recommendation:
+  small representation/monotonicity diagnostic before another200-run, no label-derived
+  bins, no new user work. No extra inference beyond600, no database connections/writes.
+- Final independent review recomputed all reported counts/examples/directional
+  changes and resource figures; no substantive issues. Offline comparator replay
+  byte-identical (CSV/report/manifest); published artifact hashes verified.
+
+## 2026-11-08 — D1 per-million and monotonicity diagnostic
+
+- User authorized TDD + limited sequential diagnostic, no human scores in prompts
+  or DB changes. Reused pre-agreed CSV/transport seams and existing model runner.
+  Planner reviewed design before freeze; no new ratings or reference-label reads.
+- Fixed144 calls:12 label-blind forms ×6 profiles ×raw/ppm. Sample uses per-cohort
+  positive-frequency quantiles plus seeded censored IDs. Synthetic profiles mark
+  hypotheses explicitly, isolate frequency vs dispersion and share midpoint;
+  low/high/axis labels never enter model state. Lexical/missingness unchanged.
+- TDD caught provenance hash captured too late in analysis and receipt field
+  mismatch(level vs rarity_level). Filesystem-boundary mutation regression now
+  rejects publication; native median/CDF-crossing/flatness/coherence tested.
+ 17 new tests; full1135passed/78skipped/479subtests; Ruff PASS.
+-144/144 calls complete, no retries/overlap. RAM proxy21.05GiB pre-load,min10.55;
+ 242 protected inputs intact. Qwen unloaded twice under existing authorization;
+ own D1 unloaded. Actual max6747 tokens < conservative9807 < context16384.
+- Raw→ppm material CDF violations: frequency10/24→9/24,dispersion1/24→0/24.
+ Numeric frequency violations worsen17→22; responsive forms0→2 of12 for frequency,
+ 0→0 for dispersion. Gate FAIL. All12 ppm means rise on10→100ppm; all synthetic
+ ppm medians unchanged(9 words at3,3 at2). Distributions move, so not exact flatness.
+- Surprising consistent U-shape flagged to user:1→10ppm lowers mean for all12,
+ 10→100 raises it for all12. Same real information changes only otel3→2; no
+ accuracy claim made without human labels. Independent review confirmed all counts.
+- Post-hoc only, no new calls: existing low-frequency/high-dispersion profiles
+ increase rates/count/docs/hosts together×10,mentions/doc fixed1. Still5/12 material
+ violations,3/12 responsive. Gate unchanged; interpret fixed-dispersion caveat.
+- Independent Decimal/source/sample audit and numerical CSV/report replay passed.
+ Plans/research updated; numeric inference remains exploratory, no production
+ scorer/upload changes. Recommend deterministic numeric handling and a separate
+ lexical-validity D1 diagnostic on existing audited contexts, with unknown option;
+ not global count corrections or rarity promotion from two witnesses.
+- Final independent review verified all report figures and post-hoc limits;
+ clarified raw comparison gate applies to material CDF violations specifically.
+ Published artifact hashes verified; corpus-containing requests remain local.
+
+## 2026-11-08 — D1 context form/sense/POS compatibility pilot
+
+- User authorized TDD implementation + sequential D1 pilot on existing audited
+  witnesses, unclear option, no audit labels in prompt, no DB changes.
+- Added semantic Choice3 CSV seam, durable per-context receipts/replay, strict
+  probability/source/model validation and offline comparator. Reused existing
+  model/RAM/generator lifecycle; no fake rarity scores or production changes.
+- RED/GREEN slices: missing collector; duplicate replay; absent comparator;
+  absent freeze preparation; misattributed manifest/model provenance.14 newtests;
+  full offline suite1149passed78skipped479subtests, RuffPASS.
+- Frozen321contexts166forms, all decisions included.321successes, zero retries,
+  max6090tokens vs10522bound/16384context. RAM21.85GiB before/min13.16GiB;
+  Qwen unloaded3 times under prior authorization; ownedD1unloaded;403protected
+  inputs unchanged. Offline replay byte-identical; independent receipt audit.
+- Matrix rows audit compatible/incompatible/unclear: [40,2,111],[4,11,82],
+  [4,0,67].260/321unclear;40/48acceptances agree,recall40/153.4clear false
+  acceptances vs audit: otel×2,pag,dorian.4audit-unclear accepted;2eligible rejected.
+- Surprise: even167/228contexts WITH definitions unclear; missing definitions
+  alone do not explain abstention. Both otel/steel snippets accepted despite hotel
+  evidence and explicit exact-diacritic instruction. Flagged to user.
+- No scores/audit/counts changed, no human evaluations requested, noDB. Updated
+  plan/research/ADR; next proposed experiment: independent semantic axes, same
+  inputs, frozen aggregation. Dataset is development, not fresh validation.
+
+## 2026-11-08 — D1 sequential spelling/POS/sense decomposition
+
+- User authorized TDD three-axis pilot on the same contexts, no audit in prompt,
+  noDB. Used existing CSV/transport/report seams; planner review perAGENTS.
+- Reused collector via fixed variant, preserved legacy joint question. Three
+  single-question passes963calls; TypeSafe primary docs describes multiquestion
+  parallelism, so avoided grouped requests. State identity verified againstbaseline.
+- RED/GREEN: unsupported variants, missing paired aggregator, axes preparation,
+  baseline model mismatch.12additionaltests;1161passed78skipped479subtests,RuffPASS.
+- Historical implementation verified via explicit f3f1f08 Git blobs; old manifests
+  unchanged. Baseline model/weights/runtime equality and completecontextgrid frozen.
+-963/963successes,406.6sec, no overlap/retries; max6077tokens<10442bound/16384ctx.
+  RAM21.61GiB before/min9.40GiB; authorizedQwenunload7, ownedD1unloaded.
+ 742protectedinputs unchanged. Raw corpus/requests local; prediction/report export.
+- Newmatrix [38,101,14],[2,90,5],[5,58,8]; baseline [40,2,111],[4,11,82],
+  [4,0,67].14eligible acceptances gained16lost. Rejected accepted4→2 (otel×2remain),
+  unresolved accepted4→5. Abstention260→27; globalagreement rises butbalancedfalls.
+- Surprise flagged: POS rejects92eligible, sole rejectingaxis63times, incl obvious
+  noun contexts; grafie37eligible rejected. All93no-definition contexts remainunclear
+  on sense but82rejectedaggregate. Source/axis consensus is not independentproof.
+- Independent receipt audit and byte-identical offline replay. No labels/scores/
+  counts/DB changes, no new evaluations requested. No promotion. Nextproposed:
+  observedPOS category recognition then deterministicmetadata comparison, notyet run.
+
+## 2026-11-08 — D1 observed POS with deterministic category membership
+
+- User authorized TDD, sequential existingcontexts, audit-free prompts, noDB.
+  Reused confirmed CSV/HTTP/report seams and planner review perAGENTS.
+- ObservedPOS variant sends onlyword/context,19Choicecategories. Deterministic
+  category-only matcher preserves rawPOS and per-sense restrictions/provenance;
+  morphology explicitlynotinferred. Reuses saved spelling/sense, no new callsforaxes.
+- RED/GREEN observation/CSVreport, mixedlabel→unclear, standalonegender→unknown,
+  preparationmode; ties/schema/replay regressions.20newtests;1181passed78skipped
+  479subtests,RuffPASS. Historical hashes validated d8694d0/f3f1f08.
+-321/321successes,81.3sec, no overlap/retries; max798tokens<11859bound/16384ctx.
+  RAM21.51GiBpre/min11.86GiB; Qwenunload2authorized, ownedD1unloaded.
+ 1398protectedinputshashes unchanged; rawcorpusrequests remainlocal; noDBwrites.
+- Newmatrix [47,56,50],[1,74,22],[5,45,21].25eligibleacceptances gained16lost
+  vs prioraxes.50cohort losesall5, now0/12eligibleaccepted. Remainingfalseacceptotel.
+- ExplicitPOS reference153available/129unambiguous, allselectedeligible:57/129match;
+  constantnoun81/129posthoc. Other104; median native maxprob0.184; only1above0.5.
+- Surprise flagged: allowedPOS can mask wrongobservation (nordicnoun vsadj,
+  idiotadj vsnoun), bothfinallyaccepted.47eligibleacceptances !=47correctPOSanalyses.
+- Independent native audit and byte-identical offline replay. No humanlabels/scores/
+  counts changed. No promotion. Verified official spaCy Romanianmodel docs/card
+  for proposed dedicatedPOSbaseline; no install/download/inference of that model.
+
+## 2026-11-09 — Romanian spaCy POS baseline
+
+- User request: TDD, identical contexts, compare D1 separately150/50; no new
+  evaluations, LLM calls or DB modifications. Used Matt Pocock TDD; planner review.
+- Added isolated spaCy3.7.5/ro_core_news_sm3.7.0 adapter, exact-offset native
+  token receipts, deterministic canonical POS mapping and replayable CSV reports.
+  Source/POS/score audit absent from model input.46 added tests,1227 passed,
+  78 skipped,479 subtests; offline guard and Ruff pass.
+-321 sequential CPU inferences,1751 historical inputs unchanged. Direct agreement
+ 112/129 vs D157/129;150105/120 vs54;50 7/9 vs3. Paired63 corrected/8 regressed.
+- Hybrid eligible accepts47→71, rejected-audit accepts1→6. Three incoherent
+  contexts, foreign-language flanc, both otel-as-steel witnesses accepted. No
+  promotion; POS is useful observation but cannot certify semantic eligibility.
+- Native failure/ambiguity handled separately;305 unique,11 repeated same,
+ 3 tokenization mismatch,2 multiple categories; AUX missing VerbForm adds one
+  unclear category.17 direct mismatches all uniquely aligned.
+- Review added red→green control source hash regression after inference; no
+  mapping change or repeated tagging. Original source snapshot matches frozen
+  SHA; final comparison.csv unchanged; offline replay byte-identical.
+- Surprise: current generic dependency resolution for old spaCy selected a CLI
+  combination missing click. Isolated functional pins typer0.9.4/click8.1.8/
+  weasel0.3.4 recorded. Model12MiB, env134MiB; no global installation.
+- Correction: initial planner interpretation of escaped tool display as literal
+  backslash-n was wrong. Character inspection:181 real newline contexts, zero
+  literal backslash-n. Corrected commentary/docs; inference preserved text bytes.
+- Next: offline per-occurrence POS/morphology→local senses/restrictions package,
+  separate language/quality diagnostics; audit evaluation-only, no word exceptions.
+
+## 2026-11-09 — occurrence/sense links, language and surface-quality diagnostics
+
+- User request implemented with Matt Pocock TDD at existing CSV seams; planner and
+  independent verification. No new human evaluations, LLM/spaCy calls or DB.
+- Reused321 contexts;335 exact occurrences and2019 local sense links. Candidate
+  identity includes offsets and sense/lexical hashes. Per-sense POS and explicit
+  number only; raw grammar/relations preserved, semantic confirmation unclaimed.
+- Added isolated langid1.1.6/numpy1.26.4 adapter,97 languages;625 unique sequential
+  local classifications with durable receipts. Full/local text separated. Surface
+  diagnostics remain distinct from semantic coherence. No word-specific rules.
+- TDD33 new tests: restrictions, multiple occurrences, uncertainty, quality,
+  provenance, source/audit invariance, fail-fast/resume, paired comparison/replay.
+  Suite1260 passed,78 skipped,479 subtests; Ruff PASS.2089 protected inputs and
+  frozen implementation unchanged. Independent metrics/link/hash review passed.
+- Results: binding no changes;21 number matches,zero mismatches across9 senses.
+  Language removes bad flanc acceptance but loses eligible versant/cioareci/
+  implementa; quality removes one unresolved zirconiu acceptance. Combined150
+  eligible66→63,rejected3→2,unresolved4→3;50 unchanged5/3/0. No promotion.
+- Surprise flagged: a local language detector ranks some
+  Romanian fragments as Spanish/Slovenian/Italian; raw rank/score isn't calibrated
+  correctness. More precise POS/number links do not distinguish hotel vs steel.
+- Next: retain evidence package; separate future same-occurrence semantic pilot,
+  candidate/none/unclear plus independent quality result. No threshold tuning on
+  these results, no new user annotation work. Scores and baseline unchanged.
+
+## 2026-11-09 — exact-occurrence D1 sense pilot
+
+Request: TDD; exact occurrence + candidate senses + unclear; sequential calls,
+no audit in prompt, compare150/50; no new human evaluations or DB modifications.
+Continued in isolated d1-score-v3-code checkout, codex/d1-usage-evidence.
+
+Implemented CSV collector/replayer with all local senses (no POS exclusion),
+source index/hash mapping, parent definitions, exact offsets, native dynamic
+Choice, none_supported/unclear, deterministic missing-sense abstention. Added
+frozen-request/budget preparation, existing guarded-runner branch and resource
+verifier.23 added tests; red/green at CSV/HTTP/report seams, plus repeated-occurrence
+regressions.1283 passed,78 skipped,479 subtests; Ruff PASS.
+
+Surprises caught before load: Python negative slicing accepted a negative offset;
+fixed bounds with regression. Candidate projection initially omitted definition
+parents; fixed with anaphoric-sense test. Independent planner review found runtime
+fixture passed config directly whereas runner records a metadata wrapper; fixed
+fixture first (red), verifier validates protocol/runner/weights/load metadata.
+
+Frozen240 calls/335 occurrences;95 no-definition abstentions (93 prior no-sense
+statuses +2 unaligned elefant). All321 contexts/166 forms retained. Actual240
+complete sequential calls, max6712 tokens vs13435bound/16384context, ~132seconds.
+RAM21.28GiB before load/min13.29GiB during calls. Qwen unloaded3times under earlier
+authorization, generator guard respected; ownedD1 unloaded;2034 protected inputs
+unchanged. Verification PASS and byte-identical offline report/comparison/replay.
+
+Independent arithmetic review: hybrid150 eligible66→76 (+21/-11), rejected3→5
+(+3/-1);50 eligible5→4 (țărancă), rejected3→3. Flanc repaired; otel still wrongly
+hotel; dorian/roman proper names and incoherent acoperire newly accepted. Tanc,
+semn/la reject despite candidates. No promotion; no gold sense-ID accuracy claim.
+Only21/79 contexts on50 have definitions/inference; report full and called strata.
+
+Updated focused/global plans, ADR, report with versioned CSV/protocol/resource
+proof. Next: offline candidate-count/margin/selected-sense-POS diagnostic, then
+separately authorized contrastive occurrence–single-sense experiment. Scores and
+DB unchanged; no new human tasks. Local commit only; no push/PR requested.
+
+## 2026-11-09 — offline sense-distribution and selected-POS diagnostic
+
+User authorized next promised offline step; no new LLM/model load, human labels,
+DB changes or score updates. Active checkout d1-score-v3-code, branch
+codex/d1-usage-evidence. Read lessons; reused Matt Pocock TDD approved CSV/report
+seams and planner read-only review/recalculation.
+
+Added d1_sense_diagnostic CSV module + offline CLI. Strict native/source replay
+before diagnostics; selected sense index/hash linked to same-occurrence saved
+POS/number. Top/runner-up probabilities, decimal margin, decoded-choice probability,
+sense mass and fixed bins; missing values remain missing. Context minimum and
+any-POS-mismatch; fixed p<.5/margin<.1/POS/union abstention probes only on current
+hybrid-compatible, costs counted once per context. No threshold fitting/promotion.
+
+15 new tests;1298 passed,78 skipped,479 subtests; Ruff PASS. Red/green captured
+exact .5-.4 boundary misclassified by binary floating point; fixed Decimal
+subtraction, not an arbitrary epsilon. Regression checks empty/tied distributions,
+second-sense provenance, uncertain POS, repeated occurrences, failed source hashes,
+no HTTP, atomic no-overwrite, runtime proof and identical replay.
+
+Offline run/replay with network/DB guard:335 occurrences/240 native/95 automatic;
+321 contexts,166 forms.150 POS removes1 bad/loses6 good; p removes4/loses48;
+margin removes4/loses18.50 p removes1/loses2; margin removes0/loses2; POS unchanged.
+Union equals p only on these data. Independent recomputation matches. All replay
+CSVs/JSON/proof identical and original sources intact.16 selected-POS mismatches;
+7 affect accepted contexts. Otel/hotel×2 still passes all probes.
+
+Updated focused/global plans, ADR, research CSV/JSON, lessons. No promotion;
+next recommended experiment is fixed-answer individual occurrence–definition
+verification with deterministic bounded selection, not another fitted threshold.
+No push or PR requested; local semantic commit.
+
+## 2026-11-09 — bounded pairwise D1 semantic pilot
+
+User requested the next planned pilot. Used existing approved CSV/HTTP/report TDD
+seams and proactive planner review. Active checkout d1-score-v3-code, branch
+codex/d1-usage-evidence. No new human ratings, scores or DB modifications.
+
+Added d1_sense_pairs module and preparation CLI; extended existing resource runner
+and verifier rather than duplicating lifecycle/memory gates. Historical control
+verification uses explicit Git revision and every frozen code SHA; runtime runner
+hash is checked against archived code, not current file. Old manifests unchanged.
+Prompt receives exact occurrence, one definition and its parents/POS/restrictions;
+no audit, references, cohort or previous choices. Three labels, strict native
+probabilities/ties, durable receipts and failed-checkpoint blocking.
+
+Frozen hash-based whole-context sampling,60pairs/cell by cohort/candidate count:
+209pairs,53nativecontexts plus93 definitionless contexts.153occurrences in146contexts;
+150=32native+35automatic;50=21native+58automatic. Both criterion orders per pair,
+AB/BA105/104,418calls capped500. No synthetic negatives with unverified semantics.
+All senses/occurrences retained for selected contexts; zero-definition abstention.
+
+16 added tests;1314 passed,78 skipped,479 subtests; Ruff PASS. Regression for dict
+order drift (dict equality insufficient), whole-context repeated-occurrence cost,
+source completeness/no audit, historical runner hashes, zero HTTP without senses,
+any-supported aggregation, order disagreement→unclear, tie/foreign-label failures,
+resume and complete runtime verification. Planner review and independent source
+projection/count analysis found no remaining blockers.
+
+Actual418sequential calls in97.9s, max830tokens vs5456bound/16384context; RAM22.38GiB
+before/min15.76GiB at requests;Qwen unloaded2times under prior authorization.
+OwnedD1 unloaded;2383 protected inputs intact; resource proof PASS and offline
+replay byte-identical. Independent arithmetic/case review agrees.
+
+Result:150 Choice17eligible/1rejectedaccept→normal7/0,reverse8/0.50 Choice4/3→4/1,
+recoveringțărancă but losingtunet. Otel inoxidabil repaired; fontășiotel still hotel.
+Euro/funcționare/amnistie/caz/diorit/idiot lost; gentleman only recovered in reverse.
+21/209 pair labels differ; unclear20→1,3 hybridcontexts differ (gentleman/caftan/
+zirconiu), zero on50. No gold pair labels. Count gains from circular definitions
+or global quality audit do not certify sense correctness.
+
+Updated focused/global plans, ADR, report/artifacts and lessons. No promotion;
+recommend stopping successive D1 prompt tuning and one alternative GPT evaluator
+comparison on frozen pairs to separate model limits from task/data issues.
+No alternative model called, no new human work. Local semantic commit only.
+
+## 2026-11-10 — GPT Luna low, frozen209 occurrence–sense pairs
+
+User requested the same209 frozen pairs, sequential, without audit/ratings in prompt,
+new human evaluations or DB changes. Reused approved CSV/transport/report TDD seams,
+Matt Pocock TDD and OpenAI Docs; read-only planner review. Configured gpt-6-luna low
+through Codex0.167.0; native session events do not attest provider model identity.
+
+Extracted shared native JSONL parser, preserved rarity validator; added blinded
+semantic collector, read-only comparator and sequential/replay scripts.15 new tests:
+input/criterion order drift, audit leakage, duplicate rows, strict schema, fail/stop
+resume, native session reuse, tampered CSV/extra receipts, finite timestamps,
+multiple senses/occurrences and retained no-definition contexts.1329 passed,
+78 skipped,479 subtests; Ruff PASS. Comparator replays a copy so tampering cannot be
+silently repaired. Native process commands/results/intervals and archives verified.
+
+209 accepted pairs;210 client attempts. Attempt50 timed out180s with only thread/
+turn-start, no observed answer/tool or stderr. Archived raw attempt and explicit
+recovery decision; retried unchanged request, preserved49 completed receipts.
+No claim that provider inference never started or cancelled immediately. Sequential
+client intervals verified. Zero observed tool calls;2383 protected inputs unchanged;
+D1 historical proof and two byte-identical offline comparisons; no local models/DB.
+
+Native150 D1normal7eligible/0rejectedaccept→Luna14/1 (+8/-1, martor lost).
+Native504/1→4/0 (tunet gained,urni lost,secondotel fixed). Choice-list15017/1 still
+has better eligible recall. Sense-only Luna19/23 and10/12 eligible, but grafie/POS
+suppress5/6 valid contexts. Sexual is global-quality rejection, not demonstrated
+wrong semantic meaning. Țărancă supports circular and writer submeanings while
+contradicting explicit rural parents: aggregate success hides inconsistent logic.
+Pair agreement133/209 normal,152/209 reverse; no independent sense gold.
+
+Published comparison/provenance, updated focused/global plans and previous next-step
+pointer. No promotion. Next: offline fixed spelling/sense ablation with current POS,
+quality separated, compound/circular and parent-child consistency diagnostics; no
+new LLM, ratings or DB needed. Independent counts/review passed. Local commit only.
+
+## 2026-11-14 · Offline spelling and sense simulation
+
+TDD at the saved CSV → comparison/report boundary, 13 new cases. Bound inputs to
+the prior replay, verified all frozen spans, retained definitionless occurrences,
+and reproduced both saved controls. Exact spelling recovered eligible contexts on
+150/50 by +2/+1 with D1 senses and +3/+4 with Luna. Luna added one rejected and
+one unresolved context on 50. No previous acceptances lost. Updated plans and
+published per-context CSV and matrices. Independent arithmetic matched all 584
+predictions, replay byte-identical. Offline suite passed with 1342 tests, 78
+skipped and 479 subtests. Used existing evidence only, zero model calls or DB writes.
+
+## 2026-11-14 · Same-form, same-sense confirmation across documents
+
+Implemented the frozen CSV → comparison/report experiment with TDD. A witness
+must pass the same model's initial exact-form, sense and POS gates in the same
+cohort. Used the normalized document-content digest and full lexical sense digest.
+All occurrences require confirmation. Audits were used only for measuring costs.
+The outputs include 40 directed occurrence/sense witness links.
+
+150: D1 lost 5 eligible contexts and removed 1 unresolved acceptance. Luna lost
+9 eligible and removed 1 rejected acceptance. 50: each lost 1 eligible and
+removed 1 rejected acceptance. The unresolved Luna title for ceruit survived.
+Recommend optional corroboration metadata and explicit document coverage.
+Updated focused and global plans. Ten new cases, 1352 tests passed, 78 skipped,
+479 subtests, Ruff passed. Replay byte-identical, independent counts matched
+292 predictions. Offline guard active, no new evaluations or project DB writes.
+
+## 2026-11-14 · Optional second-document evidence export
+
+Added frozen per-model occurrence, sense and second-document provenance to the
+usage export with TDD. Flagged single retained and single selected document
+separately, including explicit zero counts. Verified all 200 forms, 321
+contexts and 40 directed links. Full replay byte-identical, prior CSV fields
+and A/B/C inputs identical. 1356 tests passed, 78 skipped, 479 subtests passed.
+Documented the offline command, 150/50 results and next diagnostic in both
+plans. Used saved predictions, audits and local files throughout.
+
+## 2026-12-13 · Offline project review
+
+Compared GitHub main 1696998 and local 9e46192. Temporary CSV repros showed
+perfect Step4 gates for contradictory duplicate IDs and blank L1 forms,
+Step3 fallback 4 with two missing runs, and a stale score assigned across
+word/POS by ID. A rejecting offline executor left a started Luna receipt.
+Reviewed resume order, absolute paths and concurrent update handling.
+Offline suite 1356 passed, 78 skipped, 479 subtests. Review only.
+
 ## 2026-12-13 · Pipeline integrity
 
 Published 15 D1 commits separately at 9e46192. Branched from main 1696998.
@@ -1757,3 +2187,10 @@ scoring, comparison, rebalance and upload. Preserved partial run coverage,
 human-policy row diagnostics and wordfreq validation errors. The test suite
 used fake cursors and model clients with network and DB access blocked.
 scripts/check.py passed with Ruff, 1103 tests and 479 subtests. 78 skipped.
+
+## 2026-12-13 · D1 branch integration
+
+Merged main 832781c after #92 and #88. Retained both journal histories and
+the local review note. Offline scripts/check.py with PyArrow 23.0.1 passed
+Ruff, 1371 tests and 479 subtests with 78 skips. All five saved export
+hashes matched. No inference or database access.

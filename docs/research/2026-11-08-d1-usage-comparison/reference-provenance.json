@@ -1,0 +1,8 @@
+{
+  "original_reference_sha256": "dfece9ce1110f4e482526c31474d0c7667f0a8702ebd961ba275a0b44ecd946b",
+  "package_manifest_sha256": "e2a493310c456dc6af06008bd4e67f066833775a6148473137731839062ad7b9",
+  "historical_predictions": {
+    "150": "d3640c526c6d6d9cd4ffedaff2518ed6af23709971b79d2c385029a452546dc0",
+    "50": "bf69750dda954e5ddc7887ed6e1e1f7e8e1ec7aa722ad7a11eeb14e31d6a3f6c"
+  }
+}

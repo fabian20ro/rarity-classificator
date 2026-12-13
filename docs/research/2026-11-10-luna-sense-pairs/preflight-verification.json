@@ -1,0 +1,12 @@
+{
+  "result": "pass",
+  "scope": "Manual inspection of synthetic assembled-context; no classification call. Generic managed tools/skills/style persist; no project conversation, labels, scores or reference predictions. Runtime acceptance separately rejects observed tools/stderr.",
+  "files": {
+    "/Users/fabian/git/word-rarity-classifier/build/d1/luna-sense-pairs-2026-11-10/assembled-context.json": "fb3255da52c9ae173a1400cc7fdfedb0a6df855aff2206e39a83e5006a4cd69f",
+    "/Users/fabian/git/word-rarity-classifier/build/d1/luna-sense-pairs-2026-11-10/assembled-context-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/fabian/git/word-rarity-classifier/build/d1/luna-sense-pairs-2026-11-10/config.json": "191909347bc41345c0f7336731c20d4e2c1a550f2b83ca356b21170f96279446",
+    "/Users/fabian/git/word-rarity-classifier/build/d1/luna-sense-pairs-2026-11-10/catalog.json": "8c655889ddeb6ab0df42de66c8b6a2f36da986b0eba28bf652d0b5fa66089c1a",
+    "/Users/fabian/git/word-rarity-classifier/build/d1/luna-sense-pairs-2026-11-10/prompt.txt": "31eb93ff9f3ddd9ecda4e2c35e117cbdc838e32f7d98e9592a025dccd7cedbb0",
+    "/Users/fabian/git/word-rarity-classifier/build/d1/luna-sense-pairs-2026-11-10/schema.json": "c04aa1d9e8f2852a7ba8905a81ecb33a5c68981e5bc9da72b44ad92aa9266a24"
+  }
+}

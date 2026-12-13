@@ -239,3 +239,160 @@ fallback. Risk is ordinal/unknown, not inherited scalar confidence. The immutabl
 review pack contains at most50 forms, real source senses or explicit missingness,
 and no model estimates; a distinct storage namespace preserves previous rounds.
 The1,000-run evidence supports orchestration/coverage, not population accuracy.
+
+## 2026-11-08: context compatibility is a semantic result, not a rarity score
+
+The semantic pilot uses a separate CSV boundary in `evaluation/d1_compatibility.py`.
+Native Choice returns compatible/incompatible/unclear for one context and the
+complete source-bounded lexical evidence. Do not coerce these outcomes into the
+five-level `Outcome`/Step2 contract. No production scorer or upload semantics change.
+
+Reuse D1's read-only instance preflight and the existing experiment runner's model,
+RAM, generator and sequential HTTP lifecycle. A small semantic collector owns durable
+per-context intent/response receipts, validated replay and CSV projection. Failed or
+uncertain transports stop; they never become semantic abstentions. Recovery requires
+explicit review of the checkpoint and frozen request budget; no automatic retry.
+
+Audit decisions/reasons/observed POS are excluded from inference. Comparison joins
+the existing assistant audit only after inference and validates source/model/request
+provenance. This measures agreement with a source-bounded audit, not human accuracy
+or corpus-wide semantic precision. Raw witnesses/requests remain in local build
+artifacts; versioned reports contain predictions and aggregate diagnostics.
+
+### 2026-11-08: sequential semantic axes
+
+Reuse the semantic collector with a fixed variant (joint/spelling/pos/sense).
+The original joint question and manifest default remain compatible. Each axis
+uses the unchanged word/lexical/context state and one native Choice question;
+three sequential passes avoid implicit multi-question parallel evaluation.
+No question depends on a previous answer. Lifecycle remains in the existing runner.
+
+A separate offline comparator validates all three campaigns and the historical
+joint receipts before joining on context identity. Any incompatible axis rejects;
+all compatible axes accept; otherwise unclear. Persist individual distributions,
+never an invented joint probability. Per-axis verdicts are diagnostics without
+axis-specific gold labels. Sense confirmation requires the POS of the same use.
+
+Preparation binds the prior run and exact code revision, requires equal model
+weights/runtime and identical context states. Historical verification reads Git
+blobs at that explicit revision and checks every frozen implementation digest;
+it never rewrites old protocol hashes to match new code. The verifier version is
+recorded separately. No model/corpus score/database/upload policy changes.
+
+### 2026-11-08: observed POS before deterministic category comparison
+
+Add observed_pos as a fixed semantic campaign variant. Its state contains only
+word/context; the permitted POS set and lexical senses are excluded. The same
+collector validates the configured Choice keys (19 here, unchanged3 for prior
+variants), persists native distributions and resumes without repeated inference.
+Model/RAM/generator ownership remains in the existing sequential runner.
+
+A separate CSV matcher normalizes known source POS prefixes, preserves mixed or
+unknown alternatives and retains original labels plus per-sense grammar/number/
+form-relation provenance. Its result is category_compatibility, explicitly scoped
+to pos_category_only with morphology_status=not_inferred. It does not certify
+number, gender, transitivity, spelling or sense. No per-word exception table.
+
+The experimental comparator replaces only POS and reuses saved spelling/sense.
+The prior sense question still includes same-use POS/restrictions, but neither
+that answer nor category membership is independent validation. Audit POS labels
+are read after inference; only their unambiguous selected subset is suitable for
+a category-agreement diagnostic. No production veto, rarity or upload changes.
+
+### 2026-11-09: local POS observer is independent of the D1 transport
+
+`evaluation/spacy_pos.py` owns two CSV seams: contexts through an injected native
+POS tagger to durable token observations; saved observations plus the frozen D1
+comparison to paired reports. `SpacyTagger` is a small SDK adapter; spaCy imports
+and pinned environment/model checks stay in the offline experiment script.
+Production dependencies, scorer/upload interfaces and D1 transport are unchanged.
+
+Preserve exact context text and native token offsets/UPOS/tag/morph/dep/lemma.
+Multiple contradictory target observations or tokenization mismatch abstain;
+technical failure is durable and blocks implicit retry. Model/source/artifact
+hashes bind receipts. Comparison also requires the control report's source hashes:
+matching IDs cannot certify identical context text. Saved native observations are
+reprojected without inference for offline comparisons.
+
+Reuse existing category membership and axis aggregation. The result explicitly
+remains a hybrid with historical D1 spelling/sense, not spaCy semantic validation.
+Dependency pins are isolated in requirements/spacy-pos.txt, model revision/hash
+in the experiment protocol; no mandatory spaCy dependency in the application.
+
+### 2026-11-09: occurrence evidence does not certify semantic identity
+
+A separate CSV module owns exact-offset occurrence-to-sense links and independent
+language/surface-quality observations. Reuse native spaCy receipts/projections;
+no new tagger or LLM execution. Each sense retains its own POS, explicit number
+restriction, source relation, grammar and hash. Never union restrictions across
+senses or infer hard constraints from paradigm notes. Candidate status is solely
+morphosyntactic; semantic_status and semantic_quality remain unverified.
+
+A pinned local langid SDK adapter receives only raw text; full-fragment and target
+segment classifications are distinct. Durable receipts, source/model/code hashes,
+invalid-response failures and offline replay follow the existing CSV boundary.
+No application dependency or scorer/upload changes. The comparator evaluates
+fixed acceptance-to-unclear ablations separately, never promotes previous rejected
+or unclear contexts, and joins audit labels only for metrics.
+
+### 2026-11-09: occurrence-specific semantic Choice
+
+`evaluation/d1_sense.py` consumes the hash-bound occurrence package and all local
+source senses, projecting only exact context/offset/before/text/after, observed
+POS/morphology and lexical candidate data. Parent definitions remain attached to
+individual senses. Structural candidate/excluded diagnostics cannot veto senses:
+the POS observer is imperfect. Audit/ratings/language/quality verdicts stay out.
+
+Dynamic Choice IDs S1..SN map to source sense indices/hashes outside the prompt.
+`none_supported` is a clear contextual meaning outside the supplied candidates;
+it is not proof of nonexistence in Romanian. `unclear` includes insufficient or
+ambiguous evidence and exact probability ties. No local senses means automatic
+unclear, with no model access. Durable native receipts retain probabilities;
+failed/started receipts block implicit retries, and successful replay is offline.
+
+The existing resource-guarded runner owns model lifecycle and sequential HTTP;
+preparation freezes dynamic requests and conservative context budgets. A separate
+verifier checks model/runtime/input/code hashes, usage budgets, nonoverlapping
+transfers, RAM gates and unload before publishing the offline report. Compare
+sense-only and fixed spelling/POS + new-sense hybrid on all existing contexts,
+plus called/uncalled strata. Context aggregation is ANY none_supported, otherwise
+ALL selected, otherwise unclear; this is a policy, not a reference annotation.
+No gold sense IDs exist; no sense-ID accuracy or semantic-quality certification.
+No rarity/scorer/upload interface or dependency changes; no DB operations.
+
+### 2026-11-09: saved-distribution diagnostics are not scorer policies
+
+`evaluation/d1_sense_diagnostic.py` replays the strict native sense comparison,
+then owns CSV diagnostics of per-occurrence probabilities and source-bound
+selected POS/number links. Reuse saved links by occurrence/index/hash; no new
+normalizer, inference or POS veto. Missing probabilities remain missing; native
+ties retain top-option probability separately from decoded unclear probability.
+Decimal subtraction preserves exact serialized margin boundaries.
+
+Context outcomes count a multi-occurrence witness once. Fixed acceptance-to-
+unclear probes evaluate retained eligible/rejected/unresolved references separately;
+none modify rarity or upload contracts. Minimum top probability is a descriptive
+aggregate, not a joint posterior or calibrated correctness score. The CLI first
+revalidates historical runtime receipts offline and publishes all results atomically.
+
+### 2026-11-09: bounded pair verification shares the guarded runtime
+
+`evaluation/d1_sense_pairs.py` owns deterministic whole-context selection, native
+single-definition requests and paired CSV comparison. Reuse exact occurrences and
+all local sense projections; no POS filtering. The seed, per-cell cost cap and
+request ceiling are versioned policy, independent of audit/predictions. Every
+selected context retains all occurrences/senses; definitionless contexts abstain.
+
+Explicit normal/reverse variants are distinct request identities. Dictionary
+membership equality does not establish criterion order; validate ordered keys in
+frozen input and native receipts. Counterbalanced adjacent AB/BA requests reduce
+run-order confounding. Pair agreement is not semantic correctness or independent
+model corroboration. Per-occurrence any-supported aggregation precedes the existing
+conservative context aggregation; alternatives may contradict without vetoing a
+supported sense. Pair disagreement abstains in the separate consensus diagnostic.
+
+The existing runner retains exclusive lifecycle/RAM/transport ownership. Extend
+the existing verifier to both sense protocol kinds, with optional explicit Git
+revision validation for archived code and runner hashes. Never rewrite historical
+manifests to fit current code. Baseline receipts are revalidated before preparation
+and reporting. No application dependency, rarity, upload or DB interface changes.

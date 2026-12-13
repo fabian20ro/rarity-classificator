@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "requests": 600,
+  "forms": 200,
+  "protected_inputs_unchanged": 229,
+  "response_input_tokens_max": 6759,
+  "conservative_token_bound_max": 10332,
+  "same_input_without_context": 109,
+  "same_level_without_context": 109,
+  "same_probabilities_without_context": 109,
+  "sequential_nonoverlap": true,
+  "owned_model_unloaded": true,
+  "reference_unchanged_during_comparison": true,
+  "protocol_sha256": "67685b7c7bee7d517302b52de7548b4f000db788000ccd2843a2f8733d40969e",
+  "audit_script_sha256": "d4f9d780deb4a085c5ed365eb4f9c0cafd80a3f30b5de1c08dbc49ddedbe7bf8",
+  "checks": [
+    "all source and code hashes",
+    "all payloads equal frozen arm projections, no labels",
+    "all600 successful receipts and exact200 identities",
+    "native median independently decoded",
+    "native token usage below conservative bound and context",
+    "reference/strata/native control independently joined to frozen sources",
+    "independent all-strata severe/excess/MAE and paired effects",
+    "sequential requests and owned model unloaded"
+  ]
+}

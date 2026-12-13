@@ -1,0 +1,16 @@
+{
+  "at": 1794263815.450142,
+  "decision": "Explicitly resume identical pair after native process timeout: no final answer, no tools, empty stderr. Completed49 receipts retained. No prompt, schema, model or effort changes.",
+  "files": [
+    {
+      "original": "/Users/fabian/git/word-rarity-classifier/build/d1/luna-sense-pairs-2026-11-10/campaign/records/3e4f373be83fba34c9c618f43b964f461ff0324f4dc36d953e9a39e4b2fbcd7e.json",
+      "archived": "/Users/fabian/git/word-rarity-classifier/build/d1/luna-sense-pairs-2026-11-10/failed-attempts/3e4f373be83fba34c9c618f43b964f461ff0324f4dc36d953e9a39e4b2fbcd7e/record.json",
+      "sha256": "8273ba6f95038ad8df4cb878b4e8a5f035e7792660cb2a53f07e99aa71d86fee"
+    },
+    {
+      "original": "/Users/fabian/git/word-rarity-classifier/build/d1/luna-sense-pairs-2026-11-10/processes/1794263583865307000.json",
+      "archived": "/Users/fabian/git/word-rarity-classifier/build/d1/luna-sense-pairs-2026-11-10/failed-attempts/3e4f373be83fba34c9c618f43b964f461ff0324f4dc36d953e9a39e4b2fbcd7e/process.json",
+      "sha256": "abd30035fcd6c3d9f01338424815a018d2e67d637beb9c63d2bdfa9cf7354e01"
+    }
+  ]
+}

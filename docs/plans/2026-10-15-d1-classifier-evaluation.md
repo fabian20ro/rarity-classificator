@@ -1023,3 +1023,201 @@ no LLM community naming. Actual Graphify JSON/interactive HTML/report generated:
 receipt and incremental manifests retained. D1Scorer query and graph integrity checks
 passed. Hosted-plugin connectivity remains separate; local generation is unblocked.
 No score/model/database changes. [Workflow](../code-graph.md).
+
+## D1 semantic context diagnostic — 2026-11-08
+
+Following the unsuccessful numeric monotonicity diagnostic, implemented and ran
+native Choice form/sense/POS compatibility on all321 existing audited contexts
+(166 forms). Audit annotations excluded from prompts; no new human ratings orDB.
+Result:260unclear,48compatible,13incompatible.40/48 acceptances match the prior
+assistant audit;4 contradict rejections and4 exceed unresolved references.
+Recall40/153; no promotion. This is audit agreement, not independent human accuracy.
+
+[Plan/results/leftovers](2026-11-08-d1-context-compatibility.md): next proposed
+experiment splits spelling, POS, sense/restrictions and textual coherence into
+explicit judgments with unclear on each axis. Freeze aggregation before inference;
+retain deterministic numeric baseline, existing scores/counts and upload controls.
+No further annotation burden requested.321 sequential calls verified, ownedD1
+unloaded,403 protected inputs unchanged;1149tests+479subtests,78skipped.
+
+### Sequential spelling/POS/sense follow-up — 2026-11-08
+
+[Three-axis pilot](2026-11-08-d1-context-axes.md) completed963sequential calls on
+identical321contexts. Abstentions260→27, but eligible rejections2→101; eligible
+acceptances40→38. POS is the dominant failing axis. Both otel/steel witnesses
+remain accepted against hotel evidence. No automatic semantic veto/promotion.
+Next proposed: observed POS recognition followed by deterministic comparison,
+with original source/restrictions retained. No new human ratings, scores orDBchanges.
+
+### Context-only POS recognition — 2026-11-08
+
+[Observed-POS pilot](2026-11-08-d1-observed-pos.md):321sequential calls; deterministic
+category matching replaces only POS, retaining saved spelling/sense. Eligible
+acceptances38→47, false rejections101→56, but50cohort loses all5 eligible acceptances.
+POS agreement57/129 on selected clear references; noun constant81/129 post-hoc.
+No promotion. Next proposed: dedicated Romanian POS tagger baseline, pinned isolated
+runtime, exact-token alignment and same references; no new human annotations.
+Morphology and same-occurrence POS/sense alignment remain unresolved. NoDBchanges.
+
+## 2026-11-09 — spaCy Romanian POS baseline, completed
+
+[Plan](2026-11-09-spacy-pos.md) / [report](../research/2026-11-09-spacy-pos.md).
+321 existing contexts, sequential CPU only; no LLM, new human evaluations, or DB.
+Direct selected POS agreement112/129 vs D157/129 (150:105/120 vs54;50:7/9 vs3).
+Fixed deterministic matcher plus historical D1 spelling/sense recovers26 eligible
+acceptances and loses2, but rejected-audit acceptances rise1→6. No promotion.
+Keep spaCy as an experimental POS baseline; next offline step binds individual
+occurrences/POS/morphology to local senses and restrictions, separating semantic
+eligibility from language/text quality. Audit labels remain evaluation-only.
+46 new TDD tests;1227 passed,78 skipped,479 subtests;1751 historical inputs intact,
+source/model hashes retained, final report replay identical. Human scores untouched.
+
+## 2026-11-09 — occurrence-to-sense evidence and offline ablations, completed
+
+[Plan](2026-11-09-occurrence-evidence.md) /
+[report](../research/2026-11-09-occurrence-evidence.md). Reuse saved spaCy tokens;
+321 contexts,335 occurrences,2019 candidate/excluded/unclear sense links. Explicit
+number restrictions checked per sense (21 matches,0 mismatches); other constraints
+preserved, not certified. Local statistical language ID and surface-quality flags
+remain separate from meaning. No LLM, new human evaluations, or DB changes.
+
+Binding changes no acceptances. Language abstention removes flanc but loses
+versant/cioareci/implementa. Quality removes only an unresolved zirconiu acceptance.
+Combined150 eligible66→63, rejected3→2, unresolved4→3;50 unchanged5/3/0. No promotion
+or post-hoc threshold tuning. Keep the evidence package; next separate semantic
+pilot should bind the exact occurrence to supplied candidate senses with none/
+unclear options and an independent quality result. Scores/baselines unchanged.
+33 added TDD tests;1260 passed,78 skipped,479 subtests;2089 historical inputs intact,
+frozen implementation verified and offline report replay identical.
+
+## 2026-11-09 — exact-occurrence D1 sense Choice, completed
+
+[Plan](2026-11-09-d1-occurrence-sense.md) /
+[report](../research/2026-11-09-d1-occurrence-sense.md). All local senses, exact
+occurrence spans, parent definitions and restrictions; no audit/ratings in input.
+240 sequential calls and95 deterministic abstentions across335 occurrences /
+321 contexts. No new human evaluations, rarity-score changes or DB operations.
+
+Hybrid150 eligible acceptances66→76 (+21/-11), rejected acceptances3→5 (+3/-1).
+Hybrid50 eligible5→4, rejected3→3. No promotion. Flanc repaired; otel/steel still
+mapped to hotel; proper names and incoherent text add false accepts. Tanc/semn/la
+show none_supported despite relevant definitions. Global POS membership does not
+certify the POS of the selected sense. No independent sense-ID gold exists.
+
+Next immediate step: offline distribution/candidate-count/margin and selected-POS
+mismatch diagnostic, paired150/50 costs, no post-hoc50 threshold. Future D1
+experiment: individual occurrence–sense verification with supported/contradicted/
+unclear, frozen protocol and consistency controls, compared with this Choice.
+Definition gaps remain95 occurrences (59 on50); do not conflate coverage with
+meaning accuracy. No new human ratings needed;50 is repeatedly inspected control.
+
+23 new tests;1283 passed,78 skipped,479 subtests; Ruff PASS.2034 protected inputs
+unchanged, offline report replay identical. Max6712 tokens, bound13435/context16384.
+RAM21.28GiB before load/min13.29GiB at calls; Qwen unloaded3 times; ownedD1 unloaded.
+
+## 2026-11-09 — saved sense distribution/POS diagnostic, completed
+
+[Plan](2026-11-09-d1-sense-diagnostic.md) /
+[report](../research/2026-11-09-d1-sense-diagnostic.md). Fully offline, existing
+240 native/95 automatic occurrences; strict source/runtime replay, no new LLM,
+human evaluation, rarity-score or DB changes. Fixed hypothetical acceptance-to-
+unclear probes, not fitted policies. Control is the unpromoted sense hybrid.
+
+150: POS removes1 rejected acceptance but loses6 eligible; p<.5 removes4 but
+loses48; margin<.1 removes4 but loses18.50: POS unchanged; p removes1/loses2;
+margin removes0/loses2. Union equals p in this dataset only. Otel/steel→hotel
+survives all probes (.521/.640 top probabilities).16 selected-sense POS mismatches,
+7 affect accepted contexts. More candidates associate with lower top probabilities
+and margins; no causal claim. No promotion or threshold search on50.
+
+Next: limited deterministic occurrence–single-sense verification pilot with three
+fixed answers, supported/contradicted/unclear, all senses retained per selected
+occurrence; selection by cohort/candidate count before inference, no audit-driven
+cherry-picking. Mechanical consistency controls remain distinct from gold labels.
+1298 passed,78 skipped,479 subtests;15 added tests, Ruff PASS. Byte-identical offline
+replay and independent paired-count verification; original sources intact.
+
+## 2026-11-09 — bounded occurrence–single-sense D1 pilot, completed
+
+[Plan](2026-11-09-d1-sense-pairs.md) /
+[report](../research/2026-11-09-d1-sense-pairs.md).209 pairs,418 sequential requests;
+normal/reverse criterion order, counterbalanced105/104. Whole-context selection,
+hash seed +60pairs/cell, no audit-driven selection.53 contexts with inference plus
+93 automatic definitionless contexts;150native32,50native21 (all contextual50).
+No new human ratings, rarity-score changes or DB operations.
+
+Choice→pairwise:150 eligible17→7/8 and rejected1→0;50 eligible4→4 (+1/-1),
+rejected3→1. Otel inoxidabil repaired, fontășiotel still assigned hotel meaning.
+Euro/funcționare/amnistie and others lost.21/209 pair disagreements; unclear20→1
+between orders,3 hybrid contexts differ. No gold per pair or promotion; consensus
+is not independent confirmation. Retain the conservative operational baseline.
+
+Stop successive D1 prompt tuning for semantic gating. Next suggested experiment:
+one alternative GPT evaluator on identical frozen pairs/evidence, existing transport
+adapted to semantic questions, sequential and no audit/ratings in input. Measure
+paired valid-context losses and rejected acceptances; alternative labels are not
+gold. No new human work. Definition gaps and witness-quality limits remain.
+
+16 added TDD tests;1314 passed,78 skipped,479 subtests; Ruff PASS. Runtime/input/code
+and criterion-order verification passed; historical control pinned to31dd296;
+offline replay identical, independent recomputation agrees.2383 protected inputs
+unchanged; max830tokens vs5456bound/16384context, RAM22.38GiB pre/min15.76GiB;
+Qwen unloaded2times, ownedD1 unloaded. No further model experiment in this iteration.
+
+## 2026-11-10 — GPT Luna low on frozen sense pairs, completed
+
+[Plan](2026-11-10-luna-sense-pairs.md) /
+[report](../research/2026-11-10-luna-sense-pairs.md).209 identical normal-order pairs,
+GPT Luna low through isolated Codex; sequential, no audit/ratings in model input.
+210 client attempts include one180s timeout without final answer and one explicit
+identical retry;209 native valid results, zero observed tools. No local-model loads,
+new human ratings, rarity changes or DB operations.2383 protected inputs intact.
+
+Native150: D1-pair normal7eligible/0rejectedaccept→Luna14/1 (+8/-1 eligible).
+Native50:4/1→4/0 (tunet gained,urni lost,remainingotel repaired). Choice-list15017/1
+still exceeds Luna eligible recall. Luna sense alone accepts19/23 and10/12 eligible;
+unchanged spelling/POS gates reduce to14/23 and4/12. Sexual is global witness-quality
+rejection, not demonstrated wrong sense. Țărancă child-supported/parent-contradicted
+judgments show correct aggregate acceptance can hide semantic inconsistency.
+
+No promotion or automatic use of Luna as gold. Next: frozen offline ablation,
+D1/Luna sense × current D1 spelling/exact-span deterministic spelling, POS fixed;
+separate paired gains/losses150/50, semantic compatibility and global quality.
+Add diagnostic for compound/circular candidates and parent–child contradictions;
+no automatic score changes. No new LLM or human evaluation required for this step.
+1329 tests passed,78 skipped,479 subtests; Ruff PASS. Full historical/native
+verification, byte-identical offline replay and independent arithmetic PASS.
+
+## 2026-11-14 · Offline spelling ablation completed
+
+The four saved-prediction combinations use identical spaCy POS on 146 selected
+contexts. Exact spelling passed every frozen occurrence. With D1 senses, switching
+spelling recovers 2 eligible contexts on 150 and 1 on 50. With Luna it recovers
+3 and 4 respectively. Luna also admits one rejected medical list and one unresolved
+product title on 50. There are no lost eligible acceptances. Existing D1 still
+accepts one steel example as hotel. All 93 definitionless contexts remain outside
+the accepted set. The existing surface-quality flags miss all three rejected or unresolved Luna acceptances.
+Next experiment tests corroboration of the same form and sense by a second document,
+using saved predictions. Measure eligible losses and single-document coverage.
+[Results, reproduction and updated plan](2026-11-10-luna-sense-pairs.md#2026-11-14--simularea-grafiei-pe-loturile-15050).
+
+## 2026-11-14 · Second-document corroboration
+
+The offline simulation compared the exact-form and fixed-POS controls with an
+additional document supporting the same frozen sense for every occurrence. On
+150, Luna removed one rejected acceptance at a cost of nine eligible contexts.
+D1 removed one unresolved acceptance and lost five eligible contexts. On 50,
+both removed one rejected acceptance and lost the sole witness for *ierarhiza*.
+Luna still accepted the ambiguous *ceruit* title through its match with a valid
+wood-treatment context. Keep corroboration as optional provenance. Record coverage
+by form before using it in downstream decisions.
+[Results and next step](2026-11-10-luna-sense-pairs.md#2026-11-14--confirmarea-într-un-al-doilea-document).
+
+## 2026-11-14 · Optional witness provenance in the evidence export
+
+The CSV export can now attach the second document and frozen sense to each
+witnessed occurrence. On 150/50 forms, 8/3 have one retained document and
+15/3 have one document in the evaluated selection. All 40 directed links
+matched the frozen simulation. Next, check each witnessed target against its
+existing context audit, beginning with the ambiguous *ceruit* title.
+[Evidence fields, cohort results and reproduction](2026-11-10-luna-sense-pairs.md#2026-11-14--proveniența-confirmării-în-exportul-offline).

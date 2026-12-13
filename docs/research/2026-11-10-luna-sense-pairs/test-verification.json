@@ -1,0 +1,10 @@
+{
+  "result": "pass",
+  "tests": 1329,
+  "skipped": 78,
+  "subtests": 479,
+  "ruff": "pass",
+  "network_database": "blocked by existing offline guard",
+  "log_sha256": "cb78c649e4bdf0a66069dda5e537299c08dea261d49ccff8e7434bd373516894",
+  "test_sha256": "dcf6dfbabec840f7812af1e3aa098df0f77d1d9bdaf646b00d58680713413d4e"
+}

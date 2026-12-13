@@ -16,7 +16,8 @@ class ContaminatedSession(RuntimeError):
     """An unexpected event can expose additional information; stop the campaign."""
 
 
-def _answer(result, item):
+def native_answer(result):
+    """Validate a tool-free native session and return its single JSON answer."""
     if (
         not isinstance(result, dict)
         or type(result.get("returncode")) is not int
@@ -74,7 +75,11 @@ def _answer(result, item):
         or not events[0]["thread_id"].strip()
     ):
         raise ValueError("Require one complete final answer")
-    answer = json.loads(messages[0], object_pairs_hook=chat_judge._unique)
+    return json.loads(messages[0], object_pairs_hook=chat_judge._unique)
+
+
+def _answer(result, item):
+    answer = native_answer(result)
     if (
         not isinstance(answer, dict)
         or set(answer) != set(chat_judge.SCHEMA["required"])

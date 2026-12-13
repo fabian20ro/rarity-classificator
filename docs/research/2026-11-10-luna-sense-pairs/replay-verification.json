@@ -1,0 +1,10 @@
+{
+  "result": "byte-identical",
+  "files": {
+    "comparison.csv": "ba55f52ddc8a65679a55f273089a5c9676c864da6b1d0d94426a34a480ac8a9d",
+    "pairs.csv": "1be11b5604515d90590bc5bc6eea73a908f90be5a68ea54dacaeb862eeda107a",
+    "occurrences.csv": "2693a729b0316143431290c8b8e902356af8433a16e2ec3a5f59665ea46af7fd",
+    "report.json": "5a65039cb2ae3fcfd1a05e2766048ef2d8d215e5e146b5dd43e0e092ffde6cb9",
+    "verification.json": "c280e7357fc7a1e2e23da62dd3421eb6fb5a3496641f013801df9ed42e597ac2"
+  }
+}

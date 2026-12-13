@@ -561,6 +561,148 @@ IDs/forms/partitions/probabilities/references, reuse the common input validator,
 recompute metrics, and export only new decisions/costs plus provenance. Validate
 loader extraction by byte-identical replay of historical comparison results.
 
+## 2026-11-08 — Usage evidence: counts and context eligibility are separate
+
+- Existing FineWeb run retains first two casefolded snippets/form, not a random
+  sample; document SHA hashes full normalized document, not displayed snippet.
+  Preserve a separate snippet SHA. A rejected witness cannot relabel all counts.
+- CoRoLa local export has counts only: no document frequency or concordances.
+  Missing source fields must remain unavailable, never fabricated zeroes.
+- POS membership alone cannot establish sense agreement: review found „mai ales”
+  assigned a valid but wrong noun POS, and „cât despre…” without its local sense.
+  Keep semantic review judgments/provenance explicit; programmatic validation
+  cannot certify semantic correctness. Frozen lexical gaps are not rarity evidence.
+
+**[2026-11-08]** Usage-evidence ablations need a fresh matched lexical control.
+Historical v2/A used different evidence; matched v2/B already had59/150 severe
+errors, versus60 for the new common-instruction control. Raw corpus fields moved
+28 forms toward rarer and2 toward common, improving some true5 while worsening
+true1. A net severe gain can still fail the protected-class gate. Keep same-info
+representation and monotonicity as hypotheses to test, not assumed fixes.
+
+**[2026-11-08]** Omit the context addition entirely when unavailable. In the
+usage experiment, all109 no-context B/C requests, distributions and decoded levels
+were identical; observed changes could then be localized to real context additions.
+Verify subset flags and historical controls against source artifacts separately;
+a comparison CSV can have complete IDs but incorrectly supplied strata.
+
+**[2026-11-08]** Monotonic medians can hide non-monotonic distributions. In the
+12-form D1 diagnostic, all ppm synthetic medians stayed fixed while every mean
+increased from10 to100ppm. Material CDF violations remained9/24 on frequency;
+report CDF crossings/tails and useful sensitivity separately from weak monotonicity.
+Fixed-dispersion frequency changes need a behavioral caveat, not an accuracy claim.
+Same-information unit changes are not corrections without reference evidence.
+
+**[2026-11-08]** Capture input digests before parsing, then recheck before publishing.
+Hashing only after metrics are calculated can bind old metrics to new file bytes;
+a filesystem-boundary mutation test reproduced it. Native campaign receipts use
+rarity_level; explicit receipt-to-prediction integration tests catch schema drift.
+
+**[2026-11-08]** An explicit unclear option does not establish reliable abstention.
+D1 semantic Choice abstained260/321 times, including167/228 witnesses with local
+meanings, yet accepted both otel-as-steel contexts against hotel evidence. Report
+acceptance precision AND recall/coverage, plus rejected→accepted and unresolved→
+accepted separately. The89.5% agreement on57 mutually decisive cases excludes
+264 contexts and is not accuracy on321. Source-bounded assistant audits are not
+independent human gold; do not relabel disagreements or tune a threshold and
+claim validation. Separate diagnostic axes are a hypothesis, not a proven fix.
+
+**[2026-11-08]** Fewer abstentions can mean worse semantic decisions. Separate D1
+spelling/POS/sense reduced unclear260→27 but increased eligible rejections2→101;
+POS alone vetoed63 eligible contexts. Report paired useful acceptance gains/losses
+and false rejection, not only total agreement or accepted-set precision. Sense
+stayed unclear on all93 definitionless witnesses, while other axes rejected82;
+aggregate uncertainty can disappear without new semantic support. Both otel/steel
+witnesses passed all three axes against hotel evidence: correlated model agreement
+is not independent validation. Next hypothesis: observe POS first, compare metadata
+in code; preserve restrictions and test before introducing any automatic veto.
+
+**[2026-11-08]** Allowed-category membership can mask a wrong contextual POS.
+Observed D1POS matched57/129 selected clear audit categories (nounconstant81/129);
+`other` absorbed104/321. In five mismatches another allowedPOS still matched;
+`nordic`noun vs observedadjective and `idiot`adjective vs observednoun were accepted
+by the combined candidate. Compatible context counts are not correct POS analysis
+counts. Report direct POSagreement, subset selection and same-occurrence alignment
+separately. Preserve morphology as notinferred; a category matcher cannot certify
+number/gender or resolve source-bounded sense gaps. Dedicated POSbaseline is an
+experiment to verify, not an assumed improvement.
+
+**[2026-11-09]** Better POS can expose hidden semantic false accepts. Romanian
+spaCy raised selected POS agreement57→112/129, but replacing only D1 POS increased
+rejected-audit acceptances1→6. Previously other/unclear masked D1 sense/quality
+errors (otel/oțel, foreign-language flanc, incoherent text). Keep direct POS and
+hybrid acceptance metrics separate; correct syntax cannot certify language,
+meaning or witness quality. Bind comparisons to context hashes, not only IDs.
+
+**[2026-11-09]** Inspect characters before interpreting escaped tool output.
+A rendered repr suggested literal backslash-n, but all181 affected contexts
+contained real newlines. Preserve original bytes and count/codepoint-check the
+suspected escape before planning normalization or explaining model behavior.
+
+**[2026-11-09]** Local language ID and structural links are evidence, not semantic
+certificates. langid on exact target segments removed the French flanc acceptance
+but also removed eligible Romanian versant/cioareci/implementa; quality flags only
+abstained on unresolved zirconiu. All21 explicit number checks matched, so better
+restriction plumbing did not discriminate the mistakes. Preserve same-occurrence
+candidate senses, language and surface-quality signals separately; report paired
+useful acceptances lost, and never tune exception lists from audit reasons.
+
+**[2026-11-09]** A native Choice sense ID is a proposal, not semantic validation.
+The exact-occurrence pilot selected the sole hotel definition for both steel
+contexts of otel, and selected adjective senses for proper names Dorian/Roman.
+Conversely, tanc/semn/la received none_supported despite relevant supplied senses.
+Preserve parent definitions, all source candidates and an abstention option;
+report selected-sense POS versus observed POS separately from global permitted
+POS membership. Twenty-four of25 rejected eligible contexts had >5 candidates,
+but that stratum also gained useful acceptances: candidate-count effects are
+hypotheses, not grounds for post-hoc vetoes. Audit eligibility is not sense-ID gold.
+
+**[2026-11-09]** A confidence cutoff can retain semantic mistakes while discarding
+valid multi-sense contexts. On saved sense Choice results, p<.5 removed4 rejected
+acceptances but lost48 eligible contexts on150; on50 it removed1/lost2. Both
+otel/steel→hotel mistakes survived p and margin probes. Candidate count correlates
+with lower maxima/margins; different option sets are not directly calibrated
+confidence. Selected-POS mismatch also removed1/lost6, so inspect it without
+assuming a production veto. For exact serialized threshold boundaries, subtract
+Decimal(str(p)) values: binary .5-.4 can fall below .1 accidentally.
+
+**[2026-11-09]** Criterion order needs explicit identity and verification.
+Python dict equality and canonical sorted-key hashes ignore order; distinguish
+normal/reverse request IDs and check ordered keys in frozen payloads/receipts.
+In the209-pair D1 pilot,21 labels differed between orders (unclear20→1), despite
+adjacent counterbalanced AB/BA requests. Only3 hybrid contexts changed, so report
+pair and context levels separately. Without identical-order repetitions, do not
+attribute every difference solely to order. Pairwise definitions lost9–10 eligible
+acceptances on150 to remove1 rejected acceptance; finer prompts did not establish
+a reliable semantic gate, and one otel/steel→hotel mistake persisted.
+
+**[2026-11-10]** Cross-model semantic gains can be hidden by existing pipeline vetoes.
+Luna supported19/23 and10/12 eligible contexts, but unchanged D1 spelling/spaCy POS
+reduced acceptance to14/4. Report the sense axis and final hybrid separately;
+zero rejected hybrid accepts does not imply zero semantic false accepts. Global
+witness-quality rejection (sexual) is not sense-ID gold. Correct context acceptance
+can also hide child-supported/parent-contradicted predictions (țărancă); inspect
+candidate consistency before treating alternative-model outputs as training labels.
+
+**[2026-11-10]** Replay should validate originals, not silently repair them: rebuild
+CSV projections in a temporary copy and compare before publication. Archive
+transport timeouts before explicit identical retries; thread/turn-start without a
+final answer proves only no answer observed, not absence of provider inference.
+Count all client attempts and verify their nonoverlap, including failed attempts.
+
+**[2026-11-14]** Exact-span selection conditions the spelling experiment. Every
+one of the 153 selected spans already contains the target spelling. Replacing the
+D1 spelling judgment measures the effect of removing its veto on these witnesses.
+On 50 it recovered four eligible contexts with Luna but admitted a rejected medical
+list and an unresolved product title. Report witness quality and lookup coverage
+before extrapolating spelling results to the inventory.
+
+**[2026-11-14]** Corroboration costs depend on the selected document pool. For five
+of nine eligible Luna losses on 150, the frozen pool had one document while the
+source held two. Count both pools. The ambiguous *ceruit* title shared supported
+definitions with a good document and survived, so cross-document agreement alone
+cannot establish the quality of the target passage.
+
 **[2026-12-13]** A set-based L1 audit and last-row-wins upload can disagree
 even with perfect Jaccard, precision and recall. Reject ambiguous identities
 before aggregation and plan writes from the exact rows that passed. Keep the

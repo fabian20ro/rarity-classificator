@@ -1,0 +1,17 @@
+{
+  "local_campaign": "/Users/fabian/git/word-rarity-classifier/build/d1/numeric-diagnostic-2026-11-08",
+  "artifacts": {
+    "distributions.csv": "ccc8cc5262a554064950d6a5c63f11553b9aac03430b2def3aaac141609f83b8",
+    "independent-audit.json": "8ca3ddabb24890e12fce83bdb5d670bbc258dcd0a8c2b9c182bb5e2aa94e3c6d",
+    "pairs.csv": "db7e3e27d0f7f880b75ca5b057b7f502e9017806db5896e02f6c9be52dc2c866",
+    "posthoc-joint.json": "646846c737ac031007a94c63f773b88c2a2645638f5083e8121f611d9e429d7b",
+    "profile-metrics.csv": "9f4cb563039c6919cb50ddb376524b867463222815a4e67fe24c5417aba7312b",
+    "protocol.json": "d697eef3bd68a5551403aed588d5cddbd53cbec7a129b27333fa61c6c276cb08",
+    "question.json": "3037a8be60d15037b2a40f9d34f065bb11b31a49587b965575adf96c81e59e4d",
+    "report.json": "970335f6bcf8ba550edc7aff9211f39c7caa9fa84b0e4e567bb46c90042b83d3",
+    "same-information.csv": "de34c36ceef9fc5221680cd27b45a908175c41debfafb76308a60a0e9f93f36b",
+    "sample.csv": "a6cf08c3ed68742b08cadfc25d479cafe06c511fa94d532208a5160a37c619f4",
+    "verification.json": "c0b0fc19535a92787c1b11a4645860120e60cd46a7bbec52ea90e95fc736f6fb"
+  },
+  "scope": "Diagnostic model outputs and aggregate checks; corpus-containing requests remain local."
+}

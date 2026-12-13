@@ -1,0 +1,68 @@
+{
+  "schema": "document-confirmation-v1",
+  "cohorts": {
+    "150": {
+      "contexts": 67,
+      "forms": 41,
+      "forms_with_senses": 23,
+      "native_single_document_forms": 14,
+      "source_single_document_forms": 2,
+      "single_document_forms": 15,
+      "d1": {
+        "eligible_lost": 5,
+        "eligible_retained": 4,
+        "rejected_removed": 0,
+        "rejected_retained": 0,
+        "unresolved_removed": 1,
+        "unresolved_retained": 0,
+        "eligible_lost_single_document": 4
+      },
+      "luna": {
+        "eligible_lost": 9,
+        "eligible_retained": 8,
+        "rejected_removed": 1,
+        "rejected_retained": 0,
+        "unresolved_removed": 0,
+        "unresolved_retained": 0,
+        "eligible_lost_single_document": 5
+      }
+    },
+    "50": {
+      "contexts": 79,
+      "forms": 41,
+      "forms_with_senses": 11,
+      "native_single_document_forms": 1,
+      "source_single_document_forms": 3,
+      "single_document_forms": 3,
+      "d1": {
+        "eligible_lost": 1,
+        "eligible_retained": 4,
+        "rejected_removed": 1,
+        "rejected_retained": 0,
+        "unresolved_removed": 0,
+        "unresolved_retained": 0,
+        "eligible_lost_single_document": 1
+      },
+      "luna": {
+        "eligible_lost": 1,
+        "eligible_retained": 7,
+        "rejected_removed": 1,
+        "rejected_retained": 0,
+        "unresolved_removed": 0,
+        "unresolved_retained": 1,
+        "eligible_lost_single_document": 1
+      }
+    }
+  },
+  "inputs": {
+    "/Users/fabian/git/word-rarity-classifier/build/d1/d1-score-v3-code/docs/research/2026-11-10-luna-sense-pairs/comparison.csv": "ba55f52ddc8a65679a55f273089a5c9676c864da6b1d0d94426a34a480ac8a9d",
+    "/Users/fabian/git/word-rarity-classifier/build/d1/d1-score-v3-code/docs/research/2026-11-10-luna-sense-pairs/occurrences.csv": "2693a729b0316143431290c8b8e902356af8433a16e2ec3a5f59665ea46af7fd",
+    "/Users/fabian/git/word-rarity-classifier/build/d1/d1-score-v3-code/docs/research/2026-11-10-luna-sense-pairs/report.json": "5a65039cb2ae3fcfd1a05e2766048ef2d8d215e5e146b5dd43e0e092ffde6cb9",
+    "/Users/fabian/git/word-rarity-classifier/build/d1/usage-evidence-2026-11-08/package/contexts.csv": "d56ea71ab8b125f879e9e4341c8146c12eca43acec09ffd16dd7f21882d4d72f",
+    "/Users/fabian/git/word-rarity-classifier/build/d1/d1-score-v3-code/docs/research/2026-11-09-spacy-pos/comparison.csv": "6a6dae9c9f1e281ae5431507e615f54b6ebb221a9c98bc7264cbf273552c34be",
+    "/Users/fabian/git/word-rarity-classifier/build/d1/d1-score-v3-code/docs/research/2026-11-10-luna-sense-pairs/pairs.csv": "1be11b5604515d90590bc5bc6eea73a908f90be5a68ea54dacaeb862eeda107a"
+  },
+  "pairs": 209,
+  "occurrences": 153,
+  "contexts": 146
+}

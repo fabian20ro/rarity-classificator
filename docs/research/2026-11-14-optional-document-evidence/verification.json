@@ -1,0 +1,20 @@
+{
+  "forms": 200,
+  "contexts": 321,
+  "selected_contexts": 146,
+  "witness_links": 40,
+  "checks": [
+    "every prior CSV field identical",
+    "all model-specific links match frozen witnesses",
+    "all single-document flags independently recounted",
+    "existing prompt projection A/B/C identical",
+    "byte-identical replay"
+  ],
+  "hashes": {
+    "prompt-evidence.jsonl": "a9a89d5a52aac7c6971f0a0ca0454e925a625f999b8467e643edd6d1facab6df",
+    "evidence.csv": "c8b8884184dd8a1778a7eacc42769ead8a7a888c8dbbeee8886f71b61a078077",
+    "contexts.csv": "3b61a44622a24d1a4e684a71cf01855cc7811889806b910dc7e48152acbde3f2",
+    "source-provenance.json": "cbc5c6253a2ff1a43744d1c5ef28d90254cde3180b4960c48d916bb39ec9b581",
+    "coverage.json": "a782f0efe01f4d676a269bb111cb04796b1dcec33e92ed257d8cca1f021efd44"
+  }
+}

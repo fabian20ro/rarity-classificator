@@ -1,0 +1,67 @@
+{
+  "posthoc_sanity_checks": true,
+  "not_a_tuned_acceptance_rule": true,
+  "explicit_reference_categories": {
+    "adverb": 9,
+    "noun": 81,
+    "adjective": 30,
+    "verbal_participle": 5,
+    "pronominal_adjective": 1,
+    "preposition": 2,
+    "conjunction": 1
+  },
+  "constant_noun_matches": 81,
+  "explicit_n": 129,
+  "model_matches": 57,
+  "median_native_max": 0.18406131176545704,
+  "max_native_max": 0.5136737260634683,
+  "native_max_above_half": 1,
+  "wrong_observation_matching_an_allowed_category": [
+    {
+      "context_id": "2d251489e1fa4b63e790699a9fcad4ee69e3f7930bb63908ed86e8410fb92bb1",
+      "word": "tare",
+      "observed": "adjective",
+      "audit": "adverb",
+      "candidate": "incompatible"
+    },
+    {
+      "context_id": "3f26cd9a07080204659183304f784060bd64eab61dd982c1794a3c200bc51405",
+      "word": "uimitor",
+      "observed": "adjective",
+      "audit": "adverb",
+      "candidate": "unclear"
+    },
+    {
+      "context_id": "452f0db0e89ba631866fa570ca8963daa6081e70e8ad3ef80a42e4676814c9f1",
+      "word": "nordic",
+      "observed": "noun",
+      "audit": "adjectiv",
+      "candidate": "compatible"
+    },
+    {
+      "context_id": "5586ced66dfbcdbf5e639cc80855d8c2311db5d349c35e54ac27cf08bb55dec2",
+      "word": "idiot",
+      "observed": "adjective",
+      "audit": "substantiv masculin · familiar, insultă",
+      "candidate": "compatible"
+    },
+    {
+      "context_id": "b2aabb8912505cca0f0232d50dafe31affb1ddef114db035585f432dd7f2b895",
+      "word": "tare",
+      "observed": "adjective",
+      "audit": "adverb",
+      "candidate": "incompatible"
+    }
+  ],
+  "cohorts": {
+    "150": {
+      "n": 120,
+      "matches": 54
+    },
+    "50": {
+      "n": 9,
+      "matches": 3
+    }
+  },
+  "comparison_sha256": "2e0c9ad14e3953037582b5efd8b0f30dae3d1b29bdf3db2de70f27ce1e82cbc6"
+}
