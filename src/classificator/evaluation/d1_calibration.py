@@ -5,7 +5,8 @@ import math
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from .dataset import _sha256, _write_csv, _game_key
+from .dataset import _sha256, _game_key
+from . import d1_reporting as reporting
 from .frequency_calibration import _fit as fit_frequency
 from .judge_comparison import _indexed, _metrics
 
@@ -221,54 +222,16 @@ def evaluate_d1_calibration(input_dir, references_csv, output_dir):
     report = dict(policy=POLICY, cohorts={}, paired={}, decisions={}, automatic_promotion=False)
     for cohort in ["150", "50"]:
         group = [r for r in predictions if r["cohort"] == cohort]
-        subsets = dict(
-            all=group,
-            **{f"true{k}": [r for r in group if r["human_level"] == k] for k in [1, 4, 5]},
-            wordfreq_missing=[r for r in group if not r["wordfreq"]],
-        )
+        subsets = reporting.subsets(group)
         report["paired"][cohort] = {
-            m: {
-                name: dict(
-                    severe_avoided=sum(
-                        abs(r["baseline"] - r["human_level"]) >= 2
-                        and abs(r[m] - r["human_level"]) < 2
-                        for r in values
-                    ),
-                    severe_introduced=sum(
-                        abs(r["baseline"] - r["human_level"]) < 2
-                        and abs(r[m] - r["human_level"]) >= 2
-                        for r in values
-                    ),
-                )
-                for name, values in subsets.items()
-            }
+            m: reporting.paired(subsets, m, "baseline")
             for m in ["d1_calibrated", "baseline_calibrated", "combined"]
         }
-        report["cohorts"][cohort] = {
-            m: {name: _metrics(values, m) for name, values in subsets.items()} for m in METHODS
-        }
-
-    def gate(candidate, control):
-        checks = {}
-        better = False
-        for cohort, methods in report["cohorts"].items():
-            for subset in ["all", "true1", "true4", "true5"]:
-                for metric in ["severe", "excess_error_total"]:
-                    a, b = methods[candidate][subset], methods[control][subset]
-                    checks[f"{cohort}:{subset}:{metric}"] = (
-                        a[metric] <= b[metric] if a["n"] else None
-                    )
-                    if subset == "all" and a[metric] < b[metric]:
-                        better = True
-        return dict(
-            passes=all(v is not False for v in checks.values()) and better,
-            strict_improvement=better,
-            no_regression_checks=checks,
-        )
+        report["cohorts"][cohort] = reporting.metrics(subsets, METHODS)
 
     for candidate in ["d1_calibrated", "baseline_calibrated", "combined"]:
-        primary = gate(candidate, "baseline")
-        added = gate(candidate, "baseline_calibrated")
+        primary = reporting.gate(report["cohorts"], candidate, "baseline")
+        added = reporting.gate(report["cohorts"], candidate, "baseline_calibrated")
         report["decisions"][candidate] = dict(
             passes_vs_baseline=primary["passes"],
             adds_value_vs_baseline_calibrated=added["passes"],
@@ -293,7 +256,7 @@ def evaluate_d1_calibration(input_dir, references_csv, output_dir):
     with TemporaryDirectory(dir=output_dir.parent, prefix=".d1-calibration-") as temporary:
         staged = Path(temporary) / "output"
         staged.mkdir()
-        _write_csv(staged / "predictions.csv", list(predictions[0]), predictions)
+        reporting.write_predictions(staged, predictions, METHODS)
         for name, value in [("fits.json", fits), ("report.json", report)]:
             (staged / name).write_text(
                 json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
@@ -311,6 +274,7 @@ def evaluate_d1_calibration(input_dir, references_csv, output_dir):
                         ]
                     },
                     implementation_sha256=_sha256(Path(__file__)),
+                    implementation=reporting.implementation_hashes(),
                     artifacts={p.name: _sha256(p) for p in staged.iterdir()},
                 ),
                 indent=2,

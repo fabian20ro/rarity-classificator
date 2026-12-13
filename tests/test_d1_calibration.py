@@ -255,3 +255,27 @@ def test_decision_requires_gain_over_baseline_and_separate_baseline_calibration(
     assert report["automatic_promotion"] is False
     assert report["paired"]["150"]["combined"]["all"]["severe_avoided"] == 3
     assert report["paired"]["150"]["combined"]["all"]["severe_introduced"] == 0
+
+
+def test_severe_export_includes_each_form_once_across_methods_and_cohorts(tmp_path):
+    source = fixture(tmp_path / "in")
+    output = tmp_path / "out"
+    evaluate_d1_calibration(source, source / "references.csv", output)
+
+    # Six extremes miss constant3 by two. Baseline 4 also misses formg (2),
+    # while every method is within one level for formh (4).
+    severe = output / "severe-cases.csv"
+    rows = read(severe)
+    assert [r["word"] for r in rows] == [f"form{x}" for x in "abcdefg"]
+    assert rows[-1]["cohort"] == "50"
+    manifest = json.loads((output / "manifest.json").read_text())
+    assert manifest["artifacts"][severe.name] == hashlib.sha256(severe.read_bytes()).hexdigest()
+
+
+def test_standalone_calibration_records_reporting_code_provenance(tmp_path):
+    source = fixture(tmp_path / "in")
+    output = tmp_path / "out"
+    evaluate_d1_calibration(source, source / "references.csv", output)
+    manifest = json.loads((output / "manifest.json").read_text())
+    assert manifest["implementation"]["d1_calibration.py"] == manifest["implementation_sha256"]
+    assert len(manifest["implementation"]["d1_reporting.py"]) == 64

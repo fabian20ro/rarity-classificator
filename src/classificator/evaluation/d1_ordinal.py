@@ -6,7 +6,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from .d1_calibration import load_d1_evaluation_inputs
-from .dataset import _sha256, _write_csv
+from . import d1_reporting as reporting
+from .dataset import _sha256
 from .judge_comparison import _indexed, _metrics
 
 POLICY = "d1-fixed-ordinal-excess-v1"
@@ -18,6 +19,7 @@ CONTROLS = [
     "d1_class_bias",
     "constant3",
 ]
+METHODS = [*CONTROLS, "d1_ordinal"]
 
 
 def _load(input_dir, references_csv, comparison_dir):
@@ -73,33 +75,8 @@ def _load(input_dir, references_csv, comparison_dir):
     return sorted(saved.values(), key=lambda r: (r["cohort"] != "150", int(r["word_id"]))), manifest
 
 
-def _subsets(rows):
-    return dict(
-        all=rows,
-        **{f"true{k}": [r for r in rows if r["human_level"] == k] for k in [1, 4, 5]},
-        wordfreq_missing=[r for r in rows if not r["wordfreq"] or float(r["wordfreq"]) == 0],
-    )
-
-
-def _gate(cohorts, control):
-    checks, better = {}, False
-    for cohort, methods in cohorts.items():
-        for subset in ["all", "true1", "true4", "true5"]:
-            a, b = methods["d1_ordinal"][subset], methods[control][subset]
-            for metric in ["severe", "excess_error_total"]:
-                checks[f"{cohort}:{subset}:{metric}"] = a[metric] <= b[metric] if a["n"] else None
-                if subset == "all" and a[metric] < b[metric]:
-                    better = True
-    return dict(
-        passes=all(v is not False for v in checks.values()) and better,
-        strict_improvement=better,
-        no_regression_checks=checks,
-    )
-
-
 def _report(rows, folds):
-    methods = [*CONTROLS, "d1_ordinal"]
-    rows = [dict(r, **{k: int(r[k]) for k in [*methods, "human_level"]}) for r in rows]
+    rows = [dict(r, **{k: int(r[k]) for k in [*METHODS, "human_level"]}) for r in rows]
     report = dict(
         policy=POLICY,
         cohorts={},
@@ -110,40 +87,23 @@ def _report(rows, folds):
     )
     for cohort in ["150", "50"]:
         group = [r for r in rows if r["cohort"] == cohort]
-        subsets = _subsets(group)
-        report["cohorts"][cohort] = {
-            m: {s: _metrics(values, m) for s, values in subsets.items()} for m in methods
-        }
+        subsets = reporting.subsets(group)
+        report["cohorts"][cohort] = reporting.metrics(subsets, METHODS)
         report["paired"][cohort] = {
-            control: {
-                s: dict(
-                    severe_avoided=sum(
-                        abs(r[control] - r["human_level"]) >= 2
-                        and abs(r["d1_ordinal"] - r["human_level"]) < 2
-                        for r in values
-                    ),
-                    severe_introduced=sum(
-                        abs(r[control] - r["human_level"]) < 2
-                        and abs(r["d1_ordinal"] - r["human_level"]) >= 2
-                        for r in values
-                    ),
-                )
-                for s, values in subsets.items()
-            }
-            for control in CONTROLS
+            control: reporting.paired(subsets, "d1_ordinal", control) for control in CONTROLS
         }
         report["estimated_risk"][cohort] = {
             m: math.fsum(r[f"ordinal_risk_L{r[m]}"] for r in group) / len(group)
             for m in ["d1_native", "constant3", "d1_ordinal"]
         }
     report["decisions"] = {
-        control + "_gate": _gate(report["cohorts"], control)
+        control + "_gate": reporting.gate(report["cohorts"], "d1_ordinal", control)
         for control in ["baseline", "constant3"]
     }
     report["by_fold"] = {
         fold: {
             m: _metrics([r for r in rows if r["cohort"] == "150" and r["fold"] == fold], m)
-            for m in methods
+            for m in METHODS
         }
         for fold in folds
     }
@@ -183,7 +143,7 @@ def evaluate_d1_ordinal(input_dir, references_csv, comparison_dir, output_dir):
         cohort_sizes=manifest["cohort_sizes"],
         folds=manifest["folds"],
         inputs=hashes,
-        implementation={p.name: _sha256(p) for p in sorted(Path(__file__).parent.glob("*.py"))},
+        implementation=reporting.implementation_hashes(),
     )
     for row in rows:
         p = [float(row[f"p_L{k}"]) for k in range(1, 6)]
@@ -203,13 +163,7 @@ def evaluate_d1_ordinal(input_dir, references_csv, comparison_dir, output_dir):
         report = _report(rows, manifest["folds"])
         for name, value in [("protocol.json", protocol), ("report.json", report)]:
             (staged / name).write_text(json.dumps(value, indent=2, allow_nan=False) + "\n")
-        _write_csv(staged / "predictions.csv", list(rows[0]), rows)
-        severe = [
-            r
-            for r in rows
-            if any(abs(int(r[m]) - int(r["human_level"])) >= 2 for m in [*CONTROLS, "d1_ordinal"])
-        ]
-        _write_csv(staged / "severe-cases.csv", list(rows[0]), severe)
+        reporting.write_predictions(staged, rows, METHODS)
         if any(_sha256(Path(path)) != digest for path, digest in hashes.items()):
             raise ValueError("Inputs changed during evaluation")
         (staged / "manifest.json").write_text(

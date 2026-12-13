@@ -7,10 +7,11 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from .d1_temperature import evaluate_d1_temperature
-from .dataset import _sha256, _write_csv
-from .judge_comparison import _metrics
+from . import d1_reporting as reporting
+from .dataset import _sha256
 
 POLICY = "d1-regularized-class-bias-v1"
+METHODS = ["baseline", "d1_native", "d1_calibrated", "d1_temperature", "d1_class_bias"]
 EPSILON = 1e-12
 LAMBDAS = [None, 10.0, 1.0, 0.1, 0.01]  # None = identity, strongest regularization.
 
@@ -95,39 +96,15 @@ def _select(train):
 
 
 def _report(rows, report):
-    methods = ["baseline", "d1_native", "d1_calibrated", "d1_temperature"]
-    rows = [
-        dict(r, **{k: int(r[k]) for k in [*methods, "d1_class_bias", "human_level"]}) for r in rows
-    ]
+    rows = [dict(r, **{k: int(r[k]) for k in [*METHODS, "human_level"]}) for r in rows]
     report["policy"] = POLICY
     report["paired"] = {}
     for cohort in ["150", "50"]:
         group = [r for r in rows if r["cohort"] == cohort]
-        subsets = dict(
-            all=group,
-            **{f"true{k}": [r for r in group if r["human_level"] == k] for k in [1, 4, 5]},
-            wordfreq_missing=[r for r in group if not r["wordfreq"] or float(r["wordfreq"]) == 0],
-        )
-        report["cohorts"][cohort]["d1_class_bias"] = {
-            name: _metrics(values, "d1_class_bias") for name, values in subsets.items()
-        }
+        subsets = reporting.subsets(group)
+        report["cohorts"][cohort].update(reporting.metrics(subsets, ["d1_class_bias"]))
         report["paired"][cohort] = {
-            control: {
-                name: dict(
-                    severe_avoided=sum(
-                        abs(r[control] - r["human_level"]) >= 2
-                        and abs(r["d1_class_bias"] - r["human_level"]) < 2
-                        for r in values
-                    ),
-                    severe_introduced=sum(
-                        abs(r[control] - r["human_level"]) < 2
-                        and abs(r["d1_class_bias"] - r["human_level"]) >= 2
-                        for r in values
-                    ),
-                )
-                for name, values in subsets.items()
-            }
-            for control in methods
+            control: reporting.paired(subsets, "d1_class_bias", control) for control in METHODS[:-1]
         }
         report["probability_metrics"][cohort]["class_bias"] = dict(
             n=len(group),
@@ -138,31 +115,13 @@ def _report(rows, report):
             )
             / len(group),
         )
-    checks, better = {}, False
-    for cohort, methods in report["cohorts"].items():
-        for subset in ["all", "true1", "true4", "true5"]:
-            a, b = methods["d1_class_bias"][subset], methods["baseline"][subset]
-            for metric in ["severe", "excess_error_total"]:
-                checks[f"{cohort}:{subset}:{metric}"] = a[metric] <= b[metric] if a["n"] else None
-                if subset == "all" and a[metric] < b[metric]:
-                    better = True
     report["decisions"] = dict(
-        baseline_gate=dict(
-            passes=all(v is not False for v in checks.values()) and better,
-            strict_improvement=better,
-            no_regression_checks=checks,
-        )
+        baseline_gate=reporting.gate(report["cohorts"], "d1_class_bias", "baseline")
     )
     for fold, values in report["by_fold"].items():
         group = [r for r in rows if r["cohort"] == "150" and r["fold"] == fold]
-        subsets = dict(
-            all=group,
-            **{f"true{k}": [r for r in group if r["human_level"] == k] for k in [1, 4, 5]},
-            wordfreq_missing=[r for r in group if not r["wordfreq"] or float(r["wordfreq"]) == 0],
-        )
-        values["d1_class_bias"] = {
-            name: _metrics(values, "d1_class_bias") for name, values in subsets.items()
-        }
+        subsets = reporting.subsets(group)
+        values.update(reporting.metrics(subsets, ["d1_class_bias"]))
     report["limitations"] = [
         "Bias changes class rankings; temperature fixed1, no joint scaling fit.",
         "Lambda selection uses pooled inner OOF NLL only. NLL is not ordinal severe-error cost.",
@@ -201,7 +160,7 @@ def evaluate_d1_class_bias(input_dir, references_csv, output_dir):
                     Path(references_csv),
                 ]
             },
-            implementation={p.name: _sha256(p) for p in sorted(Path(__file__).parent.glob("*.py"))},
+            implementation=reporting.implementation_hashes(),
         )
         (staged / "protocol.json").write_text(json.dumps(protocol, indent=2) + "\n")
         evaluate_d1_temperature(input_dir, references_csv, staged / "comparators")
@@ -225,22 +184,7 @@ def evaluate_d1_class_bias(input_dir, references_csv, output_dir):
             row["bias_nll"] = normalizer - _logits(row)[y] - fitted["fit"]["bias"][y]
         report = _report(rows, json.loads((staged / "comparators/report.json").read_text()))
         (staged / "report.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
-        _write_csv(staged / "predictions.csv", list(rows[0]), rows)
-        severe = [
-            r
-            for r in rows
-            if any(
-                abs(int(r[m]) - int(r["human_level"])) >= 2
-                for m in [
-                    "baseline",
-                    "d1_native",
-                    "d1_calibrated",
-                    "d1_temperature",
-                    "d1_class_bias",
-                ]
-            )
-        ]
-        _write_csv(staged / "severe-cases.csv", list(rows[0]), severe)
+        reporting.write_predictions(staged, rows, METHODS)
         (staged / "fits.json").write_text(json.dumps(fits, indent=2, allow_nan=False) + "\n")
         if any(_sha256(Path(p)) != digest for p, digest in protocol["inputs"].items()):
             raise ValueError("Inputs changed during evaluation")

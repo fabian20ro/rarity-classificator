@@ -7,10 +7,11 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from .d1_calibration import evaluate_d1_calibration
-from .dataset import _sha256, _write_csv
-from .judge_comparison import _metrics
+from . import d1_reporting as reporting
+from .dataset import _sha256
 
 POLICY = "d1-relative-temperature-v1"
+METHODS = ["baseline", "d1_native", "d1_calibrated", "d1_temperature"]
 EPSILON = 1e-12
 BETA_BOUNDS = (0.05, 20.0)
 
@@ -73,38 +74,17 @@ def _fit(rows):
 
 
 def _report(rows):
-    methods = ["baseline", "d1_native", "d1_calibrated", "d1_temperature"]
-    rows = [dict(r, **{k: int(r[k]) for k in [*methods, "human_level"]}) for r in rows]
+    rows = [dict(r, **{k: int(r[k]) for k in [*METHODS, "human_level"]}) for r in rows]
     report = dict(
         policy=POLICY, cohorts={}, paired={}, probability_metrics={}, automatic_promotion=False
     )
     for cohort in ["150", "50"]:
         group = [r for r in rows if r["cohort"] == cohort]
-        subsets = dict(
-            all=group,
-            **{f"true{k}": [r for r in group if r["human_level"] == k] for k in [1, 4, 5]},
-            wordfreq_missing=[r for r in group if not r["wordfreq"] or float(r["wordfreq"]) == 0],
-        )
-        report["cohorts"][cohort] = {
-            m: {name: _metrics(values, m) for name, values in subsets.items()} for m in methods
-        }
+        subsets = reporting.subsets(group)
+        report["cohorts"][cohort] = reporting.metrics(subsets, METHODS)
         report["paired"][cohort] = {
-            control: {
-                name: dict(
-                    severe_avoided=sum(
-                        abs(r[control] - r["human_level"]) >= 2
-                        and abs(r["d1_temperature"] - r["human_level"]) < 2
-                        for r in values
-                    ),
-                    severe_introduced=sum(
-                        abs(r[control] - r["human_level"]) < 2
-                        and abs(r["d1_temperature"] - r["human_level"]) >= 2
-                        for r in values
-                    ),
-                )
-                for name, values in subsets.items()
-            }
-            for control in methods[:-1]
+            control: reporting.paired(subsets, "d1_temperature", control)
+            for control in METHODS[:-1]
         }
         probability = {}
         for name, prefix in [("native", "p"), ("temperature", "q")]:
@@ -130,20 +110,8 @@ def _report(rows):
             float(r[f"p_L{k}"]) < EPSILON for r in group for k in range(1, 6)
         )
         report["probability_metrics"][cohort] = probability
-    checks, better = {}, False
-    for cohort, methods in report["cohorts"].items():
-        for subset in ["all", "true1", "true4", "true5"]:
-            a, b = methods["d1_temperature"][subset], methods["baseline"][subset]
-            for metric in ["severe", "excess_error_total"]:
-                checks[f"{cohort}:{subset}:{metric}"] = a[metric] <= b[metric] if a["n"] else None
-                if subset == "all" and a[metric] < b[metric]:
-                    better = True
     report["decisions"] = dict(
-        baseline_gate=dict(
-            passes=all(v is not False for v in checks.values()) and better,
-            strict_improvement=better,
-            no_regression_checks=checks,
-        )
+        baseline_gate=reporting.gate(report["cohorts"], "d1_temperature", "baseline")
     )
     report["limitations"] = [
         "Temperature is relative to saved probabilities, not a runtime or sampling setting.",
@@ -182,7 +150,7 @@ def evaluate_d1_temperature(input_dir, references_csv, output_dir):
                     Path(references_csv),
                 ]
             },
-            implementation={p.name: _sha256(p) for p in sorted(Path(__file__).parent.glob("*.py"))},
+            implementation=reporting.implementation_hashes(),
         )
         (staged / "protocol.json").write_text(json.dumps(protocol, indent=2) + "\n")
         evaluate_d1_calibration(input_dir, references_csv, staged / "comparators")
@@ -201,22 +169,13 @@ def evaluate_d1_temperature(input_dir, references_csv, output_dir):
             row["temperature"] = 1 / beta
         report = _report(rows)
         report["by_fold"] = {
-            fold: _report([r for r in rows if r["cohort"] == "50" or r["fold"] == fold])["cohorts"][
-                "150"
-            ]
+            fold: reporting.metrics(
+                reporting.subsets([r for r in pilot if r["fold"] == fold]), METHODS
+            )
             for fold in folds
         }
         (staged / "report.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
-        _write_csv(staged / "predictions.csv", list(rows[0]), rows)
-        severe = [
-            r
-            for r in rows
-            if any(
-                abs(int(r[m]) - int(r["human_level"])) >= 2
-                for m in ["baseline", "d1_native", "d1_calibrated", "d1_temperature"]
-            )
-        ]
-        _write_csv(staged / "severe-cases.csv", list(rows[0]), severe)
+        reporting.write_predictions(staged, rows, METHODS)
         (staged / "fits.json").write_text(json.dumps(fits, indent=2, allow_nan=False) + "\n")
         (staged / "manifest.json").write_text(
             json.dumps(
