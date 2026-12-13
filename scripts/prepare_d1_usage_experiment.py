@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from classificator.evaluation.dataset import _sha256
+from classificator.evaluation.dataset import resolve_inputs, _sha256
 from classificator.evaluation.d1_usage import usage_inputs
 
 USAGE_INSTRUCTIONS = (
@@ -82,7 +82,7 @@ def prepare(prior_dir, package_dir, output_dir):
             raise ValueError("Changed protected historical source")
     protected.update(original_protected)
     pack_manifest = json.loads((package_dir / "manifest.json").read_text())
-    protected.update(pack_manifest["inputs"])
+    protected.update(resolve_inputs(package_dir, pack_manifest["inputs"]))
     for name in ["manifest.json", *pack_manifest["artifacts"]]:
         protected[str(package_dir / name)] = _sha256(package_dir / name)
     output_dir.parent.mkdir(parents=True, exist_ok=True)

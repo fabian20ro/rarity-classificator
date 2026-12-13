@@ -6,7 +6,7 @@ import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from classificator.evaluation.dataset import _sha256
+from classificator.evaluation.dataset import _sha256, read_bound_manifest
 from classificator.evaluation.d1_compatibility import _save, _check_hashes
 from classificator.evaluation.d1_sense_diagnostic import diagnose_sense_csv
 
@@ -26,7 +26,7 @@ def diagnose(run_dir, output_dir):
         compare(run, work / "verified")
         protocol = json.loads((run / "protocol.json").read_text())
         package = Path(protocol["package_dir"])
-        manifest = json.loads((package / "manifest.json").read_text())
+        manifest = read_bound_manifest(package / "manifest.json")
         baseline = [Path(p) for p in manifest["inputs"] if Path(p).name == "comparison.csv"]
         if len(baseline) != 1:
             raise ValueError("Require unique bound baseline")

@@ -254,3 +254,132 @@ def test_comparison_retains_automatic_unclear_and_distinct_cohorts(tmp_path, sec
         ]
         == 1
     )
+
+
+def luna_campaign(root):
+    from classificator.evaluation.codex_sense_pairs import collect_pairs_csv
+    from classificator.evaluation.d1_sense_pairs import pair_inputs
+    from classificator.evaluation.dataset import _sha256
+
+    package, _ = pack(root, senses=[sense(), sense("adjectiv")])
+    rows, _, _ = pair_inputs(package)
+    frozen = root / "frozen.json"
+    frozen.write_text(json.dumps(rows))
+    protocol = root / "protocol.json"
+    protocol.write_text(
+        json.dumps(
+            dict(
+                package=str(package),
+                frozen=str(frozen),
+                inputs={},
+                implementation={},
+                blind_cwd=str(root / "blind"),
+                environment_allowlist=[],
+            )
+        )
+    )
+    for name in ("config.json", "protected-inputs.json"):
+        (root / name).write_text("{}")
+    runtime = {"protocol_sha256": _sha256(protocol)}
+    sessions = iter(["first", "second"])
+    out = root / "campaign"
+    collect_pairs_csv(
+        package,
+        frozen,
+        out,
+        runtime=runtime,
+        executor=lambda _: native({"label": "supported"}, next(sessions)),
+    )
+    records = [out / "records" / (r["pair_id"] + ".json") for r in rows if r["variant"] == "normal"]
+    return package, frozen, out, runtime, records
+
+
+@pytest.mark.parametrize("damage", ["missing", "csv", "none"])
+def test_offline_cli_preserves_every_campaign_file(tmp_path, damage):
+    from scripts.run_codex_sense_pairs import run
+
+    _, _, out, _, records = luna_campaign(tmp_path)
+    if damage == "missing":
+        records[0].unlink()
+    if damage == "csv":
+        (out / "predictions.csv").write_text("stale")
+
+    def snapshot():
+        return {p: (p.stat().st_mtime_ns, p.read_bytes()) for p in out.rglob("*") if p.is_file()}
+
+    before = snapshot()
+    if damage == "none":
+        assert len(run(tmp_path, offline=True)) == 2
+    else:
+        with pytest.raises((ValueError, RuntimeError)):
+            run(tmp_path, offline=True)
+    assert snapshot() == before
+
+
+@pytest.mark.parametrize("damage", ["gap", "suffix", "foreign", "backwards", "nan"])
+def test_luna_rejects_damaged_history_before_new_session(tmp_path, damage):
+    from classificator.evaluation.codex_sense_pairs import collect_pairs_csv
+
+    package, frozen, out, runtime, records = luna_campaign(tmp_path)
+    if damage in {"gap", "suffix"}:
+        records[int(damage == "suffix")].unlink()
+    elif damage == "foreign":
+        (out / "records/extra.json").write_text("{}")
+    else:
+        last = json.loads(records[-1].read_text())
+        last["finished"] = 0 if damage == "backwards" else float("nan")
+        records[-1].write_text(json.dumps(last))
+    with pytest.raises(ValueError):
+        collect_pairs_csv(
+            package, frozen, out, runtime=runtime, executor=lambda _: pytest.fail("resent")
+        )
+
+
+def test_moved_luna_and_occurrence_manifests_replay_from_the_new_tree(tmp_path):
+    from classificator.evaluation.codex_sense_pairs import collect_pairs_csv
+
+    root = tmp_path / "source"
+    root.mkdir()
+    package, frozen, out, runtime, _ = luna_campaign(root)
+    moved = root.rename(tmp_path / "copy")
+    result = collect_pairs_csv(
+        moved / package.name,
+        moved / frozen.name,
+        moved / out.name,
+        executor=None,
+        runtime=runtime,
+        offline=True,
+    )
+    assert len(result) == 2
+
+
+def test_reentrant_writer_cannot_start_a_second_session(tmp_path):
+    from classificator.evaluation.codex_sense_pairs import collect_pairs_csv
+    from classificator.lock_manager import acquire_output_lock
+
+    package, frozen, out, runtime, records = luna_campaign(tmp_path)
+    (out / "predictions.csv").unlink()
+    records[-1].unlink()
+    with acquire_output_lock(out / "campaign"):
+        with pytest.raises(RuntimeError, match="already writing"):
+            collect_pairs_csv(
+                package, frozen, out, runtime=runtime, executor=lambda _: pytest.fail("resent")
+            )
+    seen = []
+
+    def finish(request):
+        seen.append(request)
+        return native({"label": "unclear"}, "replacement")
+
+    assert len(collect_pairs_csv(package, frozen, out, runtime=runtime, executor=finish)) == 2
+    assert len(seen) == 1
+
+
+def test_receipt_replay_works_without_historical_executable_and_keeps_source_checks(tmp_path):
+    from scripts.run_codex_sense_pairs import replay_receipts
+
+    package, frozen, out, _, _ = luna_campaign(tmp_path)
+    assert len(replay_receipts(tmp_path)) == 2
+    frozen.write_text("[]")
+    with pytest.raises(ValueError, match="Frozen"):
+        replay_receipts(tmp_path)

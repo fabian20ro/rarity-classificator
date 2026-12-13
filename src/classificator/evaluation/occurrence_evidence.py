@@ -7,7 +7,7 @@ import math
 from pathlib import Path
 
 from ..models import BaseWordRow
-from .dataset import _read_csv, _write_csv, _sha256
+from .dataset import relative_inputs, resolve_inputs, _read_csv, _write_csv, _sha256
 from .d1_compatibility import _check_hashes, _save
 from .spacy_pos import _contexts, _observation, _category
 from .lexical_evidence import read_lexical_evidence
@@ -179,7 +179,7 @@ def build_occurrence_evidence(
     out.mkdir(parents=True, exist_ok=True)
     protocol = dict(
         schema="occurrence-evidence-v1",
-        inputs=hashes,
+        inputs=relative_inputs(out, hashes),
         model=model,
         implementation_sha256=_sha256(Path(__file__)),
     )
@@ -329,7 +329,7 @@ def compare_occurrences_csv(package_dir, baseline_csv, output_dir):
     manifest_path = pack / "manifest.json"
     hashes = {str(manifest_path.resolve()): _sha256(manifest_path)}
     manifest = json.loads(manifest_path.read_text())
-    hashes.update(manifest["inputs"])
+    hashes.update(resolve_inputs(pack, manifest["inputs"]))
     hashes.update({str((pack / p).resolve()): h for p, h in manifest["artifacts"].items()})
     if manifest["schema"] != "occurrence-evidence-v1" or hashes.get(str(base.resolve())) != _sha256(
         base

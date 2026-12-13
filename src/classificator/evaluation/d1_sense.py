@@ -3,9 +3,10 @@
 import json
 import requests
 from pathlib import Path
+from ..lock_manager import acquire_output_lock
 
-from .dataset import _read_csv, _write_csv, _sha256
-from .d1_compatibility import _check_hashes, _save, decode_compatibility
+from .dataset import relative_inputs, read_bound_manifest, _read_csv, _write_csv, _sha256
+from .d1_compatibility import _check_hashes, _save, decode_compatibility, validate_receipt_prefix
 from .occurrence_evidence import _digest
 from ..scoring.d1 import D1Scorer
 from ..models import BaseWordRow
@@ -38,7 +39,7 @@ def sense_inputs(package_dir):
     pack = Path(package_dir)
     manifest = pack / "manifest.json"
     hashes = {str(manifest.resolve()): _sha256(manifest)}
-    config = json.loads(manifest.read_text())
+    config = read_bound_manifest(manifest)
     if config["schema"] != "occurrence-evidence-v1":
         raise ValueError("Invalid occurrence package")
     hashes.update(config["inputs"])
@@ -196,6 +197,11 @@ def _project(row, receipt, model):
 
 
 def collect_sense_csv(package_dir, output_dir, *, model, http=None, runtime=None):
+    with acquire_output_lock(Path(output_dir) / "campaign"):
+        return _collect(package_dir, output_dir, model=model, http=http, runtime=runtime)
+
+
+def _collect(package_dir, output_dir, *, model, http=None, runtime=None):
     rows, hashes = sense_inputs(package_dir)
     out = Path(output_dir)
     (out / "records").mkdir(parents=True, exist_ok=True)
@@ -208,18 +214,13 @@ def collect_sense_csv(package_dir, output_dir, *, model, http=None, runtime=None
     )
     manifest = out / "manifest.json"
     if manifest.exists():
-        if json.loads(manifest.read_text()) != config:
+        if read_bound_manifest(manifest) != config:
             raise ValueError("Campaign configuration changed")
     else:
         if list((out / "records").iterdir()):
             raise ValueError("Orphan checkpoints")
-        _save(manifest, config)
-    expected = {r["record_id"] + ".json" for r in rows}
-    for p in (out / "records").iterdir():
-        if p.name not in expected:
-            raise ValueError("Unexpected checkpoint")
-        if json.loads(p.read_text()).get("status") not in {"complete", "no_local_senses"}:
-            raise RuntimeError("Incomplete/failed checkpoint; explicit recovery required")
+        _save(manifest, dict(config, inputs=relative_inputs(out, hashes)))
+    validate_receipt_prefix(out, [row["record_id"] + ".json" for row in rows])
     scorer = D1Scorer(model=model, http=http)
     predictions = []
     for row in rows:
@@ -276,7 +277,7 @@ def compare_sense_csv(package_dir, campaign_dir, baseline_csv, output_dir):
         *sorted((campaign / "records").glob("*.json")),
     ]
     hashes = {**input_hashes, **{str(p.resolve()): _sha256(p) for p in paths}}
-    config = json.loads((campaign / "manifest.json").read_text())
+    config = read_bound_manifest(campaign / "manifest.json")
     if (
         config["inputs"] != input_hashes
         or config["question"] != QUESTION

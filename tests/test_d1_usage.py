@@ -136,3 +136,32 @@ def test_failure_blocks_resume_and_successful_replay_never_repeats_requests(tmp_
     assert http.post.call_count == 2
     with pytest.raises(ValueError, match="changed"):
         collect_d1_usage_csv(vocab, pack, tmp_path / "out", **dict(kw, arm="B"))
+
+
+def test_moved_usage_tree_rebinds_local_sources_and_detects_tampering(tmp_path):
+    import shutil
+    import pytest
+    from classificator.evaluation.d1_usage import usage_inputs
+    from tests.test_d1_compatibility import native as choice
+    from classificator.evaluation.d1_compatibility import (
+        compatibility_inputs,
+        collect_compatibility_csv,
+    )
+
+    source = tmp_path / "source"
+    source.mkdir()
+    vocab, pack = fixture(source)
+    expected = compatibility_inputs(vocab, pack)
+    moved = tmp_path / "moved"
+    shutil.copytree(source, moved)
+    new_vocab, new_pack = moved / vocab.name, moved / pack.name
+    assert str(source) not in (new_pack / "manifest.json").read_text()
+    assert str(source) not in (new_pack / "source-provenance.json").read_text()
+    (source / "inputs/lexical.csv").unlink()
+    assert compatibility_inputs(new_vocab, new_pack) == expected
+    http = session()
+    http.post.return_value = response(choice())
+    collect_compatibility_csv(new_vocab, new_pack, moved / "campaign", model="d1-3b", http=http)
+    (moved / "inputs/lexical.csv").write_text("changed")
+    with pytest.raises(ValueError, match="source"):
+        usage_inputs(new_vocab, new_pack, "C")

@@ -8,7 +8,7 @@ from pathlib import Path
 from ..models import BaseWordRow
 from ..scoring.d1 import D1Scorer
 from .campaign import run_campaign
-from .dataset import _sha256, _vocabulary, _read_csv
+from .dataset import resolve_inputs, _sha256, _vocabulary, _read_csv
 from .lexical_evidence import read_lexical_evidence
 from .judge_comparison import _indexed
 
@@ -34,10 +34,11 @@ def usage_inputs(vocabulary_csv, package_dir, arm):
     for name, digest in manifest["artifacts"].items():
         if _sha256(package_dir / name) != digest:
             raise ValueError("Changed package artifact")
-    for name, digest in manifest["inputs"].items():
+    sources = resolve_inputs(package_dir, manifest["inputs"])
+    for name, digest in sources.items():
         if _sha256(Path(name)) != digest:
             raise ValueError("Changed usage source")
-    lexical_paths = [Path(name) for name in manifest["inputs"] if Path(name).name == "lexical.csv"]
+    lexical_paths = [Path(name) for name in sources if Path(name).name == "lexical.csv"]
     if len(lexical_paths) != 1:
         raise ValueError("Require bound lexical source")
     table = _indexed(package_dir / "evidence.csv", {"word", "cohort"})

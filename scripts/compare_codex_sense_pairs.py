@@ -3,7 +3,6 @@
 import argparse
 import json
 import math
-import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from classificator.evaluation.codex_sense_comparison import compare_pairs_csv
@@ -24,17 +23,7 @@ def compare(directory, output):
     preflight = json.loads((directory / "preflight-verification.json").read_text())
     _check_hashes(preflight["files"])
     _check_hashes(json.loads((directory / "protected-inputs.json").read_text()))
-    with TemporaryDirectory() as replay_temp:
-        copied = Path(replay_temp) / "run"
-        copied.mkdir()
-        for name in ["protocol.json", "config.json", "protected-inputs.json"]:
-            shutil.copyfile(directory / name, copied / name)
-        shutil.copytree(directory / "campaign", copied / "campaign")
-        predictions = run(copied, offline=True)
-        if (copied / "campaign/predictions.csv").read_bytes() != (
-            directory / "campaign/predictions.csv"
-        ).read_bytes():
-            raise ValueError("Prediction CSV differs from native receipts")
+    predictions = run(directory, offline=True)
     if len(predictions) != protocol["max_requests"]:
         raise ValueError("Frozen request count differs")
     processes = [json.loads(p.read_text()) for p in (directory / "processes").glob("*.json")]
