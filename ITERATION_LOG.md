@@ -2215,3 +2215,12 @@ partial writes and unexpected model output on a local abstention.
 Offline replay reproduced seven D1 CSVs (2358 rows) and 209 Luna pairs.
 All 211 Luna campaign files retained their bytes and mtimes.
 Offline scripts/check.py passed Ruff, 1397 tests and 479 subtests with 78 skipped.
+
+## 2026-12-14 · D1 calibration reporting
+
+Started at merged #95 (ba73877). Red then green at the CSV interface for
+missing severe cases and missing shared code provenance. Consolidated four
+reports and removed recursive fold report generation. Replayed 150/50 offline
+in a temporary directory. All 14 historical result files matched byte for
+byte. The new affine union includes 102 forms across seven methods.
+Ruff clean, 1399 passed, 78 skipped, 479 subtests passed. No inference or DB.

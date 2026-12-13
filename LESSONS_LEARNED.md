@@ -717,3 +717,7 @@ pinned executable has disappeared.
 **[2026-12-13]** Mapping equality ignores key order. In a Choice experiment,
 compare the ordered criterion keys as well as their definitions. The same
 permutation passed two former validators and failed the paired-sense validator.
+
+**[2026-12-14]** A severe-case CSV is a union over the methods in that
+experiment. Including constant3 selects every true 1 and 5 even if D1 is
+correct. Compare per-method cohort counts, never CSV sizes across experiments.
