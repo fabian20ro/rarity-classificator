@@ -2258,3 +2258,12 @@ metric or gate changes and two boolean/integer substitutions. Consolidated
 report generation and validation across four experiments. Added 15 tests.
 Ruff clean, 1469 passed, 78 skipped, 479 subtests passed. Historical replay
 matched 14 files byte for byte. No model calls, new labels or DB operations.
+
+## 2026-12-14 · Fit membership isolation
+
+Started at merged #100 (2397c43). Reproduced acceptance of substituted
+training IDs and groups, leaked inner validation forms and missing
+candidates after resealing. Added 35 tests covering archival checks,
+publication and ordinal reuse. No recorded contamination across 18 primary
+fits and 125 inner splits. All 14 historical results matched byte for byte.
+Ruff clean, 1504 passed, 78 skipped, 479 subtests passed. No inference or DB.

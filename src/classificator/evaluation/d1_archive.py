@@ -5,6 +5,7 @@ import math
 from pathlib import Path, PureWindowsPath
 
 from .dataset import _sha256, _read_csv
+from .d1_fits import verify_fits
 from .d1_reporting import build_report, severe_rows
 
 from .d1_predictions import (
@@ -135,6 +136,7 @@ def _replay(root, policy, rows, folds, comparison_dir=None):
             ordinal(row)
     else:
         fits = json.loads((root / "fits.json").read_text(), object_pairs_hook=_unique)
+        verify_fits(fits, policy, rows, folds, root / "fits.json")
         if policy == AFFINE:
             rows[:] = [affine(row, fits[split_key(row)]) for row in rows]
         else:
