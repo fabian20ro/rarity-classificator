@@ -2267,3 +2267,12 @@ candidates after resealing. Added 35 tests covering archival checks,
 publication and ordinal reuse. No recorded contamination across 18 primary
 fits and 125 inner splits. All 14 historical results matched byte for byte.
 Ruff clean, 1504 passed, 78 skipped, 479 subtests passed. No inference or DB.
+
+## 2026-12-14 · D1 Score runtime replay and nested loss verification
+
+Started at merged #101 (ad0d3b2). Unloaded idle Inkling twice after it
+returned. Verified model hash and RAM, ran 200 frozen A requests sequentially
+without labels in 61.86 seconds. D1 stayed loaded. Native levels matched
+199/200. Replayed 125 validation losses, 30 pooled means and six selections.
+All selections stable. Five new regressions. Ruff clean, 1509 passed, 78 skipped,
+479 subtests passed. No DB operations or changes to existing scores.

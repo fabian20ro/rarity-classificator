@@ -745,3 +745,8 @@ and confusion matrices. Rebuild inherited metrics from validated rows.
 replaced in a resealed fit ledger. Derive expected IDs and groups from
 frozen partitions, check multiplicity and cover every inner candidate.
 Validation IDs belong exclusively to the reserved inner fold.
+
+**[2026-12-14]** Fixed model hash, request objects and load configuration
+did not guarantee identical D1 distributions across runs. For păpușire,
+P(4 or 5) crossed 0.5 by a small margin. Preserve distributions and
+distinguish exact offline replay from live stability.

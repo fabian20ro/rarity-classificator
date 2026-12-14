@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "policy": "d1-monotone-affine-v3",
+  "arm": "A",
+  "cohort_sizes": {
+    "150": 150,
+    "50": 50
+  },
+  "folds": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "features_sha256": "0cd1de09513cad9c7cae2cb582abc868d296247ae957baa577ee4d49a8535aac"
+}

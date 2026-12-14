@@ -172,3 +172,42 @@ def test_ordinal_reuse_rejects_resealed_inner_contamination(pack, tmp_path):
     with pytest.raises(ValueError, match="validation_ids"):
         evaluate_d1_ordinal(inputs, inputs / "references.csv", saved, tmp_path / "out")
     assert not (tmp_path / "out").exists()
+
+
+@pytest.mark.parametrize("field", ["validation_nll", "inner_nll", "selection_nll"])
+def test_resealed_candidate_losses_must_match_frozen_validation(pack, field):
+    inputs, saved = pack
+    fits = json.loads((saved / "fits.json").read_text())
+    outer = fits["outer:1"]
+    candidate = outer["candidates"][-1]
+    record = {
+        "selection_nll": outer,
+        "inner_nll": candidate,
+        "validation_nll": candidate["splits"]["0"],
+    }[field]
+    record[field] += 0.1
+    reseal(saved, fits)
+    with pytest.raises(ValueError, match=field):
+        verify_archive(saved, inputs, inputs / "references.csv")
+
+
+def test_resealed_selection_must_minimize_pooled_loss(pack):
+    inputs, saved = pack
+    fits = json.loads((saved / "fits.json").read_text())
+    record = fits["full150"]
+    worse = max(record["candidates"], key=lambda c: c["inner_nll"])
+    assert worse["inner_nll"] > record["selection_nll"] + 1e-10
+    record["selected_lambda"] = record["fit"]["lambda_"] = worse["lambda_"]
+    record["selection_nll"] = worse["inner_nll"]
+    reseal(saved, fits)
+    with pytest.raises(ValueError, match="selected_lambda: inconsistent selection"):
+        verify_archive(saved, inputs, inputs / "references.csv")
+
+
+def test_resealed_nonfinite_inner_bias_fails_cleanly(pack):
+    inputs, saved = pack
+    fits = json.loads((saved / "fits.json").read_text())
+    fits["outer:1"]["candidates"][0]["splits"]["0"]["fit"]["bias"][0] = float("nan")
+    reseal(saved, fits)
+    with pytest.raises(ValueError, match="bias vector"):
+        verify_archive(saved, inputs, inputs / "references.csv")

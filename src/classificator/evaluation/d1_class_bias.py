@@ -5,7 +5,7 @@ import json
 import math
 from pathlib import Path
 
-from .d1_fits import LAMBDAS
+from .d1_fits import LAMBDAS, best_candidate, bias_loss
 from .d1_temperature import evaluate_d1_temperature
 from . import d1_reporting as reporting
 from .d1_publication import publication
@@ -21,15 +21,6 @@ from .d1_predictions import (
 
 POLICY = BIAS
 METHODS = METHODS_BY_POLICY[POLICY]
-
-
-def _loss(rows, bias):
-    return math.fsum(
-        bias_distribution(log_probabilities(r), bias)[1]
-        - log_probabilities(r)[int(r["human_level"]) - 1]
-        - bias[int(r["human_level"]) - 1]
-        for r in rows
-    ) / len(rows)
 
 
 def _fit(rows, penalty):
@@ -52,7 +43,7 @@ def _fit(rows, penalty):
             bias = [b - g / (0.5 + penalty) for b, g in zip(bias, gradient)]
             mean = math.fsum(bias) / 5
             bias = [b - mean for b in bias]
-    loss = _loss(rows, bias)
+    loss = bias_loss(rows, bias)
     return dict(
         lambda_=penalty,
         bias=bias,
@@ -74,14 +65,13 @@ def _select(train):
             fitting = [r for r in train if r["fold"] != fold]
             validation = [r for r in train if r["fold"] == fold]
             fitted = _fit(fitting, penalty)
-            loss = _loss(validation, fitted["bias"])
+            loss = bias_loss(validation, fitted["bias"])
             total_loss += loss * len(validation)
             splits[fold] = dict(
                 fit=fitted, validation_ids=[r["word_id"] for r in validation], validation_nll=loss
             )
         candidates.append(dict(lambda_=penalty, inner_nll=total_loss / len(train), splits=splits))
-    minimum = min(c["inner_nll"] for c in candidates)
-    chosen = next(c for c in candidates if c["inner_nll"] <= minimum + 1e-10)
+    chosen = candidates[best_candidate([c["inner_nll"] for c in candidates])]
     return dict(
         selected_lambda=chosen["lambda_"],
         selection_nll=chosen["inner_nll"],
