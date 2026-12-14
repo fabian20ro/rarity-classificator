@@ -70,58 +70,6 @@ def _fit(rows):
     )
 
 
-def _report(rows):
-    rows = [dict(r, **{k: int(r[k]) for k in [*METHODS, "human_level"]}) for r in rows]
-    report = dict(
-        policy=POLICY, cohorts={}, paired={}, probability_metrics={}, automatic_promotion=False
-    )
-    for cohort in ["150", "50"]:
-        group = [r for r in rows if r["cohort"] == cohort]
-        subsets = reporting.subsets(group)
-        report["cohorts"][cohort] = reporting.metrics(subsets, METHODS)
-        report["paired"][cohort] = {
-            control: reporting.paired(subsets, "d1_temperature", control)
-            for control in METHODS[:-1]
-        }
-        probability = {}
-        for name, prefix in [("native", "p"), ("temperature", "q")]:
-            losses, briers = [], []
-            for r in group:
-                beta = 1 if name == "native" else 1 / r["temperature"]
-                logs = log_probabilities(r)
-                losses.append(
-                    temperature_distribution(logs, beta)[1] - beta * logs[r["human_level"] - 1]
-                )
-                probs = (
-                    temperature_distribution(logs, 1)[0]
-                    if prefix == "p"
-                    else [r[f"q_L{k}"] for k in range(1, 6)]
-                )
-                briers.append(
-                    sum((p - (r["human_level"] == k)) ** 2 for k, p in enumerate(probs, 1))
-                )
-            probability[name] = dict(
-                n=len(group),
-                nll=math.fsum(losses) / len(group),
-                brier=math.fsum(briers) / len(group),
-            )
-        probability["floored_values"] = sum(
-            float(r[f"p_L{k}"]) < EPSILON for r in group for k in range(1, 6)
-        )
-        report["probability_metrics"][cohort] = probability
-    report["decisions"] = dict(
-        baseline_gate=reporting.gate(report["cohorts"], "d1_temperature", "baseline")
-    )
-    report["limitations"] = [
-        "Temperature is relative to saved probabilities, not a runtime or sampling setting.",
-        "NLL fitting does not optimize ordinal severe errors. No class order reversal is possible.",
-        "Native probability metrics use fixed epsilon floor and renormalization; native predictions remain original.",
-        "150 and risk-selected50 are reused development labels. No true1 in real50; no population estimate.",
-        "No automatic promotion, new labels, model calls or database access.",
-    ]
-    return report
-
-
 def evaluate_d1_temperature(input_dir, references_csv, output_dir):
     """Frozen v3 CSV inputs -> fold-isolated temperatures, distributions and comparisons."""
     input_dir = Path(input_dir)
@@ -157,13 +105,7 @@ def evaluate_d1_temperature(input_dir, references_csv, output_dir):
         fits["full150"] = _fit(pilot)
         for row in rows:
             temperature(row, fits[split_key(row)])
-        report = _report(rows)
-        report["by_fold"] = {
-            fold: reporting.metrics(
-                reporting.subsets([r for r in pilot if r["fold"] == fold]), METHODS
-            )
-            for fold in folds
-        }
+        report = reporting.build_report(POLICY, rows, folds)
         (staged / "report.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
         reporting.write_predictions(staged, rows, METHODS)
         (staged / "fits.json").write_text(json.dumps(fits, indent=2, allow_nan=False) + "\n")

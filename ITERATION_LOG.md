@@ -2250,3 +2250,11 @@ prediction code between evaluation and read-only replay. Changed the old
 ordinal tampering test to require rejection while retaining label independence.
 25 new tests. Four historical archives verified, 14 replay files byte-identical.
 Ruff clean, 1454 passed, 78 skipped, 479 subtests passed. No inference or DB.
+
+## 2026-12-14 · Offline D1 report validation
+
+Started from merged #99 (7fe2bb3). Reproduced acceptance of nine resealed
+metric or gate changes and two boolean/integer substitutions. Consolidated
+report generation and validation across four experiments. Added 15 tests.
+Ruff clean, 1469 passed, 78 skipped, 479 subtests passed. Historical replay
+matched 14 files byte for byte. No model calls, new labels or DB operations.

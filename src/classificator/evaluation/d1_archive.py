@@ -5,7 +5,7 @@ import math
 from pathlib import Path, PureWindowsPath
 
 from .dataset import _sha256, _read_csv
-from .d1_reporting import severe_rows
+from .d1_reporting import build_report, severe_rows
 
 from .d1_predictions import (
     METHODS_BY_POLICY,
@@ -124,13 +124,13 @@ def verify_archive(directory, input_dir, references_csv, comparison_dir=None):
 
 def validate_results(root, policy, input_dir, references_csv, comparison_dir=None):
     """Replay saved parameters without training or writing any files."""
-    rows, _ = load_d1_evaluation_inputs(input_dir, references_csv)
-    _replay(root, policy, rows, comparison_dir)
+    rows, manifest = load_d1_evaluation_inputs(input_dir, references_csv)
+    _replay(root, policy, rows, manifest["folds"], comparison_dir)
 
 
-def _replay(root, policy, rows, comparison_dir=None):
+def _replay(root, policy, rows, folds, comparison_dir=None):
     if policy == ORDINAL:
-        _replay(Path(comparison_dir), BIAS, rows)
+        _replay(Path(comparison_dir), BIAS, rows, folds)
         for row in rows:
             ordinal(row)
     else:
@@ -138,11 +138,37 @@ def _replay(root, policy, rows, comparison_dir=None):
         if policy == AFFINE:
             rows[:] = [affine(row, fits[split_key(row)]) for row in rows]
         else:
-            _replay(root / "comparators", CHILD[policy], rows)
+            _replay(root / "comparators", CHILD[policy], rows, folds)
             transform = temperature if policy == TEMPERATURE else class_bias
             for row in rows:
                 transform(row, fits[split_key(row)])
-    _check_predictions(root, rows, policy)
+    saved = _check_predictions(root, rows, policy)
+    expected = build_report(policy, saved, folds)
+    path = root / "report.json"
+    actual = json.loads(path.read_text(), object_pairs_hook=_unique)
+    _compare_report(actual, expected, str(path))
+
+
+def _compare_report(actual, expected, path):
+    if type(actual) is not type(expected):
+        raise ValueError(f"{path}: inconsistent report type")
+    if isinstance(expected, dict):
+        if actual.keys() != expected.keys():
+            raise ValueError(f"{path}: inconsistent keys {sorted(actual.keys() ^ expected.keys())}")
+        for key, value in expected.items():
+            _compare_report(actual[key], value, f"{path}.{key}")
+    elif isinstance(expected, list):
+        if len(actual) != len(expected):
+            raise ValueError(f"{path}: inconsistent report length")
+        for index, value in enumerate(expected):
+            _compare_report(actual[index], value, f"{path}[{index}]")
+    elif isinstance(expected, float):
+        if not math.isfinite(actual) or not math.isclose(
+            actual, expected, rel_tol=1e-12, abs_tol=1e-14
+        ):
+            raise ValueError(f"{path}: inconsistent report metric")
+    elif actual != expected:
+        raise ValueError(f"{path}: inconsistent report value")
 
 
 def _check_predictions(root, expected, policy):
@@ -162,6 +188,7 @@ def _check_predictions(root, expected, policy):
         actual = _read_csv(severe, set(expected[0]), exact=True)
         if actual != severe_rows(saved.values(), METHODS_BY_POLICY[policy]):
             raise ValueError(f"{severe}: inconsistent severe cases")
+    return list(saved.values())
 
 
 def _matches(field, text, expected):

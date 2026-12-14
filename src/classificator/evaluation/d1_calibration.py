@@ -8,7 +8,6 @@ from .d1_predictions import AFFINE, METHODS_BY_POLICY, affine, baseline, load_d1
 from . import d1_reporting as reporting
 from .d1_publication import publication
 from .frequency_calibration import _fit as fit_frequency
-from .judge_comparison import _metrics
 
 POLICY = AFFINE
 METHODS = METHODS_BY_POLICY[POLICY]
@@ -102,41 +101,7 @@ def evaluate_d1_calibration(input_dir, references_csv, output_dir):
         result, fits["full150"] = _run_split(pilot, challenge)
         predictions.extend(result)
         predictions.sort(key=lambda r: (r["cohort"] != "150", int(r["word_id"])))
-        report = dict(policy=POLICY, cohorts={}, paired={}, decisions={}, automatic_promotion=False)
-        for cohort in ["150", "50"]:
-            group = [r for r in predictions if r["cohort"] == cohort]
-            subsets = reporting.subsets(group)
-            report["paired"][cohort] = {
-                m: reporting.paired(subsets, m, "baseline")
-                for m in ["d1_calibrated", "baseline_calibrated", "combined"]
-            }
-            report["cohorts"][cohort] = reporting.metrics(subsets, METHODS)
-
-        for candidate in ["d1_calibrated", "baseline_calibrated", "combined"]:
-            primary = reporting.gate(report["cohorts"], candidate, "baseline")
-            added = reporting.gate(report["cohorts"], candidate, "baseline_calibrated")
-            report["decisions"][candidate] = dict(
-                passes_vs_baseline=primary["passes"],
-                adds_value_vs_baseline_calibrated=added["passes"],
-                baseline_gate=primary,
-                added_value_gate=added,
-            )
-        report["by_fold"] = {
-            fold: {
-                m: _metrics(
-                    [r for r in predictions if r["cohort"] == "150" and r["fold"] == fold], m
-                )
-                for m in METHODS
-            }
-            for fold in manifest["folds"]
-        }
-        report["limitations"] = [
-            "Reused development labels; 50 is an explored risk-selected challenge set, not independent validation.",
-            "Wordfreq thresholds refitted inside each outer training fold; historical LOGO baseline is descriptive only.",
-            "Meta-training baseline covariates are in-sample for the outer training set; all reported150 predictions remain out-of-fold.",
-            "Squared-error fit and nonnegative coefficients fixed before results; no parameter search or loss tuning.",
-            "No automatic promotion, new labels, model calls or database access.",
-        ]
+        report = reporting.build_report(POLICY, predictions, manifest["folds"])
         reporting.write_predictions(staged, predictions, METHODS)
         for name, value in [("fits.json", fits), ("report.json", report)]:
             (staged / name).write_text(

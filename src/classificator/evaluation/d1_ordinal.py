@@ -1,14 +1,13 @@
 """Fixed ordinal excess-error decoding; consumes saved comparisons, never fits."""
 
 import json
-import math
 from pathlib import Path
 
 from . import d1_reporting as reporting
 from .d1_publication import publication
 from .d1_predictions import BIAS, ORDINAL, METHODS_BY_POLICY, load_d1_evaluation_inputs, ordinal
 from .d1_archive import verify_archive
-from .judge_comparison import _indexed, _metrics
+from .judge_comparison import _indexed
 
 POLICY = ORDINAL
 METHODS = METHODS_BY_POLICY[POLICY]
@@ -22,48 +21,6 @@ def _load(input_dir, references_csv, comparison_dir):
         raise ValueError("Frozen comparison provenance mismatch")
     saved = _indexed(comparison_dir / "predictions.csv", set(METHODS[:-1]))
     return sorted(saved.values(), key=lambda r: (r["cohort"] != "150", int(r["word_id"]))), manifest
-
-
-def _report(rows, folds):
-    rows = [dict(r, **{k: int(r[k]) for k in [*METHODS, "human_level"]}) for r in rows]
-    report = dict(
-        policy=POLICY,
-        cohorts={},
-        paired={},
-        estimated_risk={},
-        fitted_parameters=0,
-        automatic_promotion=False,
-    )
-    for cohort in ["150", "50"]:
-        group = [r for r in rows if r["cohort"] == cohort]
-        subsets = reporting.subsets(group)
-        report["cohorts"][cohort] = reporting.metrics(subsets, METHODS)
-        report["paired"][cohort] = {
-            control: reporting.paired(subsets, "d1_ordinal", control) for control in METHODS[:-1]
-        }
-        report["estimated_risk"][cohort] = {
-            m: math.fsum(r[f"ordinal_risk_L{r[m]}"] for r in group) / len(group)
-            for m in ["d1_native", "constant3", "d1_ordinal"]
-        }
-    report["decisions"] = {
-        control + "_gate": reporting.gate(report["cohorts"], "d1_ordinal", control)
-        for control in ["baseline", "constant3"]
-    }
-    report["by_fold"] = {
-        fold: {
-            m: _metrics([r for r in rows if r["cohort"] == "150" and r["fold"] == fold], m)
-            for m in METHODS
-        }
-        for fold in folds
-    }
-    report["limitations"] = [
-        "Minimizes expected excess beyond tolerance1, not binary probability of an error>=2.",
-        "Expected costs rely on D1 probabilities, not validated confidence estimates.",
-        "Ordinal decoder uses native probabilities only; all comparators frozen, no fit or tuning.",
-        "Reused development150 and risk-selected50, no true1 in real50; no population estimate.",
-        "No automatic promotion, new labels, model calls or database access.",
-    ]
-    return report
 
 
 def evaluate_d1_ordinal(input_dir, references_csv, comparison_dir, output_dir):
@@ -95,7 +52,7 @@ def evaluate_d1_ordinal(input_dir, references_csv, comparison_dir, output_dir):
         )
         for row in rows:
             ordinal(row)
-        report = _report(rows, manifest["folds"])
+        report = reporting.build_report(POLICY, rows, manifest["folds"])
         for name, value in [("protocol.json", protocol), ("report.json", report)]:
             (staged / name).write_text(json.dumps(value, indent=2, allow_nan=False) + "\n")
         reporting.write_predictions(staged, rows, METHODS)
