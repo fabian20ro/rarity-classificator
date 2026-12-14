@@ -2276,3 +2276,12 @@ without labels in 61.86 seconds. D1 stayed loaded. Native levels matched
 199/200. Replayed 125 validation losses, 30 pooled means and six selections.
 All selections stable. Five new regressions. Ruff clean, 1509 passed, 78 skipped,
 479 subtests passed. No DB operations or changes to existing scores.
+
+## 2026-12-14 · Selective D1 overrides
+
+Stacked on open #102. Fixed rules before scoring. Reused both native
+distributions with grouped CV150 and separate challenge50. Combined rule
+changed six plus two scores in simulation only. One new severe pilot error,
+one avoided on 50. Both runs gave identical decisions. Baseline retained.
+Six tests added. Ruff passed, 1515 passed, 78 skipped, 479 subtests passed.
+No new model calls, labels or database operations.
