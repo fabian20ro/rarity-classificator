@@ -750,3 +750,8 @@ Validation IDs belong exclusively to the reserved inner fold.
 did not guarantee identical D1 distributions across runs. For păpușire,
 P(4 or 5) crossed 0.5 by a small margin. Preserve distributions and
 distinguish exact offline replay from live stability.
+
+**[2026-12-14]** Two literal dictionary definitions can paraphrase one
+technical meaning. The usage_labels field also contains grammatical
+annotations. An empty-label count excluded urni and promoted boraci.
+Compare lexical coverage across cohorts before interpreting the filter.

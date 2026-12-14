@@ -1,0 +1,6336 @@
+{
+  "automatic_promotion": false,
+  "evidence_sha256": "d78fec0d113305d5a90c3f6db4d3fa28ba62862389d0c83883b19d14ed83a491",
+  "cohorts": {
+    "150": {
+      "baseline": {
+        "all": {
+          "per_level": {
+            "1": {
+              "support": 51,
+              "predicted": 44,
+              "correct": 36,
+              "precision": 0.8181818181818182,
+              "recall": 0.7058823529411765,
+              "severe": 3
+            },
+            "2": {
+              "support": 31,
+              "predicted": 40,
+              "correct": 21,
+              "precision": 0.525,
+              "recall": 0.6774193548387096,
+              "severe": 2
+            },
+            "3": {
+              "support": 25,
+              "predicted": 17,
+              "correct": 11,
+              "precision": 0.6470588235294118,
+              "recall": 0.44,
+              "severe": 1
+            },
+            "4": {
+              "support": 21,
+              "predicted": 49,
+              "correct": 19,
+              "precision": 0.3877551020408163,
+              "recall": 0.9047619047619048,
+              "severe": 2
+            },
+            "5": {
+              "support": 22,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 3
+            }
+          },
+          "n": 150,
+          "exact": 87,
+          "within_one": 139,
+          "severe": 11,
+          "excess_error_total": 14,
+          "mae": 0.5133333333333333,
+          "error_histogram": {
+            "0": 87,
+            "1": 52,
+            "2": 8,
+            "3": 3,
+            "4": 0
+          },
+          "confusion": [
+            [
+              36,
+              12,
+              3,
+              0,
+              0
+            ],
+            [
+              6,
+              21,
+              2,
+              2,
+              0
+            ],
+            [
+              1,
+              4,
+              11,
+              9,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              19,
+              0
+            ],
+            [
+              0,
+              2,
+              1,
+              19,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 44,
+            "2": 40,
+            "3": 17,
+            "4": 49,
+            "5": 0
+          }
+        },
+        "true1": {
+          "per_level": {
+            "1": {
+              "support": 51,
+              "predicted": 36,
+              "correct": 36,
+              "precision": 1.0,
+              "recall": 0.7058823529411765,
+              "severe": 3
+            },
+            "2": {
+              "support": 0,
+              "predicted": 12,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 3,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "5": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            }
+          },
+          "n": 51,
+          "exact": 36,
+          "within_one": 48,
+          "severe": 3,
+          "excess_error_total": 3,
+          "mae": 0.35294117647058826,
+          "error_histogram": {
+            "0": 36,
+            "1": 12,
+            "2": 3,
+            "3": 0,
+            "4": 0
+          },
+          "confusion": [
+            [
+              36,
+              12,
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 36,
+            "2": 12,
+            "3": 3,
+            "4": 0,
+            "5": 0
+          }
+        },
+        "true4": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 1,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 0,
+              "predicted": 1,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 21,
+              "predicted": 19,
+              "correct": 19,
+              "precision": 1.0,
+              "recall": 0.9047619047619048,
+              "severe": 2
+            },
+            "5": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            }
+          },
+          "n": 21,
+          "exact": 19,
+          "within_one": 19,
+          "severe": 2,
+          "excess_error_total": 3,
+          "mae": 0.23809523809523808,
+          "error_histogram": {
+            "0": 19,
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              19,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 19,
+            "5": 0
+          }
+        },
+        "true5": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 0,
+              "predicted": 2,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 1,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 0,
+              "predicted": 19,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "5": {
+              "support": 22,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 3
+            }
+          },
+          "n": 22,
+          "exact": 0,
+          "within_one": 19,
+          "severe": 3,
+          "excess_error_total": 5,
+          "mae": 1.2272727272727273,
+          "error_histogram": {
+            "0": 0,
+            "1": 19,
+            "2": 1,
+            "3": 2,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              1,
+              19,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 2,
+            "3": 1,
+            "4": 19,
+            "5": 0
+          }
+        },
+        "wordfreq_missing": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 2,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 2
+            },
+            "3": {
+              "support": 9,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 0
+            },
+            "4": {
+              "support": 19,
+              "predicted": 49,
+              "correct": 19,
+              "precision": 0.3877551020408163,
+              "recall": 1.0,
+              "severe": 0
+            },
+            "5": {
+              "support": 19,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 0
+            }
+          },
+          "n": 49,
+          "exact": 19,
+          "within_one": 47,
+          "severe": 2,
+          "excess_error_total": 2,
+          "mae": 0.6530612244897959,
+          "error_histogram": {
+            "0": 19,
+            "1": 28,
+            "2": 2,
+            "3": 0,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              9,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              19,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              19,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 49,
+            "5": 0
+          }
+        }
+      },
+      "d1_calibrated": {
+        "all": {
+          "per_level": {
+            "1": {
+              "support": 51,
+              "predicted": 7,
+              "correct": 3,
+              "precision": 0.42857142857142855,
+              "recall": 0.058823529411764705,
+              "severe": 16
+            },
+            "2": {
+              "support": 31,
+              "predicted": 73,
+              "correct": 18,
+              "precision": 0.2465753424657534,
+              "recall": 0.5806451612903226,
+              "severe": 1
+            },
+            "3": {
+              "support": 25,
+              "predicted": 52,
+              "correct": 5,
+              "precision": 0.09615384615384616,
+              "recall": 0.2,
+              "severe": 1
+            },
+            "4": {
+              "support": 21,
+              "predicted": 17,
+              "correct": 2,
+              "precision": 0.11764705882352941,
+              "recall": 0.09523809523809523,
+              "severe": 4
+            },
+            "5": {
+              "support": 22,
+              "predicted": 1,
+              "correct": 1,
+              "precision": 1.0,
+              "recall": 0.045454545454545456,
+              "severe": 12
+            }
+          },
+          "n": 150,
+          "exact": 29,
+          "within_one": 116,
+          "severe": 34,
+          "excess_error_total": 39,
+          "mae": 1.0666666666666667,
+          "error_histogram": {
+            "0": 29,
+            "1": 87,
+            "2": 29,
+            "3": 5,
+            "4": 0
+          },
+          "confusion": [
+            [
+              3,
+              32,
+              14,
+              2,
+              0
+            ],
+            [
+              3,
+              18,
+              9,
+              1,
+              0
+            ],
+            [
+              1,
+              16,
+              5,
+              3,
+              0
+            ],
+            [
+              0,
+              4,
+              15,
+              2,
+              0
+            ],
+            [
+              0,
+              3,
+              9,
+              9,
+              1
+            ]
+          ],
+          "predicted_counts": {
+            "1": 7,
+            "2": 73,
+            "3": 52,
+            "4": 17,
+            "5": 1
+          }
+        },
+        "true1": {
+          "per_level": {
+            "1": {
+              "support": 51,
+              "predicted": 3,
+              "correct": 3,
+              "precision": 1.0,
+              "recall": 0.058823529411764705,
+              "severe": 16
+            },
+            "2": {
+              "support": 0,
+              "predicted": 32,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 14,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 0,
+              "predicted": 2,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "5": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            }
+          },
+          "n": 51,
+          "exact": 3,
+          "within_one": 35,
+          "severe": 16,
+          "excess_error_total": 18,
+          "mae": 1.2941176470588236,
+          "error_histogram": {
+            "0": 3,
+            "1": 32,
+            "2": 14,
+            "3": 2,
+            "4": 0
+          },
+          "confusion": [
+            [
+              3,
+              32,
+              14,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 3,
+            "2": 32,
+            "3": 14,
+            "4": 2,
+            "5": 0
+          }
+        },
+        "true4": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 0,
+              "predicted": 4,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 15,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 21,
+              "predicted": 2,
+              "correct": 2,
+              "precision": 1.0,
+              "recall": 0.09523809523809523,
+              "severe": 4
+            },
+            "5": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            }
+          },
+          "n": 21,
+          "exact": 2,
+          "within_one": 17,
+          "severe": 4,
+          "excess_error_total": 4,
+          "mae": 1.0952380952380953,
+          "error_histogram": {
+            "0": 2,
+            "1": 15,
+            "2": 4,
+            "3": 0,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              15,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 4,
+            "3": 15,
+            "4": 2,
+            "5": 0
+          }
+        },
+        "true5": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 0,
+              "predicted": 3,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 9,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 0,
+              "predicted": 9,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "5": {
+              "support": 22,
+              "predicted": 1,
+              "correct": 1,
+              "precision": 1.0,
+              "recall": 0.045454545454545456,
+              "severe": 12
+            }
+          },
+          "n": 22,
+          "exact": 1,
+          "within_one": 10,
+          "severe": 12,
+          "excess_error_total": 15,
+          "mae": 1.6363636363636365,
+          "error_histogram": {
+            "0": 1,
+            "1": 9,
+            "2": 9,
+            "3": 3,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              9,
+              9,
+              1
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 3,
+            "3": 9,
+            "4": 9,
+            "5": 1
+          }
+        },
+        "wordfreq_missing": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 2,
+              "predicted": 10,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "severe": 0
+            },
+            "3": {
+              "support": 9,
+              "predicted": 26,
+              "correct": 2,
+              "precision": 0.07692307692307693,
+              "recall": 0.2222222222222222,
+              "severe": 0
+            },
+            "4": {
+              "support": 19,
+              "predicted": 12,
+              "correct": 1,
+              "precision": 0.08333333333333333,
+              "recall": 0.05263157894736842,
+              "severe": 4
+            },
+            "5": {
+              "support": 19,
+              "predicted": 1,
+              "correct": 1,
+              "precision": 1.0,
+              "recall": 0.05263157894736842,
+              "severe": 9
+            }
+          },
+          "n": 49,
+          "exact": 4,
+          "within_one": 36,
+          "severe": 13,
+          "excess_error_total": 14,
+          "mae": 1.2040816326530612,
+          "error_histogram": {
+            "0": 4,
+            "1": 32,
+            "2": 12,
+            "3": 1,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              2,
+              2,
+              0
+            ],
+            [
+              0,
+              4,
+              14,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              8,
+              9,
+              1
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 10,
+            "3": 26,
+            "4": 12,
+            "5": 1
+          }
+        }
+      },
+      "disagreement": {
+        "all": {
+          "per_level": {
+            "1": {
+              "support": 51,
+              "predicted": 29,
+              "correct": 23,
+              "precision": 0.7931034482758621,
+              "recall": 0.45098039215686275,
+              "severe": 3
+            },
+            "2": {
+              "support": 31,
+              "predicted": 55,
+              "correct": 22,
+              "precision": 0.4,
+              "recall": 0.7096774193548387,
+              "severe": 2
+            },
+            "3": {
+              "support": 25,
+              "predicted": 27,
+              "correct": 16,
+              "precision": 0.5925925925925926,
+              "recall": 0.64,
+              "severe": 1
+            },
+            "4": {
+              "support": 21,
+              "predicted": 39,
+              "correct": 15,
+              "precision": 0.38461538461538464,
+              "recall": 0.7142857142857143,
+              "severe": 2
+            },
+            "5": {
+              "support": 22,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 4
+            }
+          },
+          "n": 150,
+          "exact": 76,
+          "within_one": 138,
+          "severe": 12,
+          "excess_error_total": 14,
+          "mae": 0.5866666666666667,
+          "error_histogram": {
+            "0": 76,
+            "1": 62,
+            "2": 10,
+            "3": 2,
+            "4": 0
+          },
+          "confusion": [
+            [
+              23,
+              25,
+              3,
+              0,
+              0
+            ],
+            [
+              5,
+              22,
+              2,
+              2,
+              0
+            ],
+            [
+              1,
+              4,
+              16,
+              4,
+              0
+            ],
+            [
+              0,
+              2,
+              4,
+              15,
+              0
+            ],
+            [
+              0,
+              2,
+              2,
+              18,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 29,
+            "2": 55,
+            "3": 27,
+            "4": 39,
+            "5": 0
+          }
+        },
+        "true1": {
+          "per_level": {
+            "1": {
+              "support": 51,
+              "predicted": 23,
+              "correct": 23,
+              "precision": 1.0,
+              "recall": 0.45098039215686275,
+              "severe": 3
+            },
+            "2": {
+              "support": 0,
+              "predicted": 25,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 3,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "5": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            }
+          },
+          "n": 51,
+          "exact": 23,
+          "within_one": 48,
+          "severe": 3,
+          "excess_error_total": 3,
+          "mae": 0.6078431372549019,
+          "error_histogram": {
+            "0": 23,
+            "1": 25,
+            "2": 3,
+            "3": 0,
+            "4": 0
+          },
+          "confusion": [
+            [
+              23,
+              25,
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 23,
+            "2": 25,
+            "3": 3,
+            "4": 0,
+            "5": 0
+          }
+        },
+        "true4": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 0,
+              "predicted": 2,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 4,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 21,
+              "predicted": 15,
+              "correct": 15,
+              "precision": 1.0,
+              "recall": 0.7142857142857143,
+              "severe": 2
+            },
+            "5": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            }
+          },
+          "n": 21,
+          "exact": 15,
+          "within_one": 19,
+          "severe": 2,
+          "excess_error_total": 2,
+          "mae": 0.38095238095238093,
+          "error_histogram": {
+            "0": 15,
+            "1": 4,
+            "2": 2,
+            "3": 0,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              4,
+              15,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 2,
+            "3": 4,
+            "4": 15,
+            "5": 0
+          }
+        },
+        "true5": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 0,
+              "predicted": 2,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 2,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 0,
+              "predicted": 18,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "5": {
+              "support": 22,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 4
+            }
+          },
+          "n": 22,
+          "exact": 0,
+          "within_one": 18,
+          "severe": 4,
+          "excess_error_total": 6,
+          "mae": 1.2727272727272727,
+          "error_histogram": {
+            "0": 0,
+            "1": 18,
+            "2": 2,
+            "3": 2,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              2,
+              18,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 2,
+            "3": 2,
+            "4": 18,
+            "5": 0
+          }
+        },
+        "wordfreq_missing": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 2,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 2
+            },
+            "3": {
+              "support": 9,
+              "predicted": 10,
+              "correct": 5,
+              "precision": 0.5,
+              "recall": 0.5555555555555556,
+              "severe": 0
+            },
+            "4": {
+              "support": 19,
+              "predicted": 39,
+              "correct": 15,
+              "precision": 0.38461538461538464,
+              "recall": 0.7894736842105263,
+              "severe": 0
+            },
+            "5": {
+              "support": 19,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 1
+            }
+          },
+          "n": 49,
+          "exact": 20,
+          "within_one": 46,
+          "severe": 3,
+          "excess_error_total": 3,
+          "mae": 0.6530612244897959,
+          "error_histogram": {
+            "0": 20,
+            "1": 26,
+            "2": 3,
+            "3": 0,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              4,
+              15,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              18,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 10,
+            "4": 39,
+            "5": 0
+          }
+        }
+      },
+      "distribution": {
+        "all": {
+          "per_level": {
+            "1": {
+              "support": 51,
+              "predicted": 42,
+              "correct": 35,
+              "precision": 0.8333333333333334,
+              "recall": 0.6862745098039216,
+              "severe": 3
+            },
+            "2": {
+              "support": 31,
+              "predicted": 42,
+              "correct": 21,
+              "precision": 0.5,
+              "recall": 0.6774193548387096,
+              "severe": 2
+            },
+            "3": {
+              "support": 25,
+              "predicted": 27,
+              "correct": 16,
+              "precision": 0.5925925925925926,
+              "recall": 0.64,
+              "severe": 1
+            },
+            "4": {
+              "support": 21,
+              "predicted": 39,
+              "correct": 15,
+              "precision": 0.38461538461538464,
+              "recall": 0.7142857142857143,
+              "severe": 2
+            },
+            "5": {
+              "support": 22,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 4
+            }
+          },
+          "n": 150,
+          "exact": 87,
+          "within_one": 138,
+          "severe": 12,
+          "excess_error_total": 14,
+          "mae": 0.5133333333333333,
+          "error_histogram": {
+            "0": 87,
+            "1": 51,
+            "2": 10,
+            "3": 2,
+            "4": 0
+          },
+          "confusion": [
+            [
+              35,
+              13,
+              3,
+              0,
+              0
+            ],
+            [
+              6,
+              21,
+              2,
+              2,
+              0
+            ],
+            [
+              1,
+              4,
+              16,
+              4,
+              0
+            ],
+            [
+              0,
+              2,
+              4,
+              15,
+              0
+            ],
+            [
+              0,
+              2,
+              2,
+              18,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 42,
+            "2": 42,
+            "3": 27,
+            "4": 39,
+            "5": 0
+          }
+        },
+        "true1": {
+          "per_level": {
+            "1": {
+              "support": 51,
+              "predicted": 35,
+              "correct": 35,
+              "precision": 1.0,
+              "recall": 0.6862745098039216,
+              "severe": 3
+            },
+            "2": {
+              "support": 0,
+              "predicted": 13,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 3,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "5": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            }
+          },
+          "n": 51,
+          "exact": 35,
+          "within_one": 48,
+          "severe": 3,
+          "excess_error_total": 3,
+          "mae": 0.37254901960784315,
+          "error_histogram": {
+            "0": 35,
+            "1": 13,
+            "2": 3,
+            "3": 0,
+            "4": 0
+          },
+          "confusion": [
+            [
+              35,
+              13,
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 35,
+            "2": 13,
+            "3": 3,
+            "4": 0,
+            "5": 0
+          }
+        },
+        "true4": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 0,
+              "predicted": 2,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 4,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 21,
+              "predicted": 15,
+              "correct": 15,
+              "precision": 1.0,
+              "recall": 0.7142857142857143,
+              "severe": 2
+            },
+            "5": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            }
+          },
+          "n": 21,
+          "exact": 15,
+          "within_one": 19,
+          "severe": 2,
+          "excess_error_total": 2,
+          "mae": 0.38095238095238093,
+          "error_histogram": {
+            "0": 15,
+            "1": 4,
+            "2": 2,
+            "3": 0,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              4,
+              15,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 2,
+            "3": 4,
+            "4": 15,
+            "5": 0
+          }
+        },
+        "true5": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 0,
+              "predicted": 2,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 2,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 0,
+              "predicted": 18,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "5": {
+              "support": 22,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 4
+            }
+          },
+          "n": 22,
+          "exact": 0,
+          "within_one": 18,
+          "severe": 4,
+          "excess_error_total": 6,
+          "mae": 1.2727272727272727,
+          "error_histogram": {
+            "0": 0,
+            "1": 18,
+            "2": 2,
+            "3": 2,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              2,
+              18,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 2,
+            "3": 2,
+            "4": 18,
+            "5": 0
+          }
+        },
+        "wordfreq_missing": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 2,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 2
+            },
+            "3": {
+              "support": 9,
+              "predicted": 10,
+              "correct": 5,
+              "precision": 0.5,
+              "recall": 0.5555555555555556,
+              "severe": 0
+            },
+            "4": {
+              "support": 19,
+              "predicted": 39,
+              "correct": 15,
+              "precision": 0.38461538461538464,
+              "recall": 0.7894736842105263,
+              "severe": 0
+            },
+            "5": {
+              "support": 19,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 1
+            }
+          },
+          "n": 49,
+          "exact": 20,
+          "within_one": 46,
+          "severe": 3,
+          "excess_error_total": 3,
+          "mae": 0.6530612244897959,
+          "error_histogram": {
+            "0": 20,
+            "1": 26,
+            "2": 3,
+            "3": 0,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              4,
+              15,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              18,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 10,
+            "4": 39,
+            "5": 0
+          }
+        }
+      },
+      "lexical": {
+        "all": {
+          "per_level": {
+            "1": {
+              "support": 51,
+              "predicted": 44,
+              "correct": 36,
+              "precision": 0.8181818181818182,
+              "recall": 0.7058823529411765,
+              "severe": 1
+            },
+            "2": {
+              "support": 31,
+              "predicted": 49,
+              "correct": 23,
+              "precision": 0.46938775510204084,
+              "recall": 0.7419354838709677,
+              "severe": 1
+            },
+            "3": {
+              "support": 25,
+              "predicted": 29,
+              "correct": 11,
+              "precision": 0.3793103448275862,
+              "recall": 0.44,
+              "severe": 1
+            },
+            "4": {
+              "support": 21,
+              "predicted": 28,
+              "correct": 10,
+              "precision": 0.35714285714285715,
+              "recall": 0.47619047619047616,
+              "severe": 2
+            },
+            "5": {
+              "support": 22,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 9
+            }
+          },
+          "n": 150,
+          "exact": 80,
+          "within_one": 136,
+          "severe": 14,
+          "excess_error_total": 17,
+          "mae": 0.58,
+          "error_histogram": {
+            "0": 80,
+            "1": 56,
+            "2": 11,
+            "3": 3,
+            "4": 0
+          },
+          "confusion": [
+            [
+              36,
+              14,
+              1,
+              0,
+              0
+            ],
+            [
+              6,
+              23,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              9,
+              11,
+              4,
+              0
+            ],
+            [
+              1,
+              1,
+              9,
+              10,
+              0
+            ],
+            [
+              0,
+              2,
+              7,
+              13,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 44,
+            "2": 49,
+            "3": 29,
+            "4": 28,
+            "5": 0
+          }
+        },
+        "true1": {
+          "per_level": {
+            "1": {
+              "support": 51,
+              "predicted": 36,
+              "correct": 36,
+              "precision": 1.0,
+              "recall": 0.7058823529411765,
+              "severe": 1
+            },
+            "2": {
+              "support": 0,
+              "predicted": 14,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 1,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "5": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            }
+          },
+          "n": 51,
+          "exact": 36,
+          "within_one": 50,
+          "severe": 1,
+          "excess_error_total": 1,
+          "mae": 0.3137254901960784,
+          "error_histogram": {
+            "0": 36,
+            "1": 14,
+            "2": 1,
+            "3": 0,
+            "4": 0
+          },
+          "confusion": [
+            [
+              36,
+              14,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 36,
+            "2": 14,
+            "3": 1,
+            "4": 0,
+            "5": 0
+          }
+        },
+        "true4": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 1,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 0,
+              "predicted": 1,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 9,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 21,
+              "predicted": 10,
+              "correct": 10,
+              "precision": 1.0,
+              "recall": 0.47619047619047616,
+              "severe": 2
+            },
+            "5": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            }
+          },
+          "n": 21,
+          "exact": 10,
+          "within_one": 19,
+          "severe": 2,
+          "excess_error_total": 3,
+          "mae": 0.6666666666666666,
+          "error_histogram": {
+            "0": 10,
+            "1": 9,
+            "2": 1,
+            "3": 1,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              9,
+              10,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 1,
+            "2": 1,
+            "3": 9,
+            "4": 10,
+            "5": 0
+          }
+        },
+        "true5": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 0,
+              "predicted": 2,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 7,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 0,
+              "predicted": 13,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "5": {
+              "support": 22,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 9
+            }
+          },
+          "n": 22,
+          "exact": 0,
+          "within_one": 13,
+          "severe": 9,
+          "excess_error_total": 11,
+          "mae": 1.5,
+          "error_histogram": {
+            "0": 0,
+            "1": 13,
+            "2": 7,
+            "3": 2,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              7,
+              13,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 2,
+            "3": 7,
+            "4": 13,
+            "5": 0
+          }
+        },
+        "wordfreq_missing": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 2,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 1
+            },
+            "3": {
+              "support": 9,
+              "predicted": 21,
+              "correct": 5,
+              "precision": 0.23809523809523808,
+              "recall": 0.5555555555555556,
+              "severe": 0
+            },
+            "4": {
+              "support": 19,
+              "predicted": 28,
+              "correct": 10,
+              "precision": 0.35714285714285715,
+              "recall": 0.5263157894736842,
+              "severe": 0
+            },
+            "5": {
+              "support": 19,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 6
+            }
+          },
+          "n": 49,
+          "exact": 15,
+          "within_one": 42,
+          "severe": 7,
+          "excess_error_total": 7,
+          "mae": 0.8367346938775511,
+          "error_histogram": {
+            "0": 15,
+            "1": 27,
+            "2": 7,
+            "3": 0,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              9,
+              10,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              13,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 21,
+            "4": 28,
+            "5": 0
+          }
+        }
+      },
+      "selective": {
+        "all": {
+          "per_level": {
+            "1": {
+              "support": 51,
+              "predicted": 44,
+              "correct": 36,
+              "precision": 0.8181818181818182,
+              "recall": 0.7058823529411765,
+              "severe": 3
+            },
+            "2": {
+              "support": 31,
+              "predicted": 40,
+              "correct": 21,
+              "precision": 0.525,
+              "recall": 0.6774193548387096,
+              "severe": 2
+            },
+            "3": {
+              "support": 25,
+              "predicted": 23,
+              "correct": 14,
+              "precision": 0.6086956521739131,
+              "recall": 0.56,
+              "severe": 1
+            },
+            "4": {
+              "support": 21,
+              "predicted": 43,
+              "correct": 17,
+              "precision": 0.3953488372093023,
+              "recall": 0.8095238095238095,
+              "severe": 2
+            },
+            "5": {
+              "support": 22,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 4
+            }
+          },
+          "n": 150,
+          "exact": 88,
+          "within_one": 138,
+          "severe": 12,
+          "excess_error_total": 15,
+          "mae": 0.5133333333333333,
+          "error_histogram": {
+            "0": 88,
+            "1": 50,
+            "2": 9,
+            "3": 3,
+            "4": 0
+          },
+          "confusion": [
+            [
+              36,
+              12,
+              3,
+              0,
+              0
+            ],
+            [
+              6,
+              21,
+              2,
+              2,
+              0
+            ],
+            [
+              1,
+              4,
+              14,
+              6,
+              0
+            ],
+            [
+              1,
+              1,
+              2,
+              17,
+              0
+            ],
+            [
+              0,
+              2,
+              2,
+              18,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 44,
+            "2": 40,
+            "3": 23,
+            "4": 43,
+            "5": 0
+          }
+        },
+        "true1": {
+          "per_level": {
+            "1": {
+              "support": 51,
+              "predicted": 36,
+              "correct": 36,
+              "precision": 1.0,
+              "recall": 0.7058823529411765,
+              "severe": 3
+            },
+            "2": {
+              "support": 0,
+              "predicted": 12,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 3,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "5": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            }
+          },
+          "n": 51,
+          "exact": 36,
+          "within_one": 48,
+          "severe": 3,
+          "excess_error_total": 3,
+          "mae": 0.35294117647058826,
+          "error_histogram": {
+            "0": 36,
+            "1": 12,
+            "2": 3,
+            "3": 0,
+            "4": 0
+          },
+          "confusion": [
+            [
+              36,
+              12,
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 36,
+            "2": 12,
+            "3": 3,
+            "4": 0,
+            "5": 0
+          }
+        },
+        "true4": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 1,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 0,
+              "predicted": 1,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 2,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 21,
+              "predicted": 17,
+              "correct": 17,
+              "precision": 1.0,
+              "recall": 0.8095238095238095,
+              "severe": 2
+            },
+            "5": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            }
+          },
+          "n": 21,
+          "exact": 17,
+          "within_one": 19,
+          "severe": 2,
+          "excess_error_total": 3,
+          "mae": 0.3333333333333333,
+          "error_histogram": {
+            "0": 17,
+            "1": 2,
+            "2": 1,
+            "3": 1,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              2,
+              17,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 1,
+            "2": 1,
+            "3": 2,
+            "4": 17,
+            "5": 0
+          }
+        },
+        "true5": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 0,
+              "predicted": 2,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 2,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 0,
+              "predicted": 18,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "5": {
+              "support": 22,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 4
+            }
+          },
+          "n": 22,
+          "exact": 0,
+          "within_one": 18,
+          "severe": 4,
+          "excess_error_total": 6,
+          "mae": 1.2727272727272727,
+          "error_histogram": {
+            "0": 0,
+            "1": 18,
+            "2": 2,
+            "3": 2,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              2,
+              18,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 2,
+            "3": 2,
+            "4": 18,
+            "5": 0
+          }
+        },
+        "wordfreq_missing": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 2,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 2
+            },
+            "3": {
+              "support": 9,
+              "predicted": 6,
+              "correct": 3,
+              "precision": 0.5,
+              "recall": 0.3333333333333333,
+              "severe": 0
+            },
+            "4": {
+              "support": 19,
+              "predicted": 43,
+              "correct": 17,
+              "precision": 0.3953488372093023,
+              "recall": 0.8947368421052632,
+              "severe": 0
+            },
+            "5": {
+              "support": 19,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 1
+            }
+          },
+          "n": 49,
+          "exact": 20,
+          "within_one": 46,
+          "severe": 3,
+          "excess_error_total": 3,
+          "mae": 0.6530612244897959,
+          "error_histogram": {
+            "0": 20,
+            "1": 26,
+            "2": 3,
+            "3": 0,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              3,
+              6,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              17,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              18,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 6,
+            "4": 43,
+            "5": 0
+          }
+        }
+      }
+    },
+    "50": {
+      "baseline": {
+        "all": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 15,
+              "predicted": 1,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "severe": 12
+            },
+            "3": {
+              "support": 20,
+              "predicted": 4,
+              "correct": 1,
+              "precision": 0.25,
+              "recall": 0.05,
+              "severe": 0
+            },
+            "4": {
+              "support": 9,
+              "predicted": 45,
+              "correct": 9,
+              "precision": 0.2,
+              "recall": 1.0,
+              "severe": 0
+            },
+            "5": {
+              "support": 6,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 1
+            }
+          },
+          "n": 50,
+          "exact": 10,
+          "within_one": 37,
+          "severe": 13,
+          "excess_error_total": 14,
+          "mae": 1.08,
+          "error_histogram": {
+            "0": 10,
+            "1": 27,
+            "2": 12,
+            "3": 1,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              3,
+              12,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              19,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              9,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              5,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 1,
+            "3": 4,
+            "4": 45,
+            "5": 0
+          }
+        },
+        "true1": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "5": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            }
+          },
+          "n": 0,
+          "exact": 0,
+          "within_one": 0,
+          "severe": 0,
+          "excess_error_total": 0,
+          "mae": null,
+          "error_histogram": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          }
+        },
+        "true4": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 9,
+              "predicted": 9,
+              "correct": 9,
+              "precision": 1.0,
+              "recall": 1.0,
+              "severe": 0
+            },
+            "5": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            }
+          },
+          "n": 9,
+          "exact": 9,
+          "within_one": 9,
+          "severe": 0,
+          "excess_error_total": 0,
+          "mae": 0.0,
+          "error_histogram": {
+            "0": 9,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              9,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 9,
+            "5": 0
+          }
+        },
+        "true5": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 0,
+              "predicted": 1,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 0,
+              "predicted": 5,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "5": {
+              "support": 6,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 1
+            }
+          },
+          "n": 6,
+          "exact": 0,
+          "within_one": 5,
+          "severe": 1,
+          "excess_error_total": 2,
+          "mae": 1.3333333333333333,
+          "error_histogram": {
+            "0": 0,
+            "1": 5,
+            "2": 0,
+            "3": 1,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              5,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 5,
+            "5": 0
+          }
+        },
+        "wordfreq_missing": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 12,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 12
+            },
+            "3": {
+              "support": 19,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 0
+            },
+            "4": {
+              "support": 9,
+              "predicted": 45,
+              "correct": 9,
+              "precision": 0.2,
+              "recall": 1.0,
+              "severe": 0
+            },
+            "5": {
+              "support": 5,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 0
+            }
+          },
+          "n": 45,
+          "exact": 9,
+          "within_one": 33,
+          "severe": 12,
+          "excess_error_total": 12,
+          "mae": 1.0666666666666667,
+          "error_histogram": {
+            "0": 9,
+            "1": 24,
+            "2": 12,
+            "3": 0,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              19,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              9,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              5,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 45,
+            "5": 0
+          }
+        }
+      },
+      "d1_calibrated": {
+        "all": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 15,
+              "predicted": 8,
+              "correct": 3,
+              "precision": 0.375,
+              "recall": 0.2,
+              "severe": 3
+            },
+            "3": {
+              "support": 20,
+              "predicted": 26,
+              "correct": 9,
+              "precision": 0.34615384615384615,
+              "recall": 0.45,
+              "severe": 0
+            },
+            "4": {
+              "support": 9,
+              "predicted": 15,
+              "correct": 1,
+              "precision": 0.06666666666666667,
+              "recall": 0.1111111111111111,
+              "severe": 0
+            },
+            "5": {
+              "support": 6,
+              "predicted": 1,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "severe": 2
+            }
+          },
+          "n": 50,
+          "exact": 13,
+          "within_one": 45,
+          "severe": 5,
+          "excess_error_total": 6,
+          "mae": 0.86,
+          "error_histogram": {
+            "0": 13,
+            "1": 32,
+            "2": 4,
+            "3": 1,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              9,
+              3,
+              0
+            ],
+            [
+              0,
+              4,
+              9,
+              7,
+              0
+            ],
+            [
+              0,
+              0,
+              7,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              4,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 8,
+            "3": 26,
+            "4": 15,
+            "5": 1
+          }
+        },
+        "true1": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "5": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            }
+          },
+          "n": 0,
+          "exact": 0,
+          "within_one": 0,
+          "severe": 0,
+          "excess_error_total": 0,
+          "mae": null,
+          "error_histogram": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          }
+        },
+        "true4": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 7,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 9,
+              "predicted": 1,
+              "correct": 1,
+              "precision": 1.0,
+              "recall": 0.1111111111111111,
+              "severe": 0
+            },
+            "5": {
+              "support": 0,
+              "predicted": 1,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            }
+          },
+          "n": 9,
+          "exact": 1,
+          "within_one": 9,
+          "severe": 0,
+          "excess_error_total": 0,
+          "mae": 0.8888888888888888,
+          "error_histogram": {
+            "0": 1,
+            "1": 8,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              7,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 7,
+            "4": 1,
+            "5": 1
+          }
+        },
+        "true5": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 0,
+              "predicted": 1,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 1,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 0,
+              "predicted": 4,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "5": {
+              "support": 6,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 2
+            }
+          },
+          "n": 6,
+          "exact": 0,
+          "within_one": 4,
+          "severe": 2,
+          "excess_error_total": 3,
+          "mae": 1.5,
+          "error_histogram": {
+            "0": 0,
+            "1": 4,
+            "2": 1,
+            "3": 1,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              4,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 4,
+            "5": 0
+          }
+        },
+        "wordfreq_missing": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 12,
+              "predicted": 7,
+              "correct": 3,
+              "precision": 0.42857142857142855,
+              "recall": 0.25,
+              "severe": 3
+            },
+            "3": {
+              "support": 19,
+              "predicted": 22,
+              "correct": 8,
+              "precision": 0.36363636363636365,
+              "recall": 0.42105263157894735,
+              "severe": 0
+            },
+            "4": {
+              "support": 9,
+              "predicted": 15,
+              "correct": 1,
+              "precision": 0.06666666666666667,
+              "recall": 0.1111111111111111,
+              "severe": 0
+            },
+            "5": {
+              "support": 5,
+              "predicted": 1,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "severe": 1
+            }
+          },
+          "n": 45,
+          "exact": 12,
+          "within_one": 41,
+          "severe": 4,
+          "excess_error_total": 4,
+          "mae": 0.8222222222222222,
+          "error_histogram": {
+            "0": 12,
+            "1": 29,
+            "2": 4,
+            "3": 0,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              6,
+              3,
+              0
+            ],
+            [
+              0,
+              4,
+              8,
+              7,
+              0
+            ],
+            [
+              0,
+              0,
+              7,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              4,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 7,
+            "3": 22,
+            "4": 15,
+            "5": 1
+          }
+        }
+      },
+      "disagreement": {
+        "all": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 15,
+              "predicted": 1,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "severe": 9
+            },
+            "3": {
+              "support": 20,
+              "predicted": 11,
+              "correct": 5,
+              "precision": 0.45454545454545453,
+              "recall": 0.25,
+              "severe": 0
+            },
+            "4": {
+              "support": 9,
+              "predicted": 38,
+              "correct": 9,
+              "precision": 0.23684210526315788,
+              "recall": 1.0,
+              "severe": 0
+            },
+            "5": {
+              "support": 6,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 1
+            }
+          },
+          "n": 50,
+          "exact": 14,
+          "within_one": 40,
+          "severe": 10,
+          "excess_error_total": 11,
+          "mae": 0.94,
+          "error_histogram": {
+            "0": 14,
+            "1": 26,
+            "2": 9,
+            "3": 1,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              9,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              15,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              9,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              5,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 1,
+            "3": 11,
+            "4": 38,
+            "5": 0
+          }
+        },
+        "true1": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "5": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            }
+          },
+          "n": 0,
+          "exact": 0,
+          "within_one": 0,
+          "severe": 0,
+          "excess_error_total": 0,
+          "mae": null,
+          "error_histogram": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          }
+        },
+        "true4": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 9,
+              "predicted": 9,
+              "correct": 9,
+              "precision": 1.0,
+              "recall": 1.0,
+              "severe": 0
+            },
+            "5": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            }
+          },
+          "n": 9,
+          "exact": 9,
+          "within_one": 9,
+          "severe": 0,
+          "excess_error_total": 0,
+          "mae": 0.0,
+          "error_histogram": {
+            "0": 9,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              9,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 9,
+            "5": 0
+          }
+        },
+        "true5": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 0,
+              "predicted": 1,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 0,
+              "predicted": 5,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "5": {
+              "support": 6,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 1
+            }
+          },
+          "n": 6,
+          "exact": 0,
+          "within_one": 5,
+          "severe": 1,
+          "excess_error_total": 2,
+          "mae": 1.3333333333333333,
+          "error_histogram": {
+            "0": 0,
+            "1": 5,
+            "2": 0,
+            "3": 1,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              5,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 5,
+            "5": 0
+          }
+        },
+        "wordfreq_missing": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 12,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 9
+            },
+            "3": {
+              "support": 19,
+              "predicted": 7,
+              "correct": 4,
+              "precision": 0.5714285714285714,
+              "recall": 0.21052631578947367,
+              "severe": 0
+            },
+            "4": {
+              "support": 9,
+              "predicted": 38,
+              "correct": 9,
+              "precision": 0.23684210526315788,
+              "recall": 1.0,
+              "severe": 0
+            },
+            "5": {
+              "support": 5,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 0
+            }
+          },
+          "n": 45,
+          "exact": 13,
+          "within_one": 36,
+          "severe": 9,
+          "excess_error_total": 9,
+          "mae": 0.9111111111111111,
+          "error_histogram": {
+            "0": 13,
+            "1": 23,
+            "2": 9,
+            "3": 0,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              3,
+              9,
+              0
+            ],
+            [
+              0,
+              0,
+              4,
+              15,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              9,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              5,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 7,
+            "4": 38,
+            "5": 0
+          }
+        }
+      },
+      "distribution": {
+        "all": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 15,
+              "predicted": 1,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "severe": 9
+            },
+            "3": {
+              "support": 20,
+              "predicted": 11,
+              "correct": 5,
+              "precision": 0.45454545454545453,
+              "recall": 0.25,
+              "severe": 0
+            },
+            "4": {
+              "support": 9,
+              "predicted": 38,
+              "correct": 9,
+              "precision": 0.23684210526315788,
+              "recall": 1.0,
+              "severe": 0
+            },
+            "5": {
+              "support": 6,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 1
+            }
+          },
+          "n": 50,
+          "exact": 14,
+          "within_one": 40,
+          "severe": 10,
+          "excess_error_total": 11,
+          "mae": 0.94,
+          "error_histogram": {
+            "0": 14,
+            "1": 26,
+            "2": 9,
+            "3": 1,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              9,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              15,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              9,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              5,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 1,
+            "3": 11,
+            "4": 38,
+            "5": 0
+          }
+        },
+        "true1": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "5": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            }
+          },
+          "n": 0,
+          "exact": 0,
+          "within_one": 0,
+          "severe": 0,
+          "excess_error_total": 0,
+          "mae": null,
+          "error_histogram": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          }
+        },
+        "true4": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 9,
+              "predicted": 9,
+              "correct": 9,
+              "precision": 1.0,
+              "recall": 1.0,
+              "severe": 0
+            },
+            "5": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            }
+          },
+          "n": 9,
+          "exact": 9,
+          "within_one": 9,
+          "severe": 0,
+          "excess_error_total": 0,
+          "mae": 0.0,
+          "error_histogram": {
+            "0": 9,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              9,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 9,
+            "5": 0
+          }
+        },
+        "true5": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 0,
+              "predicted": 1,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 0,
+              "predicted": 5,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "5": {
+              "support": 6,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 1
+            }
+          },
+          "n": 6,
+          "exact": 0,
+          "within_one": 5,
+          "severe": 1,
+          "excess_error_total": 2,
+          "mae": 1.3333333333333333,
+          "error_histogram": {
+            "0": 0,
+            "1": 5,
+            "2": 0,
+            "3": 1,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              5,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 5,
+            "5": 0
+          }
+        },
+        "wordfreq_missing": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 12,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 9
+            },
+            "3": {
+              "support": 19,
+              "predicted": 7,
+              "correct": 4,
+              "precision": 0.5714285714285714,
+              "recall": 0.21052631578947367,
+              "severe": 0
+            },
+            "4": {
+              "support": 9,
+              "predicted": 38,
+              "correct": 9,
+              "precision": 0.23684210526315788,
+              "recall": 1.0,
+              "severe": 0
+            },
+            "5": {
+              "support": 5,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 0
+            }
+          },
+          "n": 45,
+          "exact": 13,
+          "within_one": 36,
+          "severe": 9,
+          "excess_error_total": 9,
+          "mae": 0.9111111111111111,
+          "error_histogram": {
+            "0": 13,
+            "1": 23,
+            "2": 9,
+            "3": 0,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              3,
+              9,
+              0
+            ],
+            [
+              0,
+              0,
+              4,
+              15,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              9,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              5,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 7,
+            "4": 38,
+            "5": 0
+          }
+        }
+      },
+      "lexical": {
+        "all": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 15,
+              "predicted": 1,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "severe": 10
+            },
+            "3": {
+              "support": 20,
+              "predicted": 8,
+              "correct": 2,
+              "precision": 0.25,
+              "recall": 0.1,
+              "severe": 0
+            },
+            "4": {
+              "support": 9,
+              "predicted": 41,
+              "correct": 8,
+              "precision": 0.1951219512195122,
+              "recall": 0.8888888888888888,
+              "severe": 0
+            },
+            "5": {
+              "support": 6,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 1
+            }
+          },
+          "n": 50,
+          "exact": 10,
+          "within_one": 39,
+          "severe": 11,
+          "excess_error_total": 12,
+          "mae": 1.04,
+          "error_histogram": {
+            "0": 10,
+            "1": 29,
+            "2": 10,
+            "3": 1,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              10,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              18,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              8,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              5,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 1,
+            "3": 8,
+            "4": 41,
+            "5": 0
+          }
+        },
+        "true1": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "5": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            }
+          },
+          "n": 0,
+          "exact": 0,
+          "within_one": 0,
+          "severe": 0,
+          "excess_error_total": 0,
+          "mae": null,
+          "error_histogram": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          }
+        },
+        "true4": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 1,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 9,
+              "predicted": 8,
+              "correct": 8,
+              "precision": 1.0,
+              "recall": 0.8888888888888888,
+              "severe": 0
+            },
+            "5": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            }
+          },
+          "n": 9,
+          "exact": 8,
+          "within_one": 9,
+          "severe": 0,
+          "excess_error_total": 0,
+          "mae": 0.1111111111111111,
+          "error_histogram": {
+            "0": 8,
+            "1": 1,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              8,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 8,
+            "5": 0
+          }
+        },
+        "true5": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 0,
+              "predicted": 1,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 0,
+              "predicted": 5,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "5": {
+              "support": 6,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 1
+            }
+          },
+          "n": 6,
+          "exact": 0,
+          "within_one": 5,
+          "severe": 1,
+          "excess_error_total": 2,
+          "mae": 1.3333333333333333,
+          "error_histogram": {
+            "0": 0,
+            "1": 5,
+            "2": 0,
+            "3": 1,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              5,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 5,
+            "5": 0
+          }
+        },
+        "wordfreq_missing": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 12,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 10
+            },
+            "3": {
+              "support": 19,
+              "predicted": 4,
+              "correct": 1,
+              "precision": 0.25,
+              "recall": 0.05263157894736842,
+              "severe": 0
+            },
+            "4": {
+              "support": 9,
+              "predicted": 41,
+              "correct": 8,
+              "precision": 0.1951219512195122,
+              "recall": 0.8888888888888888,
+              "severe": 0
+            },
+            "5": {
+              "support": 5,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 0
+            }
+          },
+          "n": 45,
+          "exact": 9,
+          "within_one": 35,
+          "severe": 10,
+          "excess_error_total": 10,
+          "mae": 1.0222222222222221,
+          "error_histogram": {
+            "0": 9,
+            "1": 26,
+            "2": 10,
+            "3": 0,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              10,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              18,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              8,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              5,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 4,
+            "4": 41,
+            "5": 0
+          }
+        }
+      },
+      "selective": {
+        "all": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 15,
+              "predicted": 1,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "severe": 11
+            },
+            "3": {
+              "support": 20,
+              "predicted": 6,
+              "correct": 2,
+              "precision": 0.3333333333333333,
+              "recall": 0.1,
+              "severe": 0
+            },
+            "4": {
+              "support": 9,
+              "predicted": 43,
+              "correct": 9,
+              "precision": 0.20930232558139536,
+              "recall": 1.0,
+              "severe": 0
+            },
+            "5": {
+              "support": 6,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 1
+            }
+          },
+          "n": 50,
+          "exact": 11,
+          "within_one": 38,
+          "severe": 12,
+          "excess_error_total": 13,
+          "mae": 1.04,
+          "error_histogram": {
+            "0": 11,
+            "1": 27,
+            "2": 11,
+            "3": 1,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              4,
+              11,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              18,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              9,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              5,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 1,
+            "3": 6,
+            "4": 43,
+            "5": 0
+          }
+        },
+        "true1": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "5": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            }
+          },
+          "n": 0,
+          "exact": 0,
+          "within_one": 0,
+          "severe": 0,
+          "excess_error_total": 0,
+          "mae": null,
+          "error_histogram": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          }
+        },
+        "true4": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 9,
+              "predicted": 9,
+              "correct": 9,
+              "precision": 1.0,
+              "recall": 1.0,
+              "severe": 0
+            },
+            "5": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            }
+          },
+          "n": 9,
+          "exact": 9,
+          "within_one": 9,
+          "severe": 0,
+          "excess_error_total": 0,
+          "mae": 0.0,
+          "error_histogram": {
+            "0": 9,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              9,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 9,
+            "5": 0
+          }
+        },
+        "true5": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 0,
+              "predicted": 1,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "3": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "4": {
+              "support": 0,
+              "predicted": 5,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": null,
+              "severe": 0
+            },
+            "5": {
+              "support": 6,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 1
+            }
+          },
+          "n": 6,
+          "exact": 0,
+          "within_one": 5,
+          "severe": 1,
+          "excess_error_total": 2,
+          "mae": 1.3333333333333333,
+          "error_histogram": {
+            "0": 0,
+            "1": 5,
+            "2": 0,
+            "3": 1,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              5,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 5,
+            "5": 0
+          }
+        },
+        "wordfreq_missing": {
+          "per_level": {
+            "1": {
+              "support": 0,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": null,
+              "severe": 0
+            },
+            "2": {
+              "support": 12,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 11
+            },
+            "3": {
+              "support": 19,
+              "predicted": 2,
+              "correct": 1,
+              "precision": 0.5,
+              "recall": 0.05263157894736842,
+              "severe": 0
+            },
+            "4": {
+              "support": 9,
+              "predicted": 43,
+              "correct": 9,
+              "precision": 0.20930232558139536,
+              "recall": 1.0,
+              "severe": 0
+            },
+            "5": {
+              "support": 5,
+              "predicted": 0,
+              "correct": 0,
+              "precision": null,
+              "recall": 0.0,
+              "severe": 0
+            }
+          },
+          "n": 45,
+          "exact": 10,
+          "within_one": 34,
+          "severe": 11,
+          "excess_error_total": 11,
+          "mae": 1.0222222222222221,
+          "error_histogram": {
+            "0": 10,
+            "1": 24,
+            "2": 11,
+            "3": 0,
+            "4": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              11,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              18,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              9,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              5,
+              0
+            ]
+          ],
+          "predicted_counts": {
+            "1": 0,
+            "2": 0,
+            "3": 2,
+            "4": 43,
+            "5": 0
+          }
+        }
+      }
+    }
+  },
+  "changes": {
+    "150": {
+      "disagreement": 25,
+      "distribution": 12,
+      "lexical": 30,
+      "selective": 6
+    },
+    "50": {
+      "disagreement": 7,
+      "distribution": 7,
+      "lexical": 4,
+      "selective": 2
+    }
+  },
+  "paired": {
+    "150": {
+      "disagreement": {
+        "all": {
+          "severe_avoided": 0,
+          "severe_introduced": 1
+        },
+        "true1": {
+          "severe_avoided": 0,
+          "severe_introduced": 0
+        },
+        "true4": {
+          "severe_avoided": 0,
+          "severe_introduced": 0
+        },
+        "true5": {
+          "severe_avoided": 0,
+          "severe_introduced": 1
+        },
+        "wordfreq_missing": {
+          "severe_avoided": 0,
+          "severe_introduced": 1
+        }
+      },
+      "distribution": {
+        "all": {
+          "severe_avoided": 0,
+          "severe_introduced": 1
+        },
+        "true1": {
+          "severe_avoided": 0,
+          "severe_introduced": 0
+        },
+        "true4": {
+          "severe_avoided": 0,
+          "severe_introduced": 0
+        },
+        "true5": {
+          "severe_avoided": 0,
+          "severe_introduced": 1
+        },
+        "wordfreq_missing": {
+          "severe_avoided": 0,
+          "severe_introduced": 1
+        }
+      },
+      "lexical": {
+        "all": {
+          "severe_avoided": 3,
+          "severe_introduced": 6
+        },
+        "true1": {
+          "severe_avoided": 2,
+          "severe_introduced": 0
+        },
+        "true4": {
+          "severe_avoided": 0,
+          "severe_introduced": 0
+        },
+        "true5": {
+          "severe_avoided": 0,
+          "severe_introduced": 6
+        },
+        "wordfreq_missing": {
+          "severe_avoided": 1,
+          "severe_introduced": 6
+        }
+      },
+      "selective": {
+        "all": {
+          "severe_avoided": 0,
+          "severe_introduced": 1
+        },
+        "true1": {
+          "severe_avoided": 0,
+          "severe_introduced": 0
+        },
+        "true4": {
+          "severe_avoided": 0,
+          "severe_introduced": 0
+        },
+        "true5": {
+          "severe_avoided": 0,
+          "severe_introduced": 1
+        },
+        "wordfreq_missing": {
+          "severe_avoided": 0,
+          "severe_introduced": 1
+        }
+      }
+    },
+    "50": {
+      "disagreement": {
+        "all": {
+          "severe_avoided": 3,
+          "severe_introduced": 0
+        },
+        "true1": {
+          "severe_avoided": 0,
+          "severe_introduced": 0
+        },
+        "true4": {
+          "severe_avoided": 0,
+          "severe_introduced": 0
+        },
+        "true5": {
+          "severe_avoided": 0,
+          "severe_introduced": 0
+        },
+        "wordfreq_missing": {
+          "severe_avoided": 3,
+          "severe_introduced": 0
+        }
+      },
+      "distribution": {
+        "all": {
+          "severe_avoided": 3,
+          "severe_introduced": 0
+        },
+        "true1": {
+          "severe_avoided": 0,
+          "severe_introduced": 0
+        },
+        "true4": {
+          "severe_avoided": 0,
+          "severe_introduced": 0
+        },
+        "true5": {
+          "severe_avoided": 0,
+          "severe_introduced": 0
+        },
+        "wordfreq_missing": {
+          "severe_avoided": 3,
+          "severe_introduced": 0
+        }
+      },
+      "lexical": {
+        "all": {
+          "severe_avoided": 2,
+          "severe_introduced": 0
+        },
+        "true1": {
+          "severe_avoided": 0,
+          "severe_introduced": 0
+        },
+        "true4": {
+          "severe_avoided": 0,
+          "severe_introduced": 0
+        },
+        "true5": {
+          "severe_avoided": 0,
+          "severe_introduced": 0
+        },
+        "wordfreq_missing": {
+          "severe_avoided": 2,
+          "severe_introduced": 0
+        }
+      },
+      "selective": {
+        "all": {
+          "severe_avoided": 1,
+          "severe_introduced": 0
+        },
+        "true1": {
+          "severe_avoided": 0,
+          "severe_introduced": 0
+        },
+        "true4": {
+          "severe_avoided": 0,
+          "severe_introduced": 0
+        },
+        "true5": {
+          "severe_avoided": 0,
+          "severe_introduced": 0
+        },
+        "wordfreq_missing": {
+          "severe_avoided": 1,
+          "severe_introduced": 0
+        }
+      }
+    }
+  },
+  "decisions": {
+    "baseline": {
+      "passes": false,
+      "strict_improvement": true,
+      "no_regression_checks": {
+        "150:all:severe": false,
+        "150:all:excess_error_total": false,
+        "150:true1:severe": true,
+        "150:true1:excess_error_total": true,
+        "150:true4:severe": true,
+        "150:true4:excess_error_total": true,
+        "150:true5:severe": false,
+        "150:true5:excess_error_total": false,
+        "50:all:severe": true,
+        "50:all:excess_error_total": true,
+        "50:true1:severe": null,
+        "50:true1:excess_error_total": null,
+        "50:true4:severe": true,
+        "50:true4:excess_error_total": true,
+        "50:true5:severe": true,
+        "50:true5:excess_error_total": true
+      }
+    },
+    "lexical": {
+      "passes": false,
+      "strict_improvement": true,
+      "no_regression_checks": {
+        "150:all:severe": true,
+        "150:all:excess_error_total": true,
+        "150:true1:severe": false,
+        "150:true1:excess_error_total": false,
+        "150:true4:severe": true,
+        "150:true4:excess_error_total": true,
+        "150:true5:severe": true,
+        "150:true5:excess_error_total": true,
+        "50:all:severe": false,
+        "50:all:excess_error_total": false,
+        "50:true1:severe": null,
+        "50:true1:excess_error_total": null,
+        "50:true4:severe": true,
+        "50:true4:excess_error_total": true,
+        "50:true5:severe": true,
+        "50:true5:excess_error_total": true
+      }
+    }
+  }
+}
