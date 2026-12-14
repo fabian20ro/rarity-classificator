@@ -90,43 +90,6 @@ def _select(train):
     )
 
 
-def _report(rows, report):
-    rows = [dict(r, **{k: int(r[k]) for k in [*METHODS, "human_level"]}) for r in rows]
-    report["policy"] = POLICY
-    report["paired"] = {}
-    for cohort in ["150", "50"]:
-        group = [r for r in rows if r["cohort"] == cohort]
-        subsets = reporting.subsets(group)
-        report["cohorts"][cohort].update(reporting.metrics(subsets, ["d1_class_bias"]))
-        report["paired"][cohort] = {
-            control: reporting.paired(subsets, "d1_class_bias", control) for control in METHODS[:-1]
-        }
-        report["probability_metrics"][cohort]["class_bias"] = dict(
-            n=len(group),
-            nll=math.fsum(r["bias_nll"] for r in group) / len(group),
-            brier=math.fsum(
-                sum((r[f"bias_p_L{k}"] - (r["human_level"] == k)) ** 2 for k in range(1, 6))
-                for r in group
-            )
-            / len(group),
-        )
-    report["decisions"] = dict(
-        baseline_gate=reporting.gate(report["cohorts"], "d1_class_bias", "baseline")
-    )
-    for fold, values in report["by_fold"].items():
-        group = [r for r in rows if r["cohort"] == "150" and r["fold"] == fold]
-        subsets = reporting.subsets(group)
-        values.update(reporting.metrics(subsets, ["d1_class_bias"]))
-    report["limitations"] = [
-        "Bias changes class rankings; temperature fixed1, no joint scaling fit.",
-        "Lambda selection uses pooled inner OOF NLL only. NLL is not ordinal severe-error cost.",
-        "Native predictions unchanged; identity uses fixed probability floor and normalization.",
-        "Reused development150 and risk-selected50; no true1 in real50, no population estimate.",
-        "No automatic promotion, model calls, new labels or database access.",
-    ]
-    return report
-
-
 def evaluate_d1_class_bias(input_dir, references_csv, output_dir):
     """Frozen CSV inputs -> nested OOF150 and train150-to50 bias comparison."""
     input_dir = Path(input_dir)
@@ -165,7 +128,7 @@ def evaluate_d1_class_bias(input_dir, references_csv, output_dir):
         fits["full150"] = _select(pilot)
         for row in rows:
             class_bias(row, fits[split_key(row)])
-        report = _report(rows, json.loads((staged / "comparators/report.json").read_text()))
+        report = reporting.build_report(POLICY, rows, folds)
         (staged / "report.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
         reporting.write_predictions(staged, rows, METHODS)
         (staged / "fits.json").write_text(json.dumps(fits, indent=2, allow_nan=False) + "\n")

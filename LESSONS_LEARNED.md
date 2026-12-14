@@ -736,3 +736,7 @@ Report these separately and never execute them during integrity checks.
 predictions. Replay each fold with frozen inputs and saved parameters.
 Check probability bounds before floating-point tolerance and verify the
 header even if a severe-case CSV contains no observations.
+
+**[2026-12-14]** Python equality accepts False as 0 even inside nested
+lists. Compare JSON types recursively when validating decisions, counts
+and confusion matrices. Rebuild inherited metrics from validated rows.
