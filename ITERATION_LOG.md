@@ -2298,3 +2298,9 @@ coverage and invalid inputs. Reused full150 and 1,000 saved Score distributions.
 830 local spaCy observations. Confirmed 3/50 and 16/950 proposals. All reviewed
 decisions reproduced. Both replays byte-identical. Ruff clean, 1529 passed,
 78 skipped, 479 subtests passed. No LLM, new ratings or DB access.
+
+2026-12-14 — Offline audit of 91 unlabelled document-only disagreements after #105.
+All fail the calibrated gap, nine meet the directional margin. 86 lack lexical
+senses. GPT 2 on 38. Rechecked membership and GPT against the saved comparison,
+byte-identical replay. Ruff clean, 1539 passed, 78 skipped, 479 subtests passed.
+No LLM, rating, DB or score change.

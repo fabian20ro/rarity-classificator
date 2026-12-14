@@ -764,3 +764,7 @@ both the protection and the useful corrections lost by requiring D1.
 2026-12-14 — Distinct normalized document hashes can still repeat the exact
 same retained snippet (vaginism in the 1,000). Check passage duplication
 separately before treating a second witness as independent support.
+
+2026-12-14 — Match usage restrictions to the observed POS before reporting
+document support. The rare verb sense of plici does not mark its two noun
+occurrences. Missing senses remain unknown even with a compatible category.
