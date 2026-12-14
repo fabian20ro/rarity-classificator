@@ -760,3 +760,7 @@ Compare lexical coverage across cohorts before interpreting the filter.
 normalized document hashes per exact form and compatible POS. Zero retained
 witnesses cannot establish rarity. Compare a documents-only control to see
 both the protection and the useful corrections lost by requiring D1.
+
+2026-12-14 — Distinct normalized document hashes can still repeat the exact
+same retained snippet (vaginism in the 1,000). Check passage duplication
+separately before treating a second witness as independent support.

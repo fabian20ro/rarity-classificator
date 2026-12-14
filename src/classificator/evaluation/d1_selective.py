@@ -15,11 +15,17 @@ def _step(baseline, target):
     return int(target >= baseline + 2) - int(target <= baseline - 2)
 
 
-def _predict(row, evidence):
+def distribution_step(row):
     baseline = int(row["baseline"])
     gap = _step(baseline, int(row["d1_calibrated"]))
     margin = sum(float(row[f"p_L{i}"]) for i in (4, 5)) - sum(float(row[f"p_L{i}"]) for i in (1, 2))
     direction = gap if gap * margin >= 0.10 else 0
+    return gap, margin, direction
+
+
+def _predict(row, evidence):
+    baseline = int(row["baseline"])
+    gap, margin, direction = distribution_step(row)
     lexical = 0
     if int(evidence["literal_unmarked"]) >= 2:
         lexical = _step(baseline, 1)

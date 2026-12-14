@@ -2292,3 +2292,9 @@ document deduplication, exact POS support, abstention and label isolation.
 vs 11 and 13. Documents alone regress at true 5. Frozen Nov/Dec outputs
 identical, offline replay byte-identical. Ruff clean, 1522 passed, 78 skipped,
 479 subtests passed. No inference, DB access or score writes.
+
+2026-12-14 — Offline document coverage after #104. TDD on label-free CSV
+coverage and invalid inputs. Reused full150 and 1,000 saved Score distributions.
+830 local spaCy observations. Confirmed 3/50 and 16/950 proposals. All reviewed
+decisions reproduced. Both replays byte-identical. Ruff clean, 1529 passed,
+78 skipped, 479 subtests passed. No LLM, new ratings or DB access.
