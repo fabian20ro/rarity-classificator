@@ -768,3 +768,7 @@ separately before treating a second witness as independent support.
 2026-12-14 — Match usage restrictions to the observed POS before reporting
 document support. The rare verb sense of plici does not mark its two noun
 occurrences. Missing senses remain unknown even with a compatible category.
+
+2026-12-15 — Before tuning a directional override, split residual errors by
+eligible starting level. All four remaining severe true-5 errors start below
+4 and cannot be fixed by tuning the 4→3 filter.

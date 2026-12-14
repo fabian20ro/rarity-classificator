@@ -105,3 +105,68 @@ def document_rules(base, distribution, n):
         one_document=signal if n else base,
         confirmed=signal if n >= 2 else base,
     )
+
+
+def compare_gap(source, control):
+    """Change only the minimum calibrated gap for a document-confirmed 4→3."""
+    shared = {"word", "cohort", "baseline", "human_level"}
+    scores = _indexed(source, shared | {"d1_calibrated", "margin"})
+    saved = _indexed(control, shared | {"documents", "confirmed", "wordfreq"})
+    if saved.keys() != scores.keys():
+        raise ValueError("Gap comparison requires identical IDs")
+    rows = []
+    for wid, r in saved.items():
+        score = scores[wid]
+        base = int(r["baseline"])
+        level = int(score["d1_calibrated"])
+        margin = float(score["margin"])
+        docs = int(r["documents"])
+        if (
+            any(r[k] != score[k] for k in shared)
+            or r["cohort"] not in {"150", "50"}
+            or any(v not in range(1, 6) for v in (base, level, int(r["human_level"])))
+            or docs not in range(3)
+            or not -1 <= margin <= 1
+        ):
+            raise ValueError("Invalid gap comparison inputs")
+
+        def predict(limit):
+            signal = 3 if level <= limit and margin <= -0.10 else base
+            return document_rules(base, signal, docs)["confirmed"]
+
+        if predict(2) != int(r["confirmed"]):
+            raise ValueError("Strict decision differs from frozen control")
+        relaxed = predict(3)
+        rows.append(
+            dict(
+                word_id=wid,
+                word=r["word"],
+                cohort=r["cohort"],
+                wordfreq=r["wordfreq"],
+                human_level=r["human_level"],
+                baseline=base,
+                documents=docs,
+                d1_calibrated=level,
+                margin=margin,
+                strict=int(r["confirmed"]),
+                relaxed=relaxed,
+            )
+        )
+    report = {}
+    for cohort in ("150", "50"):
+        group = [r for r in rows if r["cohort"] == cohort]
+        subsets = reporting.subsets(group)
+        report[cohort] = dict(
+            vs_baseline=reporting.paired(subsets, "relaxed", "baseline"),
+            vs_strict=reporting.paired(subsets, "relaxed", "strict"),
+        )
+        metrics = reporting.metrics(subsets, ["baseline", "strict", "relaxed"])
+        keys = ("n", "exact", "severe", "excess_error_total", "mae")
+        report[cohort]["metrics"] = {
+            method: {name: {k: values[k] for k in keys} for name, values in groups.items()}
+            for method, groups in metrics.items()
+        }
+        report[cohort]["additional_changes"] = sum(r["strict"] != r["relaxed"] for r in group)
+    cohorts = {k: v["metrics"] for k, v in report.items()}
+    report["gate"] = {m: reporting.gate(cohorts, "relaxed", m) for m in ("strict", "baseline")}
+    return rows, report
