@@ -76,7 +76,6 @@ def compare_documents(source, documents, comparison):
         ):
             raise ValueError("Invalid prediction identity, cohort or level")
         base = int(r["baseline"])
-        signal = 3 if base == 4 and r["distribution"] == "3" else base
         rows.append(
             dict(
                 word_id=wid,
@@ -85,11 +84,7 @@ def compare_documents(source, documents, comparison):
                 wordfreq=r["wordfreq"],
                 human_level=r["human_level"],
                 documents=n,
-                baseline=base,
-                signal=signal,
-                documents_only=3 if base == 4 and n >= 2 else base,
-                one_document=signal if n else base,
-                confirmed=signal if n >= 2 else base,
+                **document_rules(base, int(r["distribution"]), n),
             )
         )
     report = {}
@@ -99,3 +94,14 @@ def compare_documents(source, documents, comparison):
             groups, ["baseline", "signal", "one_document", "confirmed", "documents_only"]
         )
     return rows, report
+
+
+def document_rules(base, distribution, n):
+    signal = 3 if base == 4 and distribution == 3 else base
+    return dict(
+        baseline=base,
+        signal=signal,
+        documents_only=3 if base == 4 and n >= 2 else base,
+        one_document=signal if n else base,
+        confirmed=signal if n >= 2 else base,
+    )

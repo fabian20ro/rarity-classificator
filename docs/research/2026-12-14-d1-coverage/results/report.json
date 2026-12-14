@@ -1,0 +1,74 @@
+{
+  "reviewed": {
+    "all": {
+      "n": 50,
+      "no_context": 9,
+      "signal_no_context": 1,
+      "signal_no_compatible_pos": 1,
+      "two_documents_without_signal": 14,
+      "baseline4": 45,
+      "compatible_by_count": [
+        16,
+        14,
+        20
+      ],
+      "signal": 7,
+      "documents_only": 17,
+      "one_document": 5,
+      "confirmed": 3
+    },
+    "missing_wordfreq": {
+      "n": 45,
+      "no_context": 9,
+      "signal_no_context": 1,
+      "signal_no_compatible_pos": 1,
+      "two_documents_without_signal": 14,
+      "baseline4": 45,
+      "compatible_by_count": [
+        16,
+        12,
+        17
+      ],
+      "signal": 7,
+      "documents_only": 17,
+      "one_document": 5,
+      "confirmed": 3
+    }
+  },
+  "unlabelled": {
+    "all": {
+      "n": 950,
+      "no_context": 537,
+      "signal_no_context": 17,
+      "signal_no_compatible_pos": 7,
+      "two_documents_without_signal": 91,
+      "baseline4": 806,
+      "compatible_by_count": [
+        641,
+        120,
+        189
+      ],
+      "signal": 48,
+      "documents_only": 107,
+      "one_document": 24,
+      "confirmed": 16
+    },
+    "missing_wordfreq": {
+      "n": 806,
+      "no_context": 537,
+      "signal_no_context": 17,
+      "signal_no_compatible_pos": 7,
+      "two_documents_without_signal": 91,
+      "baseline4": 806,
+      "compatible_by_count": [
+        605,
+        94,
+        107
+      ],
+      "signal": 48,
+      "documents_only": 107,
+      "one_document": 24,
+      "confirmed": 16
+    }
+  }
+}
