@@ -75,7 +75,7 @@ def test_predeclared_tie_rule_preserves_median_when_optimal(tmp_path, p, expecte
     assert {int(r["d1_ordinal"]) for r in read(tmp_path / "out/predictions.csv")} == {expected}
 
 
-def test_all_reference_labels_and_unrelated_comparator_scores_cannot_change_decisions(tmp_path):
+def test_reference_changes_preserve_decisions_but_inconsistent_controls_block_reuse(tmp_path):
     inputs, saved = source_pack(tmp_path, [0.6, 0, 0, 0, 0.4])
     evaluate_d1_ordinal(inputs, inputs / "references.csv", saved, tmp_path / "before")
     refs = read(inputs / "references.csv")
@@ -102,10 +102,14 @@ def test_all_reference_labels_and_unrelated_comparator_scores_cannot_change_deci
             r[k] = "5"
     write(tmp_path / "changed-saved/predictions.csv", rows)
     seal_comparison(tmp_path / "changed-saved")
-    evaluate_d1_ordinal(
-        inputs, inputs / "references.csv", tmp_path / "changed-saved", tmp_path / "changed-controls"
-    )
-    assert decisions(tmp_path / "before") == decisions(tmp_path / "changed-controls")
+    with pytest.raises(ValueError, match="baseline"):
+        evaluate_d1_ordinal(
+            inputs,
+            inputs / "references.csv",
+            tmp_path / "changed-saved",
+            tmp_path / "changed-controls",
+        )
+    assert not (tmp_path / "changed-controls").exists()
 
 
 def seal_comparison(saved):

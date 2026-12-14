@@ -14,10 +14,14 @@ def _severe(row, method):
     return abs(int(row[method]) - int(row["human_level"])) >= 2
 
 
+def severe_rows(rows, methods):
+    return [row for row in rows if any(_severe(row, method) for method in methods)]
+
+
 def write_predictions(directory, rows, methods):
     fields = list(rows[0])
     _write_csv(directory / "predictions.csv", fields, rows)
-    severe = [row for row in rows if any(_severe(row, method) for method in methods)]
+    severe = severe_rows(rows, methods)
     _write_csv(directory / "severe-cases.csv", fields, severe)
 
 

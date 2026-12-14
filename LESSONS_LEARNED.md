@@ -731,3 +731,8 @@ to the inner manifest or the parent can certify a changed comparator.
 digest can cover an altered child result that still contradicts its own
 manifest. Historical D1 directories also contain unsealed audit files.
 Report these separately and never execute them during integrity checks.
+
+**[2026-12-14]** Digest agreement alone admitted modified human levels and
+predictions. Replay each fold with frozen inputs and saved parameters.
+Check probability bounds before floating-point tolerance and verify the
+header even if a severe-case CSV contains no observations.

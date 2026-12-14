@@ -9,7 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from .dataset import _sha256
-from .d1_archive import CHILD, required_files
+from .d1_archive import CHILD, required_files, validate_results
 
 
 def _fingerprints(paths):
@@ -31,7 +31,7 @@ def publication(
     input_dir,
     references_csv,
     *,
-    extra_inputs=(),
+    comparison_dir=None,
     metadata=None,
 ):
     """Capture provenance before evaluation and validate again before publishing."""
@@ -42,8 +42,9 @@ def publication(
         Path(input_dir) / "features.csv",
         Path(input_dir) / "inputs.json",
         Path(references_csv),
-        *extra_inputs,
     ]
+    if comparison_dir is not None:
+        sources.extend(Path(comparison_dir) / name for name in ("predictions.csv", "manifest.json"))
     inputs = _fingerprints(sources)
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent, prefix=".d1-") as temporary:
@@ -65,6 +66,7 @@ def publication(
             }
             if nested["artifacts"] != actual or nested["inputs"] != inputs:
                 raise ValueError("Artifacts changed in nested comparison")
+        validate_results(staged, policy, input_dir, references_csv, comparison_dir)
         manifest = dict(policy=policy, inputs=inputs, **(metadata or {}), artifacts=artifacts)
         encoded = json.dumps(manifest, indent=2) + "\n"
         receipt = staged / "manifest.json"
