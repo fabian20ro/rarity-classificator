@@ -740,3 +740,8 @@ header even if a severe-case CSV contains no observations.
 **[2026-12-14]** Python equality accepts False as 0 even inside nested
 lists. Compare JSON types recursively when validating decisions, counts
 and confusion matrices. Rebuild inherited metrics from validated rows.
+
+**[2026-12-14]** Replay can match predictions even after training IDs are
+replaced in a resealed fit ledger. Derive expected IDs and groups from
+frozen partitions, check multiplicity and cover every inner candidate.
+Validation IDs belong exclusively to the reserved inner fold.

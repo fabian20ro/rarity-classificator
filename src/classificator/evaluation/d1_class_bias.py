@@ -5,6 +5,7 @@ import json
 import math
 from pathlib import Path
 
+from .d1_fits import LAMBDAS
 from .d1_temperature import evaluate_d1_temperature
 from . import d1_reporting as reporting
 from .d1_publication import publication
@@ -20,7 +21,6 @@ from .d1_predictions import (
 
 POLICY = BIAS
 METHODS = METHODS_BY_POLICY[POLICY]
-LAMBDAS = [None, 10.0, 1.0, 0.1, 0.01]  # None = identity, strongest regularization.
 
 
 def _loss(rows, bias):
