@@ -755,3 +755,8 @@ distinguish exact offline replay from live stability.
 technical meaning. The usage_labels field also contains grammatical
 annotations. An empty-label count excluded urni and promoted boraci.
 Compare lexical coverage across cohorts before interpreting the filter.
+
+2026-12-14 — FineWeb retained contexts are capped at two here. Count distinct
+normalized document hashes per exact form and compatible POS. Zero retained
+witnesses cannot establish rarity. Compare a documents-only control to see
+both the protection and the useful corrections lost by requiring D1.
