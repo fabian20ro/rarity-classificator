@@ -2285,3 +2285,10 @@ changed six plus two scores in simulation only. One new severe pilot error,
 one avoided on 50. Both runs gave identical decisions. Baseline retained.
 Six tests added. Ruff passed, 1515 passed, 78 skipped, 479 subtests passed.
 No new model calls, labels or database operations.
+
+2026-12-14 — D1 4→3 document confirmation after #103. TDD on CSV joins,
+document deduplication, exact POS support, abstention and label isolation.
+321 bound contexts, 95 forms with two witnesses. Severe 11/150 and 10/50
+vs 11 and 13. Documents alone regress at true 5. Frozen Nov/Dec outputs
+identical, offline replay byte-identical. Ruff clean, 1522 passed, 78 skipped,
+479 subtests passed. No inference, DB access or score writes.
