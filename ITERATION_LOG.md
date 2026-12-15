@@ -2309,3 +2309,9 @@ No LLM, rating, DB or score change.
 Relaxed severe 11/150 and 8/50 vs strict 11 and 10. No new severe errors.
 Both snapshots independently checked against class masses, replay byte-identical.
 Ruff clean, 1553 passed, 78 skipped, 479 subtests passed. No LLM, rating or DB access.
+
+2026-12-15 — Residual audit after #107. 10 severe errors outside baseline 4,
+7 underestimates with both contexts rejected, 3 overestimates. 12 within
+tolerance also have two rejections. Cross-checked 321 original decisions.
+13 TDD cases, Ruff clean, 1566 passed, 78 skipped, 479 subtests passed.
+Replay byte-identical. No LLM calls, new ratings or DB access.

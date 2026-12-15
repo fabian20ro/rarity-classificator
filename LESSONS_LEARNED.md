@@ -772,3 +772,7 @@ occurrences. Missing senses remain unknown even with a compatible category.
 2026-12-15 — Before tuning a directional override, split residual errors by
 eligible starting level. All four remaining severe true-5 errors start below
 4 and cannot be fixed by tuning the 4→3 filter.
+
+2026-12-15 — On the saved FineWeb vocabulary the IN key contains only
+„in”, although both reviewed passages use the preposition „în” without
+diacritics. Scrabble membership can miss competing running-text spellings.
