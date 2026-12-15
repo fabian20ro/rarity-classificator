@@ -776,3 +776,7 @@ eligible starting level. All four remaining severe true-5 errors start below
 2026-12-15 — On the saved FineWeb vocabulary the IN key contains only
 „in”, although both reviewed passages use the preposition „în” without
 diacritics. Scrabble membership can miss competing running-text spellings.
+
+2026-12-15 — Separate detection from correction. A +1 move rescues only
+baseline minus reference = −2 and introduces severe errors at +1. Detecting
+a three-level underestimate cannot by itself justify a one-level correction.

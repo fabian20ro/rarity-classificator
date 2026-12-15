@@ -1,0 +1,178 @@
+{
+  "150": {
+    "n": 101,
+    "underestimated": 6,
+    "within_one": 92,
+    "overestimated": 3,
+    "contexts_by_count": [
+      0,
+      0,
+      101
+    ],
+    "pair_contexts_by_count": [
+      84,
+      10,
+      7
+    ],
+    "inventory_alt": {
+      "flagged": 11,
+      "delta_plus_one": 2,
+      "delta_minus_two": 1,
+      "within_one": 9,
+      "overestimated": 0,
+      "detected": 2
+    },
+    "wordfreq_alt": {
+      "flagged": 11,
+      "delta_plus_one": 2,
+      "delta_minus_two": 2,
+      "within_one": 8,
+      "overestimated": 0,
+      "detected": 3
+    },
+    "spelling": {
+      "flagged": 15,
+      "delta_plus_one": 2,
+      "delta_minus_two": 2,
+      "within_one": 12,
+      "overestimated": 0,
+      "detected": 3
+    },
+    "pos": {
+      "flagged": 11,
+      "delta_plus_one": 1,
+      "delta_minus_two": 1,
+      "within_one": 9,
+      "overestimated": 0,
+      "detected": 2
+    },
+    "sense": {
+      "flagged": 0,
+      "delta_plus_one": 0,
+      "delta_minus_two": 0,
+      "within_one": 0,
+      "overestimated": 0,
+      "detected": 0
+    },
+    "d1_pair": {
+      "flagged": 3,
+      "delta_plus_one": 0,
+      "delta_minus_two": 0,
+      "within_one": 3,
+      "overestimated": 0,
+      "detected": 0
+    },
+    "luna_pair": {
+      "flagged": 1,
+      "delta_plus_one": 0,
+      "delta_minus_two": 0,
+      "within_one": 1,
+      "overestimated": 0,
+      "detected": 0
+    },
+    "union": {
+      "flagged": 23,
+      "delta_plus_one": 3,
+      "delta_minus_two": 2,
+      "within_one": 19,
+      "overestimated": 0,
+      "detected": 4
+    },
+    "narrow": {
+      "flagged": 5,
+      "delta_plus_one": 0,
+      "delta_minus_two": 2,
+      "within_one": 3,
+      "overestimated": 0,
+      "detected": 2
+    }
+  },
+  "50": {
+    "n": 5,
+    "underestimated": 1,
+    "within_one": 4,
+    "overestimated": 0,
+    "contexts_by_count": [
+      0,
+      0,
+      5
+    ],
+    "pair_contexts_by_count": [
+      4,
+      0,
+      1
+    ],
+    "inventory_alt": {
+      "flagged": 1,
+      "delta_plus_one": 0,
+      "delta_minus_two": 0,
+      "within_one": 0,
+      "overestimated": 0,
+      "detected": 1
+    },
+    "wordfreq_alt": {
+      "flagged": 1,
+      "delta_plus_one": 0,
+      "delta_minus_two": 0,
+      "within_one": 0,
+      "overestimated": 0,
+      "detected": 1
+    },
+    "spelling": {
+      "flagged": 1,
+      "delta_plus_one": 0,
+      "delta_minus_two": 0,
+      "within_one": 0,
+      "overestimated": 0,
+      "detected": 1
+    },
+    "pos": {
+      "flagged": 0,
+      "delta_plus_one": 0,
+      "delta_minus_two": 0,
+      "within_one": 0,
+      "overestimated": 0,
+      "detected": 0
+    },
+    "sense": {
+      "flagged": 0,
+      "delta_plus_one": 0,
+      "delta_minus_two": 0,
+      "within_one": 0,
+      "overestimated": 0,
+      "detected": 0
+    },
+    "d1_pair": {
+      "flagged": 0,
+      "delta_plus_one": 0,
+      "delta_minus_two": 0,
+      "within_one": 0,
+      "overestimated": 0,
+      "detected": 0
+    },
+    "luna_pair": {
+      "flagged": 1,
+      "delta_plus_one": 0,
+      "delta_minus_two": 0,
+      "within_one": 0,
+      "overestimated": 0,
+      "detected": 1
+    },
+    "union": {
+      "flagged": 1,
+      "delta_plus_one": 0,
+      "delta_minus_two": 0,
+      "within_one": 0,
+      "overestimated": 0,
+      "detected": 1
+    },
+    "narrow": {
+      "flagged": 0,
+      "delta_plus_one": 0,
+      "delta_minus_two": 0,
+      "within_one": 0,
+      "overestimated": 0,
+      "detected": 0
+    }
+  }
+}
