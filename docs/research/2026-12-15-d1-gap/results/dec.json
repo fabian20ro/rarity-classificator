@@ -1,0 +1,368 @@
+{
+  "150": {
+    "vs_baseline": {
+      "all": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      },
+      "true1": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      },
+      "true4": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      },
+      "true5": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      },
+      "wordfreq_missing": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      }
+    },
+    "vs_strict": {
+      "all": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      },
+      "true1": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      },
+      "true4": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      },
+      "true5": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      },
+      "wordfreq_missing": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      }
+    },
+    "metrics": {
+      "baseline": {
+        "all": {
+          "n": 150,
+          "exact": 87,
+          "severe": 11,
+          "excess_error_total": 14,
+          "mae": 0.5133333333333333
+        },
+        "true1": {
+          "n": 51,
+          "exact": 36,
+          "severe": 3,
+          "excess_error_total": 3,
+          "mae": 0.35294117647058826
+        },
+        "true4": {
+          "n": 21,
+          "exact": 19,
+          "severe": 2,
+          "excess_error_total": 3,
+          "mae": 0.23809523809523808
+        },
+        "true5": {
+          "n": 22,
+          "exact": 0,
+          "severe": 3,
+          "excess_error_total": 5,
+          "mae": 1.2272727272727273
+        },
+        "wordfreq_missing": {
+          "n": 49,
+          "exact": 19,
+          "severe": 2,
+          "excess_error_total": 2,
+          "mae": 0.6530612244897959
+        }
+      },
+      "strict": {
+        "all": {
+          "n": 150,
+          "exact": 85,
+          "severe": 11,
+          "excess_error_total": 14,
+          "mae": 0.5266666666666666
+        },
+        "true1": {
+          "n": 51,
+          "exact": 36,
+          "severe": 3,
+          "excess_error_total": 3,
+          "mae": 0.35294117647058826
+        },
+        "true4": {
+          "n": 21,
+          "exact": 17,
+          "severe": 2,
+          "excess_error_total": 3,
+          "mae": 0.3333333333333333
+        },
+        "true5": {
+          "n": 22,
+          "exact": 0,
+          "severe": 3,
+          "excess_error_total": 5,
+          "mae": 1.2272727272727273
+        },
+        "wordfreq_missing": {
+          "n": 49,
+          "exact": 17,
+          "severe": 2,
+          "excess_error_total": 2,
+          "mae": 0.6938775510204082
+        }
+      },
+      "relaxed": {
+        "all": {
+          "n": 150,
+          "exact": 85,
+          "severe": 11,
+          "excess_error_total": 14,
+          "mae": 0.5266666666666666
+        },
+        "true1": {
+          "n": 51,
+          "exact": 36,
+          "severe": 3,
+          "excess_error_total": 3,
+          "mae": 0.35294117647058826
+        },
+        "true4": {
+          "n": 21,
+          "exact": 16,
+          "severe": 2,
+          "excess_error_total": 3,
+          "mae": 0.38095238095238093
+        },
+        "true5": {
+          "n": 22,
+          "exact": 0,
+          "severe": 3,
+          "excess_error_total": 5,
+          "mae": 1.2272727272727273
+        },
+        "wordfreq_missing": {
+          "n": 49,
+          "exact": 17,
+          "severe": 2,
+          "excess_error_total": 2,
+          "mae": 0.6938775510204082
+        }
+      }
+    },
+    "additional_changes": 2
+  },
+  "50": {
+    "vs_baseline": {
+      "all": {
+        "severe_avoided": 5,
+        "severe_introduced": 0
+      },
+      "true1": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      },
+      "true4": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      },
+      "true5": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      },
+      "wordfreq_missing": {
+        "severe_avoided": 5,
+        "severe_introduced": 0
+      }
+    },
+    "vs_strict": {
+      "all": {
+        "severe_avoided": 2,
+        "severe_introduced": 0
+      },
+      "true1": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      },
+      "true4": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      },
+      "true5": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      },
+      "wordfreq_missing": {
+        "severe_avoided": 2,
+        "severe_introduced": 0
+      }
+    },
+    "metrics": {
+      "baseline": {
+        "all": {
+          "n": 50,
+          "exact": 10,
+          "severe": 13,
+          "excess_error_total": 14,
+          "mae": 1.08
+        },
+        "true1": {
+          "n": 0,
+          "exact": 0,
+          "severe": 0,
+          "excess_error_total": 0,
+          "mae": null
+        },
+        "true4": {
+          "n": 9,
+          "exact": 9,
+          "severe": 0,
+          "excess_error_total": 0,
+          "mae": 0.0
+        },
+        "true5": {
+          "n": 6,
+          "exact": 0,
+          "severe": 1,
+          "excess_error_total": 2,
+          "mae": 1.3333333333333333
+        },
+        "wordfreq_missing": {
+          "n": 45,
+          "exact": 9,
+          "severe": 12,
+          "excess_error_total": 12,
+          "mae": 1.0666666666666667
+        }
+      },
+      "strict": {
+        "all": {
+          "n": 50,
+          "exact": 10,
+          "severe": 10,
+          "excess_error_total": 11,
+          "mae": 1.02
+        },
+        "true1": {
+          "n": 0,
+          "exact": 0,
+          "severe": 0,
+          "excess_error_total": 0,
+          "mae": null
+        },
+        "true4": {
+          "n": 9,
+          "exact": 9,
+          "severe": 0,
+          "excess_error_total": 0,
+          "mae": 0.0
+        },
+        "true5": {
+          "n": 6,
+          "exact": 0,
+          "severe": 1,
+          "excess_error_total": 2,
+          "mae": 1.3333333333333333
+        },
+        "wordfreq_missing": {
+          "n": 45,
+          "exact": 9,
+          "severe": 9,
+          "excess_error_total": 9,
+          "mae": 1.0
+        }
+      },
+      "relaxed": {
+        "all": {
+          "n": 50,
+          "exact": 11,
+          "severe": 8,
+          "excess_error_total": 9,
+          "mae": 0.96
+        },
+        "true1": {
+          "n": 0,
+          "exact": 0,
+          "severe": 0,
+          "excess_error_total": 0,
+          "mae": null
+        },
+        "true4": {
+          "n": 9,
+          "exact": 9,
+          "severe": 0,
+          "excess_error_total": 0,
+          "mae": 0.0
+        },
+        "true5": {
+          "n": 6,
+          "exact": 0,
+          "severe": 1,
+          "excess_error_total": 2,
+          "mae": 1.3333333333333333
+        },
+        "wordfreq_missing": {
+          "n": 45,
+          "exact": 10,
+          "severe": 7,
+          "excess_error_total": 7,
+          "mae": 0.9333333333333333
+        }
+      }
+    },
+    "additional_changes": 3
+  },
+  "gate": {
+    "strict": {
+      "passes": true,
+      "strict_improvement": true,
+      "no_regression_checks": {
+        "150:all:severe": true,
+        "150:all:excess_error_total": true,
+        "150:true1:severe": true,
+        "150:true1:excess_error_total": true,
+        "150:true4:severe": true,
+        "150:true4:excess_error_total": true,
+        "150:true5:severe": true,
+        "150:true5:excess_error_total": true,
+        "50:all:severe": true,
+        "50:all:excess_error_total": true,
+        "50:true1:severe": null,
+        "50:true1:excess_error_total": null,
+        "50:true4:severe": true,
+        "50:true4:excess_error_total": true,
+        "50:true5:severe": true,
+        "50:true5:excess_error_total": true
+      }
+    },
+    "baseline": {
+      "passes": true,
+      "strict_improvement": true,
+      "no_regression_checks": {
+        "150:all:severe": true,
+        "150:all:excess_error_total": true,
+        "150:true1:severe": true,
+        "150:true1:excess_error_total": true,
+        "150:true4:severe": true,
+        "150:true4:excess_error_total": true,
+        "150:true5:severe": true,
+        "150:true5:excess_error_total": true,
+        "50:all:severe": true,
+        "50:all:excess_error_total": true,
+        "50:true1:severe": null,
+        "50:true1:excess_error_total": null,
+        "50:true4:severe": true,
+        "50:true4:excess_error_total": true,
+        "50:true5:severe": true,
+        "50:true5:excess_error_total": true
+      }
+    }
+  }
+}

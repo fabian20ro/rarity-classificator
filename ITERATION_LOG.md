@@ -2304,3 +2304,8 @@ All fail the calibrated gap, nine meet the directional margin. 86 lack lexical
 senses. GPT 2 on 38. Rechecked membership and GPT against the saved comparison,
 byte-identical replay. Ruff clean, 1539 passed, 78 skipped, 479 subtests passed.
 No LLM, rating, DB or score change.
+
+2026-12-15 — Fixed D1 gap relaxation after #106. 14 TDD regressions.
+Relaxed severe 11/150 and 8/50 vs strict 11 and 10. No new severe errors.
+Both snapshots independently checked against class masses, replay byte-identical.
+Ruff clean, 1553 passed, 78 skipped, 479 subtests passed. No LLM, rating or DB access.
