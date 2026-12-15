@@ -2315,3 +2315,9 @@ Ruff clean, 1553 passed, 78 skipped, 479 subtests passed. No LLM, rating or DB a
 tolerance also have two rejections. Cross-checked 321 original decisions.
 13 TDD cases, Ruff clean, 1566 passed, 78 skipped, 479 subtests passed.
 Replay byte-identical. No LLM calls, new ratings or DB access.
+
+2026-12-15 — Ambiguity screen after #108. 106 positive wordfreq forms.
+Broad flags caught 5/7 severe underestimates with 19 within tolerance.
+Narrow flags caught 2/7 with three exact controls. Counts and replay
+byte-identical. Ruff clean, 1579 passed, 78 skipped, 479 subtests passed.
+No ratings, score changes, LLM or database access.
