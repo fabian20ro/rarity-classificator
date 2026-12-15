@@ -2321,3 +2321,8 @@ Broad flags caught 5/7 severe underestimates with 19 within tolerance.
 Narrow flags caught 2/7 with three exact controls. Counts and replay
 byte-identical. Ruff clean, 1579 passed, 78 skipped, 479 subtests passed.
 No ratings, score changes, LLM or database access.
+
+2026-12-15 — Offline spelling + POS coverage after #109. Reproduced 5/5
+reviewed decisions, 0 flags. 14/144 unlabelled flags, 10 with two definite
+noun conflicts. 12 TDD cases, Ruff clean, 1591 passed, 78 skipped, 479 subtests
+passed. Extraction and replay byte-identical. No LLM, rating or DB access.

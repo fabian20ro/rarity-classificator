@@ -780,3 +780,8 @@ diacritics. Scrabble membership can miss competing running-text spellings.
 2026-12-15 — Separate detection from correction. A +1 move rescues only
 baseline minus reference = −2 and introduces severe errors at +1. Detecting
 a three-level underestimate cannot by itself justify a one-level correction.
+
+2026-12-15 — A Romanian spelling with final a can be a correctly written
+definite noun even when the target is a verb and an alternative ends in ă.
+Check morphology and lemma support before attributing the POS mismatch
+to diacritic loss. spaCy lemmas can disagree across passages.

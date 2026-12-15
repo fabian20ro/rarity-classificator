@@ -146,3 +146,94 @@ def screen(source, alternatives, pos, pairs):
                 detected=sum(r["delta"] <= -2 for r in selected),
             )
     return rows, report
+
+
+def _judge_counts(rows):
+    result = {}
+    for judge in ("gpt", "d1_calibrated", "qwen"):
+        gaps = [int(r[judge]) - r["baseline"] for r in rows if r[judge]]
+        result[judge] = dict(
+            available=len(gaps),
+            higher_by_two_or_more=sum(d >= 2 for d in gaps),
+            lower_by_two_or_more=sum(d <= -2 for d in gaps),
+            closer=sum(d > 0 for d in gaps),
+            farther=sum(d <= 0 for d in gaps),
+        )
+    return result
+
+
+def coverage_screen(source, evidence):
+    saved = _indexed(
+        source, {"word", "cohort", "baseline", "wordfreq", "retained", "d1_calibrated"}
+    )
+    inputs = _indexed(
+        evidence,
+        {
+            "word",
+            "inventory",
+            "wordfreq_alt",
+            "pos_conflicts",
+            "pos_unclear",
+            "definite_noun_conflicts",
+            "gpt",
+            "qwen",
+            "human",
+        },
+    )
+    levels = set("12345")
+    if inputs.keys() != {k for k, r in saved.items() if float(r["wordfreq"] or 0)}:
+        raise ValueError("Evidence must cover the observed wordfreq IDs")
+    rows = []
+    for wid, r in saved.items():
+        if not float(r["wordfreq"] or 0):
+            continue
+        item = inputs[wid]
+        if (
+            item["word"] != r["word"]
+            or not 0 < float(r["wordfreq"]) <= 1
+            or r["cohort"] not in {"reviewed", "unlabelled"}
+            or item["human"] not in (levels if r["cohort"] == "reviewed" else {""})
+            or r["baseline"] not in set("123")
+            or r["d1_calibrated"] not in levels
+            or item["gpt"] not in levels
+            or item["qwen"] not in levels | {""}
+            or not all(
+                item[k].isdecimal()
+                for k in ("inventory", "wordfreq_alt", "pos_conflicts", "pos_unclear")
+            )
+            or not 0 <= int(item["definite_noun_conflicts"]) <= int(item["pos_conflicts"])
+            or not int(item["pos_conflicts"]) + int(item["pos_unclear"]) <= int(r["retained"]) <= 2
+        ):
+            raise ValueError("Invalid coverage or evidence")
+        spelling = int(item["inventory"]) + int(item["wordfreq_alt"]) > 0
+        flag = int(spelling and int(item["pos_conflicts"]) > 0)
+        rows.append(
+            dict(
+                **item,
+                cohort=r["cohort"],
+                baseline=int(r["baseline"]),
+                d1_calibrated=r["d1_calibrated"],
+                flag=flag,
+            )
+        )
+    report = {}
+    for cohort in ("reviewed", "unlabelled"):
+        group = [r for r in rows if r["cohort"] == cohort]
+        report[cohort] = dict(n=len(group), flagged=sum(r["flag"] for r in group))
+        report[cohort].update(
+            inventory_alt=sum(int(r["inventory"]) > 0 for r in group),
+            wordfreq_alt=sum(int(r["wordfreq_alt"]) > 0 for r in group),
+            spelling=sum(int(r["inventory"]) + int(r["wordfreq_alt"]) > 0 for r in group),
+            pos_conflict=sum(int(r["pos_conflicts"]) > 0 for r in group),
+            flagged_two_definite_nouns=sum(
+                r["flag"] and int(r["definite_noun_conflicts"]) == 2 for r in group
+            ),
+            flagged_judges=_judge_counts([r for r in group if r["flag"]]),
+            unflagged_judges=_judge_counts([r for r in group if not r["flag"]]),
+        )
+        if cohort == "reviewed":
+            report[cohort]["severe_after"] = sum(
+                abs(r["baseline"] + r["flag"] - int(r["human"])) >= 2 for r in group
+            )
+            report[cohort]["severe"] = sum(abs(r["baseline"] - int(r["human"])) >= 2 for r in group)
+    return rows, report
