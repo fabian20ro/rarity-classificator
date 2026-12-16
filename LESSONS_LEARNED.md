@@ -785,3 +785,7 @@ a three-level underestimate cannot by itself justify a one-level correction.
 definite noun even when the target is a verb and an alternative ends in ă.
 Check morphology and lemma support before attributing the POS mismatch
 to diacritic loss. spaCy lemmas can disagree across passages.
+
+2026-12-16 — Require agreement within each context as well as across documents.
+For pensula the same passage contains both pensula and pensulă as spaCy lemmas.
+Selecting just the first matching lemma can conceal the disagreement.

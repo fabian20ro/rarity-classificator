@@ -2326,3 +2326,9 @@ No ratings, score changes, LLM or database access.
 reviewed decisions, 0 flags. 14/144 unlabelled flags, 10 with two definite
 noun conflicts. 12 TDD cases, Ruff clean, 1591 passed, 78 skipped, 479 subtests
 passed. Extraction and replay byte-identical. No LLM, rating or DB access.
+
+2026-12-16 — Definite noun audit after #110. 500 contexts across 250 distinct
+forms. Separated lumina and seven unlabelled flags. 2/7 severe underestimates
+still detected. Independent source check on all 19 alerts. Ruff clean, 16 new
+TDD cases, 1607 passed, 78 skipped, 479 subtests passed. Extraction and replay
+byte-identical. No inference, new ratings or DB access.
