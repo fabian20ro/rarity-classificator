@@ -789,3 +789,7 @@ to diacritic loss. spaCy lemmas can disagree across passages.
 2026-12-16 — Require agreement within each context as well as across documents.
 For pensula the same passage contains both pensula and pensulă as spaCy lemmas.
 Selecting just the first matching lemma can conceal the disagreement.
+
+2026-12-16 — FineWeb snippets lose case before storage. The existing CoRoLa
+ZIP retains a separate case-sensitive word list. Count capitalized tokens
+before normalization and keep this research-only signal out of production.
