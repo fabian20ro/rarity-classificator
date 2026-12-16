@@ -1,0 +1,37 @@
+{
+  "150": {
+    "n": 101,
+    "before": {
+      "flagged": 5,
+      "within_one": 3,
+      "detected": 2
+    },
+    "after": {
+      "flagged": 4,
+      "within_one": 2,
+      "detected": 2
+    }
+  },
+  "50": {
+    "n": 5,
+    "before": {
+      "flagged": 0,
+      "within_one": 0,
+      "detected": 0
+    },
+    "after": {
+      "flagged": 0,
+      "within_one": 0,
+      "detected": 0
+    }
+  },
+  "unlabelled": {
+    "n": 144,
+    "before": {
+      "flagged": 14
+    },
+    "after": {
+      "flagged": 7
+    }
+  }
+}
