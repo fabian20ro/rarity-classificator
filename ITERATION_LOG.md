@@ -2344,3 +2344,10 @@ Extraction and replay byte-identical. No LLM, rating, DB or upload operations.
 Both replay modes match, previous D1 gap results unchanged. 1,637 passed,
 78 skipped, 479 subtests passed. 32 automatic changes after human priority.
 No inference, new ratings, database access or upload.
+
+2026-12-17 — Offline inventory screen, 13 new TDD cases. Processed 63,873
+spaCy snippets and matched all 1,000 historical support counts. Replayed
+28,145 decisions twice and independently verified 9,419 Score candidates.
+No overlap with archived Score, 249 residual spelling alerts. 1,650 tests
+passed, 78 skipped, 479 subtests passed. No LLM, DB, upload or new ratings.
+Included #113 history missing from the #102 branch.

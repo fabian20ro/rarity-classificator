@@ -797,3 +797,9 @@ before normalization and keep this research-only signal out of production.
 2026-12-17 — Size the evidence backlog by exact form after validating
 agreement across POS rows. The frozen inventory has 77,698 records but
 75,147 forms. Two raw documents only qualify a form for POS screening.
+
+2026-12-17 — A DEX cache path keyed by stripped spelling matched a different
+original on 1,309 of 28,145 forms. Verify exact original and parent chain
+before extending LOC categories. The extension adds 43 eligible forms.
+Check stacked PR ancestry even after GitHub reports merged. #113 reached
+the old parent branch after #112 had already landed in #102.

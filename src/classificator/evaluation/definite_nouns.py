@@ -78,6 +78,17 @@ def compare(forms, contexts, vocabulary):
     return rows, report
 
 
+def definite_lemmas(word, observed, tokens):
+    required = dict(Definite="Def", Gender="Fem", Number="Sing")
+    lemmas = []
+    if observed == "noun" and all(
+        t["text"] == word and t["category"] == "noun" and required.items() <= t["morph"].items()
+        for t in tokens
+    ):
+        lemmas = sorted({_lexeme(t["lemma"]) for t in tokens})
+    return lemmas
+
+
 def project_contexts(path, ids):
     fields = {
         "word_id",
@@ -87,25 +98,13 @@ def project_contexts(path, ids):
         "observed_pos",
         "occurrences_json",
     }
-    required = dict(Definite="Def", Gender="Fem", Number="Sing")
     rows = []
     for c in _read_csv(path, fields):
         if c["word_id"] not in ids:
             continue
         tokens = json.loads(c["occurrences_json"])
         conflict = c["category_compatibility"] == "incompatible"
-        lemmas = []
-        if (
-            conflict
-            and c["observed_pos"] == "noun"
-            and all(
-                t["text"] == c["word"]
-                and t["category"] == "noun"
-                and required.items() <= t["morph"].items()
-                for t in tokens
-            )
-        ):
-            lemmas = sorted({_lexeme(t["lemma"]) for t in tokens})
+        lemmas = definite_lemmas(c["word"], c["observed_pos"], tokens) if conflict else []
         rows.append(
             dict(
                 word_id=c["word_id"],

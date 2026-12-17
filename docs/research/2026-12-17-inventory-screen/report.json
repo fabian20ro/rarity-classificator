@@ -1,0 +1,43 @@
+{
+  "actions": {
+    "definite_noun": 113,
+    "need_score": 9419,
+    "no_alternative": 10000,
+    "no_conflict": 309,
+    "no_pair": 8055,
+    "spelling_conflict": 249
+  },
+  "dex": {
+    "absent": 21613,
+    "no_aligned_sense": 226,
+    "other_spelling": 1309,
+    "unavailable": 18,
+    "usable": 4979
+  },
+  "fallback": 17474,
+  "forms": 28145,
+  "need-score_sha256": "69ca11e11c1cfaf81f06c86d83db09369bbf9ad4dc3cf1598e599d909b03c250",
+  "observed": 10671,
+  "overlap": 0,
+  "score_archives": 10,
+  "score_dex": {
+    "absent": 7726,
+    "no_aligned_sense": 41,
+    "other_spelling": 359,
+    "unavailable": 6,
+    "usable": 1287
+  },
+  "score_forms": 1150,
+  "score_inventory_rows": 9748,
+  "score_pos": {
+    "adjective": 2105,
+    "finite_verb": 129,
+    "infinitive": 719,
+    "interjection": 1,
+    "noun": 6465
+  },
+  "score_requests": 9419,
+  "screen_sha256": "bc588d67f71952e9a06c7c1fa91208cc6c34743ebed90808bf047cd03f541ce9",
+  "upload_allowed": false,
+  "with_alternative": 671
+}

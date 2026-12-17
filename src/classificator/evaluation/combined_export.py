@@ -93,7 +93,7 @@ def simulate_export(scores, features, flags, controls):
     return rows
 
 
-def inventory_scope(inventory, fineweb, sample):
+def inventory_forms(inventory, fineweb):
     saved = _indexed(inventory, {"word", "baseline_level", "decision_source"})
     counts = _indexed(fineweb, {"word", "document_count"})
     if saved.keys() != counts.keys():
@@ -111,6 +111,11 @@ def inventory_scope(inventory, fineweb, sample):
             or forms.setdefault(word, item) != item
         ):
             raise ValueError("Inconsistent inventory")
+    return saved, forms
+
+
+def inventory_scope(inventory, fineweb, sample):
+    saved, forms = inventory_forms(inventory, fineweb)
     fallback = {
         w for w, (source, base, n) in forms.items() if source == "baseline" and base == 4 and n >= 2
     }

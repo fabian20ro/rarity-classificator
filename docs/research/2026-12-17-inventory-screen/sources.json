@@ -1,0 +1,18 @@
+{
+  "candidate.csv": "8860d689bfd607f472daf4c8deea71257a09e1baff4ea0002ebbf882d5542c2a",
+  "export.csv": "a28833176400dc97e9659ffc5f2c4b95bad624cbfab03f04593ff78bf3fa3434",
+  "frequencies.csv": "46a3b31514fb1412d45ca17d5704f090dbd3bc90b9af3c176e93b159d95fc0e0",
+  "lex.json": "08b06df4c45bf7063d063e593ac3e1d709ee1664f225a7134bb9d655ade0bf1e",
+  "loc.txt": "580b3fa904f8a6f305c48312e9ed32b9ee6ca5eaae051e4566bea9a0a7522692",
+  "omni-1000-2026-11-07/campaign/probabilities.csv": "053696212a791d4ae54fac5d21a4db5233c56a7b1946f4aa8d72841e04918761",
+  "omni-evidence-2026-10-30/attempt-1-batch512/campaigns/definitions/probabilities.csv": "0f7ec4f8b152468a83f4f785f9091cbdcc4d0802a6cf5593ce632712a0bc5b59",
+  "omni-evidence-2026-10-30/attempt-1-batch512/campaigns/orthography/probabilities.csv": "2bda3f54295a0dead54a60238a3c86be33ee266faf6a26922a88b53685bada99",
+  "omni-evidence-2026-10-30/campaigns/definitions/probabilities.csv": "42e40f8c005b1c19eff70ffac357ea70d3e7b44874e77c280bb8ef5eba243b34",
+  "omni-evidence-2026-10-30/campaigns/orthography/probabilities.csv": "2bda3f54295a0dead54a60238a3c86be33ee266faf6a26922a88b53685bada99",
+  "omni-evidence-2026-10-30/campaigns/usage/probabilities.csv": "9a2462f201cda25a87c6898f65236a8b912a3d65137e1f12e24b560d939bc78e",
+  "omni-few-shot-2026-10-30/campaigns/control/probabilities.csv": "6b5f21c098e06872cee2c9cce33e2a15547125ac39bc3ccd549ecff85b434a38",
+  "omni-few-shot-2026-10-30/campaigns/fewshot/probabilities.csv": "dec123b16611941c5433e58db21a77dc6b7abfe5293682b4e4f0d7c57d40739a",
+  "omni-few-shot-2026-10-30/campaigns/relative/probabilities.csv": "449114494c86a27149a1b21092d33358a33dfbff102f4ade4bd9ffc3d8324691",
+  "omni-primitives-2026-10-30/campaign/probabilities.csv": "c3b0b34bb85bc75b3bcbadacf5304bf639d17c0f9daa4b393e9f96e5434fbadd",
+  "pos.csv": "f31246862a21417ede55eae802b3dc34faff36c1485ea5fc0adc86af3c63f678"
+}
