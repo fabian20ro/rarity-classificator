@@ -2332,3 +2332,9 @@ forms. Separated lumina and seven unlabelled flags. 2/7 severe underestimates
 still detected. Independent source check on all 19 alerts. Ruff clean, 16 new
 TDD cases, 1607 passed, 78 skipped, 479 subtests passed. Extraction and replay
 byte-identical. No inference, new ratings or DB access.
+
+2026-12-16 — Combined screen after #111. 500 local CPU spaCy passes. NER
+and abbreviations add two false alarms. CoRoLa aggregate case control reduces
+excess only. Relaxed D1 plus spelling/POS reaches 9/150 and 8/50 severe.
+Ruff clean, 16 TDD tests, 1623 passed, 78 skipped, 479 subtests passed.
+Extraction and replay byte-identical. No LLM, rating, DB or upload operations.
