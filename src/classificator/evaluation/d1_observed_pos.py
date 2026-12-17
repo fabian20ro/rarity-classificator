@@ -104,6 +104,21 @@ def _categories(labels):
     )
 
 
+def category_match(observed, normalized):
+    if observed in {"unclear", "other"}:
+        return "unclear"
+    elif observed in normalized["categories"]:
+        return "compatible"
+    elif (
+        normalized["uncertain"]
+        or normalized["mixed"]
+        or (normalized["generic_verb"] and observed in {"verbal_participle", "gerund", "supine"})
+    ):
+        return "unclear"
+    else:
+        return "incompatible"
+
+
 def classify_pos_csv(predictions_csv, lexical_csv, output_csv):
     """Native observation -> allowed CATEGORY membership, not morphology certification."""
     from .d1_compatibility import _check_hashes
@@ -125,20 +140,7 @@ def classify_pos_csv(predictions_csv, lexical_csv, output_csv):
         seen.add(cid)
         lex = evidence[wid]
         normalized = _categories(lex["valid_pos"])
-        if observed in {"unclear", "other"}:
-            match = "unclear"
-        elif observed in normalized["categories"]:
-            match = "compatible"
-        elif (
-            normalized["uncertain"]
-            or normalized["mixed"]
-            or (
-                normalized["generic_verb"] and observed in {"verbal_participle", "gerund", "supine"}
-            )
-        ):
-            match = "unclear"
-        else:
-            match = "incompatible"
+        match = category_match(observed, normalized)
         restrictions = [
             dict(
                 sense_index=i,
@@ -204,7 +206,9 @@ def compare_observed_pos_csv(
             {str(p.resolve()): _sha256(p) for p in Path(folder).rglob("*") if p.is_file()}
         )
     manifest = json.loads((pack / "manifest.json").read_text())
-    lexical = [Path(p) for p in resolve_inputs(pack, manifest["inputs"]) if Path(p).name == "lexical.csv"]
+    lexical = [
+        Path(p) for p in resolve_inputs(pack, manifest["inputs"]) if Path(p).name == "lexical.csv"
+    ]
     if len(lexical) != 1:
         raise ValueError("Require single bound lexical source")
     references = {

@@ -695,6 +695,18 @@ def _specialist(sense):
     )
 
 
+def source_senses_for(html, word, variants):
+    source_senses = list(_senses(html, word, variants))
+    source_senses.extend(_literal_mda_senses(html, word))
+    for variant in variants:
+        if not any(
+            s["variant_id"] == variant["variant_id"] and s["alignment"] == "exact"
+            for s in source_senses
+        ):
+            source_senses.extend(_raw_variant_senses(variant))
+    return source_senses
+
+
 def export_local_evidence(vocabulary_csv, loc_file, sources_csv, mentions_csv, output_dir):
     """Write explicit senses and one evidence row per inventory ID, atomically."""
     if output_dir.exists() or output_dir.is_symlink():
@@ -737,14 +749,7 @@ def export_local_evidence(vocabulary_csv, loc_file, sources_csv, mentions_csv, o
             dict(v, word=source["word"], source_path=str(path.resolve()), source_sha256=digest)
             for v in variants
         )
-        source_senses = list(_senses(html, _lexeme(source["word"]), variants))
-        source_senses.extend(_literal_mda_senses(html, _lexeme(source["word"])))
-        for variant in variants:
-            if not any(
-                s["variant_id"] == variant["variant_id"] and s["alignment"] == "exact"
-                for s in source_senses
-            ):
-                source_senses.extend(_raw_variant_senses(variant))
+        source_senses = source_senses_for(html, _lexeme(source["word"]), variants)
         for sense in source_senses:
             for row in by_form.get(_lexeme(source["word"]), []):
                 senses.append(
