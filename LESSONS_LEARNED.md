@@ -803,3 +803,7 @@ original on 1,309 of 28,145 forms. Verify exact original and parent chain
 before extending LOC categories. The extension adds 43 eligible forms.
 Check stacked PR ancestry even after GitHub reports merged. #113 reached
 the old parent branch after #112 had already landed in #102.
+
+2026-12-18 — Nemotron Decision Score requires the entire request to fit the
+physical batch. An 8192 context with batch 512 failed on 3636 tokens.
+Context, evaluation and physical batch 4096 with parallel 1 passed all 200.

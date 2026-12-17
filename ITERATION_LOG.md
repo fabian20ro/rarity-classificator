@@ -2351,3 +2351,8 @@ spaCy snippets and matched all 1,000 historical support counts. Replayed
 No overlap with archived Score, 249 residual spelling alerts. 1,650 tests
 passed, 78 skipped, 479 subtests passed. No LLM, DB, upload or new ratings.
 Included #113 history missing from the #102 branch.
+
+2026-12-18 — Nemotron Decision pilot. Waited for the image renderer, adjusted
+physical batch after rejection, collected and verified 200 sequential Score
+responses, then unloaded the temporary model. Offline replay byte-identical.
+1,652 tests passed, 78 skipped, 479 subtests passed. No DB or score writes.
