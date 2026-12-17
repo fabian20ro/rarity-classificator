@@ -107,6 +107,11 @@ def document_rules(base, distribution, n):
     )
 
 
+def confirmed_downstep(base, level, margin, docs, limit=3):
+    signal = 3 if level <= limit and margin <= -0.10 else base
+    return document_rules(base, signal, docs)["confirmed"]
+
+
 def compare_gap(source, control):
     """Change only the minimum calibrated gap for a document-confirmed 4→3."""
     shared = {"word", "cohort", "baseline", "human_level"}
@@ -130,13 +135,9 @@ def compare_gap(source, control):
         ):
             raise ValueError("Invalid gap comparison inputs")
 
-        def predict(limit):
-            signal = 3 if level <= limit and margin <= -0.10 else base
-            return document_rules(base, signal, docs)["confirmed"]
-
-        if predict(2) != int(r["confirmed"]):
+        if confirmed_downstep(base, level, margin, docs, limit=2) != int(r["confirmed"]):
             raise ValueError("Strict decision differs from frozen control")
-        relaxed = predict(3)
+        relaxed = confirmed_downstep(base, level, margin, docs)
         rows.append(
             dict(
                 word_id=wid,
