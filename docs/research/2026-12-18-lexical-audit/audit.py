@@ -5,14 +5,13 @@ import csv
 import hashlib
 import json
 from pathlib import Path
-import re
 import sys
 from tempfile import TemporaryDirectory
 
 from classificator.evaluation.d1_publication import _rename_exclusive
 from classificator.evaluation.dataset import _game_key, _lexeme, _sha256
-from classificator.evaluation.form_evidence_audit import SCOPE_FIELDS, _context
-from classificator.evaluation.local_evidence import _loc, _Page, _text, source_senses_for
+from classificator.evaluation.lexical_index import headings, witnesses
+from classificator.evaluation.local_evidence import _loc
 
 HERE = Path(__file__).resolve().parent
 PILOT = HERE.parent / "2026-12-18-nemotron/probabilities.csv"
@@ -47,72 +46,6 @@ def pages(archive, reb):
             yield pack, path.name, r["sha256"], r["word"], raw.decode()
 
 
-# Prefilter individual HTML fragments. Only the full parser can qualify a sense.
-HEADER = re.compile(r"<h[1-6]\b[^>]*\btree-heading\b[^>]*>(.*?)</h[1-6]>", re.S)
-RAW = re.compile(r'<span class="def"[^>]*>\s*<b>(.*?)</b>', re.S)
-
-
-def headings(html):
-    for fragment in HEADER.findall(html):
-        for node in _Page(fragment).root.nodes():
-            if node.has("tree-pos-info"):
-                yield _lexeme(_text(node.parent, ("tree-pos-info", "tree-inflected-form")))
-    for fragment in RAW.findall(html):
-        yield _lexeme(_text(_Page(fragment).root).split(",")[0].strip())
-
-
-def witnesses(html, word, allowed):
-    tree = defaultdict(list)
-    for n in _Page(html).root.nodes():
-        if n.has("meaningContainer"):
-            tree[n.attrs.get("id", "")].append(
-                sorted(
-                    {
-                        b.attrs["title"]
-                        for b in n.nodes()
-                        if b.has("badge-source") and b.attrs.get("title")
-                    }
-                )
-            )
-    senses = source_senses_for(html, word, [])
-    parents = defaultdict(list)
-    for s in senses:
-        s.update(word_id=word, word=word, source_path="page", source_sha256="page")
-        parents[tuple(s[k] for k in SCOPE_FIELDS) + (s["sense_id"],)].append(s)
-    for s in senses:
-        if _lexeme(s["heading"]) != word or not s["sense_id"]:
-            continue
-        status, _ = _context(s, parents)
-        ident = s["sense_id"]
-        refs = tree[ident]
-        sources = (
-            [s["source_dictionary"]]
-            if s["source_dictionary"]
-            else refs[0]
-            if len(refs) == 1
-            else []
-        )
-        if status == "usable_source_bounded":
-            status = (
-                "wrong_pos"
-                if s["pos"] not in allowed
-                else "supported"
-                if sources
-                else "missing_source"
-            )
-        yield dict(
-            sense_id=ident,
-            pos=s["pos"],
-            detail=s["pos_detail"],
-            status=status,
-            dictionaries=json.dumps(sources, ensure_ascii=False),
-            parent=s["parent_sense_id"],
-            tags=s["tags"],
-            number=s["number_restriction"],
-            definition_sha256=hashlib.sha256(s["definition"].encode()).hexdigest(),
-        )
-
-
 def inspect(targets, archive, reb):
     index = defaultdict(set)
     ledger = []
@@ -125,6 +58,8 @@ def inspect(targets, archive, reb):
         for w in sorted(words):
             index[w].add("heading")
             for s in witnesses(html, w, targets[w]):
+                for k in ("definition", "context", "heading"):
+                    s.pop(k)
                 ledger.append(dict(word=w, kind=kind, file=name, sha256=digest, query=query, **s))
     return index, ledger, counts
 

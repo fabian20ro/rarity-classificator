@@ -817,3 +817,10 @@ operations. A page may include a separately attributed headword with a
 different Scrabble key. Search by heading, validate each entry and LOC POS,
 and never inherit a definition from the query. In the 8,132 audit, 213 of
 552 supported forms appeared only under other Scrabble keys.
+
+### 2026-12-18 — Check noun gender before consuming lexical evidence
+
+LOC family N collapses distinct original codes. Retain the raw codes and
+check each sense separately. A matching noun sense can coexist with a
+conflicting one. Two compatible spaCy observations also do not guarantee
+membership in the exact LOC set (43/1,287 previous entries).

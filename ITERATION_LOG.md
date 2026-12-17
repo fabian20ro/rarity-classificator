@@ -2368,3 +2368,12 @@ POS only 24/12, spelling 15/14, both 33/18. Model unloaded. No DB access.
 support, 550 candidates matching observed POS. Two runs agree on every
 form and source record after ordering. Private CSVs under build/d1/lexical-audit-2026-12-18/verified.
 1,659 tests passed, 78 skipped, 479 subtests passed. No LLM or database.
+
+### 2026-12-18 — Exact lexical index
+
+TDD on private CSV exports. Reused the source audit parser, preserved
+original LOC codes and quarantined conflicting keys. Verified source and
+parent joins and the recovered set. 1,223/1,287 retained and 550/550
+integrated, 1,770 total with explicit noun gender agreement. Offline
+checks passed (1,670 tests, 479 subtests, 78 skipped). No inference,
+score edits or database access.
