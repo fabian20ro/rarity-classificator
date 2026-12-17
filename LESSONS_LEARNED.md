@@ -807,3 +807,7 @@ the old parent branch after #112 had already landed in #102.
 2026-12-18 — Nemotron Decision Score requires the entire request to fit the
 physical batch. An 8192 context with batch 512 failed on 3636 tokens.
 Context, evaluation and physical batch 4096 with parallel 1 passed all 200.
+
+2026-12-18 — For paired prompt experiments, cache by the entire rendered
+request. The 61 originally empty sense lists make both POS-only comparisons
+duplicates on those forms. Count coverage separately from actual requests.

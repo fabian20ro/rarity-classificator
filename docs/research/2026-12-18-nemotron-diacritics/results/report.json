@@ -1,0 +1,1062 @@
+{
+  "150": {
+    "all": {
+      "original": {
+        "n": 150,
+        "severe": 14,
+        "exact": 72,
+        "mae": 0.6333333333333333,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "original_rule": {
+        "n": 150,
+        "severe": 10,
+        "exact": 86,
+        "mae": 0.5133333333333333,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "pos": {
+        "n": 150,
+        "severe": 24,
+        "exact": 62,
+        "mae": 0.8066666666666666,
+        "fixed": 7,
+        "introduced": 17
+      },
+      "pos_rule": {
+        "n": 150,
+        "severe": 11,
+        "exact": 86,
+        "mae": 0.52,
+        "fixed": 0,
+        "introduced": 1
+      },
+      "spelling": {
+        "n": 150,
+        "severe": 15,
+        "exact": 67,
+        "mae": 0.6733333333333333,
+        "fixed": 2,
+        "introduced": 3
+      },
+      "spelling_rule": {
+        "n": 150,
+        "severe": 10,
+        "exact": 85,
+        "mae": 0.52,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling_pos": {
+        "n": 150,
+        "severe": 33,
+        "exact": 57,
+        "mae": 0.94,
+        "fixed": 7,
+        "introduced": 26
+      },
+      "spelling_pos_rule": {
+        "n": 150,
+        "severe": 11,
+        "exact": 86,
+        "mae": 0.52,
+        "fixed": 0,
+        "introduced": 1
+      }
+    },
+    "competing": {
+      "original": {
+        "n": 17,
+        "severe": 5,
+        "exact": 7,
+        "mae": 0.9411764705882353,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "original_rule": {
+        "n": 17,
+        "severe": 3,
+        "exact": 9,
+        "mae": 0.7058823529411765,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "pos": {
+        "n": 17,
+        "severe": 8,
+        "exact": 4,
+        "mae": 1.411764705882353,
+        "fixed": 2,
+        "introduced": 5
+      },
+      "pos_rule": {
+        "n": 17,
+        "severe": 3,
+        "exact": 9,
+        "mae": 0.7058823529411765,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling": {
+        "n": 17,
+        "severe": 4,
+        "exact": 6,
+        "mae": 0.9411764705882353,
+        "fixed": 1,
+        "introduced": 0
+      },
+      "spelling_rule": {
+        "n": 17,
+        "severe": 3,
+        "exact": 9,
+        "mae": 0.7058823529411765,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling_pos": {
+        "n": 17,
+        "severe": 10,
+        "exact": 4,
+        "mae": 1.7058823529411764,
+        "fixed": 1,
+        "introduced": 6
+      },
+      "spelling_pos_rule": {
+        "n": 17,
+        "severe": 3,
+        "exact": 9,
+        "mae": 0.7058823529411765,
+        "fixed": 0,
+        "introduced": 0
+      }
+    },
+    "eligible": {
+      "original": {
+        "n": 8,
+        "severe": 0,
+        "exact": 4,
+        "mae": 0.5,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "original_rule": {
+        "n": 8,
+        "severe": 0,
+        "exact": 4,
+        "mae": 0.5,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "pos": {
+        "n": 8,
+        "severe": 1,
+        "exact": 4,
+        "mae": 0.625,
+        "fixed": 0,
+        "introduced": 1
+      },
+      "pos_rule": {
+        "n": 8,
+        "severe": 1,
+        "exact": 4,
+        "mae": 0.625,
+        "fixed": 0,
+        "introduced": 1
+      },
+      "spelling": {
+        "n": 8,
+        "severe": 1,
+        "exact": 4,
+        "mae": 0.625,
+        "fixed": 0,
+        "introduced": 1
+      },
+      "spelling_rule": {
+        "n": 8,
+        "severe": 0,
+        "exact": 3,
+        "mae": 0.625,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling_pos": {
+        "n": 8,
+        "severe": 2,
+        "exact": 2,
+        "mae": 1.0,
+        "fixed": 0,
+        "introduced": 2
+      },
+      "spelling_pos_rule": {
+        "n": 8,
+        "severe": 1,
+        "exact": 4,
+        "mae": 0.625,
+        "fixed": 0,
+        "introduced": 1
+      }
+    },
+    "L1": {
+      "original": {
+        "n": 51,
+        "severe": 3,
+        "exact": 32,
+        "mae": 0.45098039215686275,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "original_rule": {
+        "n": 51,
+        "severe": 3,
+        "exact": 36,
+        "mae": 0.35294117647058826,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "pos": {
+        "n": 51,
+        "severe": 11,
+        "exact": 27,
+        "mae": 0.803921568627451,
+        "fixed": 1,
+        "introduced": 9
+      },
+      "pos_rule": {
+        "n": 51,
+        "severe": 3,
+        "exact": 36,
+        "mae": 0.35294117647058826,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling": {
+        "n": 51,
+        "severe": 3,
+        "exact": 26,
+        "mae": 0.5882352941176471,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling_rule": {
+        "n": 51,
+        "severe": 3,
+        "exact": 36,
+        "mae": 0.35294117647058826,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling_pos": {
+        "n": 51,
+        "severe": 14,
+        "exact": 23,
+        "mae": 1.0588235294117647,
+        "fixed": 0,
+        "introduced": 11
+      },
+      "spelling_pos_rule": {
+        "n": 51,
+        "severe": 3,
+        "exact": 36,
+        "mae": 0.35294117647058826,
+        "fixed": 0,
+        "introduced": 0
+      }
+    },
+    "L4": {
+      "original": {
+        "n": 21,
+        "severe": 2,
+        "exact": 10,
+        "mae": 0.6666666666666666,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "original_rule": {
+        "n": 21,
+        "severe": 2,
+        "exact": 17,
+        "mae": 0.3333333333333333,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "pos": {
+        "n": 21,
+        "severe": 1,
+        "exact": 17,
+        "mae": 0.2857142857142857,
+        "fixed": 1,
+        "introduced": 0
+      },
+      "pos_rule": {
+        "n": 21,
+        "severe": 2,
+        "exact": 18,
+        "mae": 0.2857142857142857,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling": {
+        "n": 21,
+        "severe": 3,
+        "exact": 11,
+        "mae": 0.6666666666666666,
+        "fixed": 0,
+        "introduced": 1
+      },
+      "spelling_rule": {
+        "n": 21,
+        "severe": 2,
+        "exact": 16,
+        "mae": 0.38095238095238093,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling_pos": {
+        "n": 21,
+        "severe": 2,
+        "exact": 14,
+        "mae": 0.47619047619047616,
+        "fixed": 1,
+        "introduced": 1
+      },
+      "spelling_pos_rule": {
+        "n": 21,
+        "severe": 2,
+        "exact": 18,
+        "mae": 0.2857142857142857,
+        "fixed": 0,
+        "introduced": 0
+      }
+    },
+    "L5": {
+      "original": {
+        "n": 22,
+        "severe": 6,
+        "exact": 0,
+        "mae": 1.3181818181818181,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "original_rule": {
+        "n": 22,
+        "severe": 3,
+        "exact": 0,
+        "mae": 1.2272727272727273,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "pos": {
+        "n": 22,
+        "severe": 3,
+        "exact": 1,
+        "mae": 1.1818181818181819,
+        "fixed": 4,
+        "introduced": 1
+      },
+      "pos_rule": {
+        "n": 22,
+        "severe": 3,
+        "exact": 0,
+        "mae": 1.2272727272727273,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling": {
+        "n": 22,
+        "severe": 8,
+        "exact": 1,
+        "mae": 1.3181818181818181,
+        "fixed": 0,
+        "introduced": 2
+      },
+      "spelling_rule": {
+        "n": 22,
+        "severe": 3,
+        "exact": 0,
+        "mae": 1.2272727272727273,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling_pos": {
+        "n": 22,
+        "severe": 3,
+        "exact": 6,
+        "mae": 0.9090909090909091,
+        "fixed": 4,
+        "introduced": 1
+      },
+      "spelling_pos_rule": {
+        "n": 22,
+        "severe": 3,
+        "exact": 0,
+        "mae": 1.2272727272727273,
+        "fixed": 0,
+        "introduced": 0
+      }
+    },
+    "defined_0": {
+      "original": {
+        "n": 23,
+        "severe": 3,
+        "exact": 14,
+        "mae": 0.6086956521739131,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "original_rule": {
+        "n": 23,
+        "severe": 2,
+        "exact": 15,
+        "mae": 0.4782608695652174,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "pos": {
+        "n": 23,
+        "severe": 3,
+        "exact": 14,
+        "mae": 0.6086956521739131,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "pos_rule": {
+        "n": 23,
+        "severe": 2,
+        "exact": 15,
+        "mae": 0.4782608695652174,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling": {
+        "n": 23,
+        "severe": 3,
+        "exact": 12,
+        "mae": 0.7391304347826086,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling_rule": {
+        "n": 23,
+        "severe": 2,
+        "exact": 15,
+        "mae": 0.4782608695652174,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling_pos": {
+        "n": 23,
+        "severe": 3,
+        "exact": 12,
+        "mae": 0.7391304347826086,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling_pos_rule": {
+        "n": 23,
+        "severe": 2,
+        "exact": 15,
+        "mae": 0.4782608695652174,
+        "fixed": 0,
+        "introduced": 0
+      }
+    },
+    "defined_1": {
+      "original": {
+        "n": 127,
+        "severe": 11,
+        "exact": 58,
+        "mae": 0.6377952755905512,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "original_rule": {
+        "n": 127,
+        "severe": 8,
+        "exact": 71,
+        "mae": 0.5196850393700787,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "pos": {
+        "n": 127,
+        "severe": 21,
+        "exact": 48,
+        "mae": 0.84251968503937,
+        "fixed": 7,
+        "introduced": 17
+      },
+      "pos_rule": {
+        "n": 127,
+        "severe": 9,
+        "exact": 71,
+        "mae": 0.5275590551181102,
+        "fixed": 0,
+        "introduced": 1
+      },
+      "spelling": {
+        "n": 127,
+        "severe": 12,
+        "exact": 55,
+        "mae": 0.6614173228346457,
+        "fixed": 2,
+        "introduced": 3
+      },
+      "spelling_rule": {
+        "n": 127,
+        "severe": 8,
+        "exact": 70,
+        "mae": 0.5275590551181102,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling_pos": {
+        "n": 127,
+        "severe": 30,
+        "exact": 45,
+        "mae": 0.9763779527559056,
+        "fixed": 7,
+        "introduced": 26
+      },
+      "spelling_pos_rule": {
+        "n": 127,
+        "severe": 9,
+        "exact": 71,
+        "mae": 0.5275590551181102,
+        "fixed": 0,
+        "introduced": 1
+      }
+    }
+  },
+  "50": {
+    "all": {
+      "original": {
+        "n": 50,
+        "severe": 9,
+        "exact": 19,
+        "mae": 0.84,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "original_rule": {
+        "n": 50,
+        "severe": 8,
+        "exact": 10,
+        "mae": 0.98,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "pos": {
+        "n": 50,
+        "severe": 12,
+        "exact": 15,
+        "mae": 0.94,
+        "fixed": 1,
+        "introduced": 4
+      },
+      "pos_rule": {
+        "n": 50,
+        "severe": 11,
+        "exact": 10,
+        "mae": 1.04,
+        "fixed": 0,
+        "introduced": 3
+      },
+      "spelling": {
+        "n": 50,
+        "severe": 14,
+        "exact": 14,
+        "mae": 1.04,
+        "fixed": 1,
+        "introduced": 6
+      },
+      "spelling_rule": {
+        "n": 50,
+        "severe": 8,
+        "exact": 9,
+        "mae": 1.0,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling_pos": {
+        "n": 50,
+        "severe": 18,
+        "exact": 9,
+        "mae": 1.2,
+        "fixed": 2,
+        "introduced": 11
+      },
+      "spelling_pos_rule": {
+        "n": 50,
+        "severe": 11,
+        "exact": 9,
+        "mae": 1.06,
+        "fixed": 0,
+        "introduced": 3
+      }
+    },
+    "competing": {
+      "original": {
+        "n": 2,
+        "severe": 1,
+        "exact": 0,
+        "mae": 2.5,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "original_rule": {
+        "n": 2,
+        "severe": 1,
+        "exact": 0,
+        "mae": 2.0,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "pos": {
+        "n": 2,
+        "severe": 0,
+        "exact": 0,
+        "mae": 1.0,
+        "fixed": 1,
+        "introduced": 0
+      },
+      "pos_rule": {
+        "n": 2,
+        "severe": 1,
+        "exact": 0,
+        "mae": 2.0,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling": {
+        "n": 2,
+        "severe": 1,
+        "exact": 0,
+        "mae": 2.0,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling_rule": {
+        "n": 2,
+        "severe": 1,
+        "exact": 0,
+        "mae": 2.0,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling_pos": {
+        "n": 2,
+        "severe": 1,
+        "exact": 0,
+        "mae": 1.5,
+        "fixed": 1,
+        "introduced": 1
+      },
+      "spelling_pos_rule": {
+        "n": 2,
+        "severe": 1,
+        "exact": 0,
+        "mae": 2.0,
+        "fixed": 0,
+        "introduced": 0
+      }
+    },
+    "eligible": {
+      "original": {
+        "n": 17,
+        "severe": 3,
+        "exact": 7,
+        "mae": 0.7647058823529411,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "original_rule": {
+        "n": 17,
+        "severe": 3,
+        "exact": 2,
+        "mae": 1.0588235294117647,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "pos": {
+        "n": 17,
+        "severe": 6,
+        "exact": 4,
+        "mae": 1.1176470588235294,
+        "fixed": 0,
+        "introduced": 3
+      },
+      "pos_rule": {
+        "n": 17,
+        "severe": 6,
+        "exact": 2,
+        "mae": 1.2352941176470589,
+        "fixed": 0,
+        "introduced": 3
+      },
+      "spelling": {
+        "n": 17,
+        "severe": 6,
+        "exact": 6,
+        "mae": 1.0,
+        "fixed": 0,
+        "introduced": 3
+      },
+      "spelling_rule": {
+        "n": 17,
+        "severe": 3,
+        "exact": 1,
+        "mae": 1.1176470588235294,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling_pos": {
+        "n": 17,
+        "severe": 9,
+        "exact": 3,
+        "mae": 1.3529411764705883,
+        "fixed": 0,
+        "introduced": 6
+      },
+      "spelling_pos_rule": {
+        "n": 17,
+        "severe": 6,
+        "exact": 1,
+        "mae": 1.2941176470588236,
+        "fixed": 0,
+        "introduced": 3
+      }
+    },
+    "L1": {
+      "original": {
+        "n": 0,
+        "severe": 0,
+        "exact": 0,
+        "mae": null,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "original_rule": {
+        "n": 0,
+        "severe": 0,
+        "exact": 0,
+        "mae": null,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "pos": {
+        "n": 0,
+        "severe": 0,
+        "exact": 0,
+        "mae": null,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "pos_rule": {
+        "n": 0,
+        "severe": 0,
+        "exact": 0,
+        "mae": null,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling": {
+        "n": 0,
+        "severe": 0,
+        "exact": 0,
+        "mae": null,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling_rule": {
+        "n": 0,
+        "severe": 0,
+        "exact": 0,
+        "mae": null,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling_pos": {
+        "n": 0,
+        "severe": 0,
+        "exact": 0,
+        "mae": null,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling_pos_rule": {
+        "n": 0,
+        "severe": 0,
+        "exact": 0,
+        "mae": null,
+        "fixed": 0,
+        "introduced": 0
+      }
+    },
+    "L4": {
+      "original": {
+        "n": 9,
+        "severe": 1,
+        "exact": 6,
+        "mae": 0.4444444444444444,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "original_rule": {
+        "n": 9,
+        "severe": 0,
+        "exact": 9,
+        "mae": 0.0,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "pos": {
+        "n": 9,
+        "severe": 1,
+        "exact": 6,
+        "mae": 0.4444444444444444,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "pos_rule": {
+        "n": 9,
+        "severe": 0,
+        "exact": 9,
+        "mae": 0.0,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling": {
+        "n": 9,
+        "severe": 2,
+        "exact": 3,
+        "mae": 0.8888888888888888,
+        "fixed": 0,
+        "introduced": 1
+      },
+      "spelling_rule": {
+        "n": 9,
+        "severe": 0,
+        "exact": 8,
+        "mae": 0.1111111111111111,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling_pos": {
+        "n": 9,
+        "severe": 2,
+        "exact": 3,
+        "mae": 0.8888888888888888,
+        "fixed": 0,
+        "introduced": 1
+      },
+      "spelling_pos_rule": {
+        "n": 9,
+        "severe": 0,
+        "exact": 8,
+        "mae": 0.1111111111111111,
+        "fixed": 0,
+        "introduced": 0
+      }
+    },
+    "L5": {
+      "original": {
+        "n": 6,
+        "severe": 1,
+        "exact": 1,
+        "mae": 1.3333333333333333,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "original_rule": {
+        "n": 6,
+        "severe": 1,
+        "exact": 0,
+        "mae": 1.3333333333333333,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "pos": {
+        "n": 6,
+        "severe": 0,
+        "exact": 1,
+        "mae": 0.8333333333333334,
+        "fixed": 1,
+        "introduced": 0
+      },
+      "pos_rule": {
+        "n": 6,
+        "severe": 1,
+        "exact": 0,
+        "mae": 1.3333333333333333,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling": {
+        "n": 6,
+        "severe": 1,
+        "exact": 2,
+        "mae": 1.0,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling_rule": {
+        "n": 6,
+        "severe": 1,
+        "exact": 0,
+        "mae": 1.3333333333333333,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling_pos": {
+        "n": 6,
+        "severe": 0,
+        "exact": 2,
+        "mae": 0.6666666666666666,
+        "fixed": 1,
+        "introduced": 0
+      },
+      "spelling_pos_rule": {
+        "n": 6,
+        "severe": 1,
+        "exact": 0,
+        "mae": 1.3333333333333333,
+        "fixed": 0,
+        "introduced": 0
+      }
+    },
+    "defined_0": {
+      "original": {
+        "n": 38,
+        "severe": 7,
+        "exact": 12,
+        "mae": 0.868421052631579,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "original_rule": {
+        "n": 38,
+        "severe": 5,
+        "exact": 8,
+        "mae": 0.9210526315789473,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "pos": {
+        "n": 38,
+        "severe": 7,
+        "exact": 12,
+        "mae": 0.868421052631579,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "pos_rule": {
+        "n": 38,
+        "severe": 5,
+        "exact": 8,
+        "mae": 0.9210526315789473,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling": {
+        "n": 38,
+        "severe": 12,
+        "exact": 7,
+        "mae": 1.1578947368421053,
+        "fixed": 1,
+        "introduced": 6
+      },
+      "spelling_rule": {
+        "n": 38,
+        "severe": 5,
+        "exact": 7,
+        "mae": 0.9473684210526315,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling_pos": {
+        "n": 38,
+        "severe": 12,
+        "exact": 7,
+        "mae": 1.1578947368421053,
+        "fixed": 1,
+        "introduced": 6
+      },
+      "spelling_pos_rule": {
+        "n": 38,
+        "severe": 5,
+        "exact": 7,
+        "mae": 0.9473684210526315,
+        "fixed": 0,
+        "introduced": 0
+      }
+    },
+    "defined_1": {
+      "original": {
+        "n": 12,
+        "severe": 2,
+        "exact": 7,
+        "mae": 0.75,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "original_rule": {
+        "n": 12,
+        "severe": 3,
+        "exact": 2,
+        "mae": 1.1666666666666667,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "pos": {
+        "n": 12,
+        "severe": 5,
+        "exact": 3,
+        "mae": 1.1666666666666667,
+        "fixed": 1,
+        "introduced": 4
+      },
+      "pos_rule": {
+        "n": 12,
+        "severe": 6,
+        "exact": 2,
+        "mae": 1.4166666666666667,
+        "fixed": 0,
+        "introduced": 3
+      },
+      "spelling": {
+        "n": 12,
+        "severe": 2,
+        "exact": 7,
+        "mae": 0.6666666666666666,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling_rule": {
+        "n": 12,
+        "severe": 3,
+        "exact": 2,
+        "mae": 1.1666666666666667,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "spelling_pos": {
+        "n": 12,
+        "severe": 6,
+        "exact": 2,
+        "mae": 1.3333333333333333,
+        "fixed": 1,
+        "introduced": 5
+      },
+      "spelling_pos_rule": {
+        "n": 12,
+        "severe": 6,
+        "exact": 2,
+        "mae": 1.4166666666666667,
+        "fixed": 0,
+        "introduced": 3
+      }
+    }
+  }
+}
