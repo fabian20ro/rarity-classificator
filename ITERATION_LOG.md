@@ -2338,3 +2338,9 @@ and abbreviations add two false alarms. CoRoLa aggregate case control reduces
 excess only. Relaxed D1 plus spelling/POS reaches 9/150 and 8/50 severe.
 Ruff clean, 16 TDD tests, 1623 passed, 78 skipped, 479 subtests passed.
 Extraction and replay byte-identical. No LLM, rating, DB or upload operations.
+
+2026-12-17 — Combined offline export. TDD, 14 new cases. Cross-checked
+1,000 identities, baselines and ratings with the November comparison.
+Both replay modes match, previous D1 gap results unchanged. 1,637 passed,
+78 skipped, 479 subtests passed. 32 automatic changes after human priority.
+No inference, new ratings, database access or upload.

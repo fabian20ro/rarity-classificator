@@ -1,0 +1,39 @@
+{
+  "upload_allowed": false,
+  "export_sha256": "a28833176400dc97e9659ffc5f2c4b95bad624cbfab03f04593ff78bf3fa3434",
+  "cohorts": {
+    "reviewed": {
+      "n": 50,
+      "automatic_sources": {
+        "fallback": 39,
+        "wordfreq": 5,
+        "d1_documents": 6
+      },
+      "evidence_gaps": {
+        "single_context": 3,
+        "no_context": 9,
+        "no_matching_pair": 16
+      },
+      "automatic_changes": 6,
+      "final_changes": 40,
+      "overrides": 39
+    },
+    "unlabelled": {
+      "n": 950,
+      "automatic_sources": {
+        "fallback": 781,
+        "wordfreq": 137,
+        "d1_documents": 25,
+        "spelling_pos": 7
+      },
+      "evidence_gaps": {
+        "no_context": 537,
+        "no_matching_pair": 87,
+        "single_context": 75
+      },
+      "automatic_changes": 32,
+      "final_changes": 32,
+      "overrides": 0
+    }
+  }
+}

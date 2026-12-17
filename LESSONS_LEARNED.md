@@ -793,3 +793,7 @@ Selecting just the first matching lemma can conceal the disagreement.
 2026-12-16 — FineWeb snippets lose case before storage. The existing CoRoLa
 ZIP retains a separate case-sensitive word list. Count capitalized tokens
 before normalization and keep this research-only signal out of production.
+
+2026-12-17 — Size the evidence backlog by exact form after validating
+agreement across POS rows. The frozen inventory has 77,698 records but
+75,147 forms. Two raw documents only qualify a form for POS screening.
