@@ -2417,3 +2417,11 @@ signal forms with lexical support lack both arms, including the 1,770
 strict subset. Independently checked IDs, spelling alternatives and the
 missing set. CSV replay identical. 1,672 tests and 479 subtests passed,
 78 skipped. No inference, score edits or DB access.
+
+### 2026-12-18 — Private strict Nemotron input preflight
+
+Confirmed #118 in main. Prepared 1,770 pairs and verified all request
+hashes, links and control differences. Held iest and mula. Regenerated
+byte-identical private outputs. Vocabulary-only counts calibrated against
+692 archived requests. 1,677 tests and 479 subtests passed, 78 skipped.
+No inference, score edits or DB access.

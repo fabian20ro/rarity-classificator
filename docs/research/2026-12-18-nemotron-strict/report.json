@@ -1,0 +1,28 @@
+{
+  "above_4096": 0,
+  "calibration": {
+    "allowance": 512,
+    "max_offset": 106,
+    "min_offset": 106,
+    "records": 692
+  },
+  "forms": 1770,
+  "ids": 1867,
+  "max_control": 632,
+  "max_defined": 2149,
+  "question_sha256": "cd4b1311516879daa3eba95d408fb3dc7004f85103b48ae839a6220df9ae3f1f",
+  "sense_status": {
+    "gender": 21,
+    "included": 4750,
+    "transitivity": 55
+  },
+  "sha256": {
+    "first.csv": "c8802f12c50d08b8ce34c29c69486cf6ce3ba0f781dc4a21d9b5cce1777363ca",
+    "forms.csv": "6bba4f5037640cdadf8dd52322be8f073540bad485249f61e66af6e5ec89d236",
+    "links.csv": "fec16206ad0bcf9783901c6a47f2681e447444e55c14bea9f22432e2390fe183"
+  },
+  "statuses": {
+    "hold_partial": 2,
+    "ready": 1768
+  }
+}
