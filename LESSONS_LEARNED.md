@@ -887,3 +887,9 @@ The incoherent colora snippet scored 0.9664. Moving the pair minimum
 from .90 to .95 lost two supported pairs without removing this error.
 Track text quality separately from confidence and report recall against
 all audit positives, including pairs missed before filtering.
+
+### 2026-12-18 — Measure incremental filtering on the same pairs
+
+Strict window length caught one false confirmation and lost one correct
+one, both already below .90. Compare retained identities against the
+confidence-only control to avoid double counting upstream abstentions.

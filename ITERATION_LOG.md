@@ -2462,3 +2462,12 @@ Fixed grids before replay. Independently verified all 13 rows from
 correct ones. At .60 removed two with no losses. Updated plan.
 Offline suite 1,715 passed, 479 subtests passed, 78 skipped.
 No LLM calls, database access or operational changes.
+
+### 2026-12-18 — Context quality before 90% confidence
+
+Fixed filters in 6f3db48, extracted 100 text-free feature rows twice
+with identical bytes. Independently checked all six comparisons.
+No additional false removals or correct losses at 90%. FineWeb stores
+only two snippets for each of the 21 audit positives. Updated plan.
+Offline suite 1,717 passed, 479 subtests passed, 78 skipped.
+No LLM calls, database access or operational changes.
