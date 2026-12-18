@@ -1,0 +1,866 @@
+{
+  "150": {
+    "all": {
+      "without": {
+        "n": 132,
+        "severe": 21,
+        "exact": 52,
+        "mae": 0.8181818181818182,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "with_senses": {
+        "n": 132,
+        "severe": 11,
+        "exact": 61,
+        "mae": 0.6287878787878788,
+        "fixed": 17,
+        "introduced": 7
+      },
+      "guarded_vs_with": {
+        "n": 132,
+        "severe": 22,
+        "exact": 52,
+        "mae": 0.8106060606060606,
+        "fixed": 0,
+        "introduced": 11
+      }
+    },
+    "drop_ge2": {
+      "without": {
+        "n": 15,
+        "severe": 11,
+        "exact": 0,
+        "mae": 2.0,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "with_senses": {
+        "n": 15,
+        "severe": 0,
+        "exact": 9,
+        "mae": 0.4,
+        "fixed": 11,
+        "introduced": 0
+      },
+      "guarded_vs_with": {
+        "n": 15,
+        "severe": 11,
+        "exact": 0,
+        "mae": 2.0,
+        "fixed": 0,
+        "introduced": 11
+      }
+    },
+    "drop_one": {
+      "without": {
+        "n": 37,
+        "severe": 6,
+        "exact": 12,
+        "mae": 0.8648648648648649,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "with_senses": {
+        "n": 37,
+        "severe": 6,
+        "exact": 14,
+        "mae": 0.7837837837837838,
+        "fixed": 5,
+        "introduced": 5
+      },
+      "guarded_vs_with": {
+        "n": 37,
+        "severe": 6,
+        "exact": 14,
+        "mae": 0.7837837837837838,
+        "fixed": 0,
+        "introduced": 0
+      }
+    },
+    "rise": {
+      "without": {
+        "n": 12,
+        "severe": 2,
+        "exact": 5,
+        "mae": 0.9166666666666666,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "with_senses": {
+        "n": 12,
+        "severe": 3,
+        "exact": 3,
+        "mae": 1.0833333333333333,
+        "fixed": 1,
+        "introduced": 2
+      },
+      "guarded_vs_with": {
+        "n": 12,
+        "severe": 3,
+        "exact": 3,
+        "mae": 1.0833333333333333,
+        "fixed": 0,
+        "introduced": 0
+      }
+    },
+    "initial": {
+      "without": {
+        "n": 127,
+        "severe": 21,
+        "exact": 48,
+        "mae": 0.84251968503937,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "with_senses": {
+        "n": 127,
+        "severe": 11,
+        "exact": 58,
+        "mae": 0.6377952755905512,
+        "fixed": 17,
+        "introduced": 7
+      },
+      "guarded_vs_with": {
+        "n": 127,
+        "severe": 22,
+        "exact": 49,
+        "mae": 0.8267716535433071,
+        "fixed": 0,
+        "introduced": 11
+      }
+    },
+    "recovered": {
+      "without": {
+        "n": 5,
+        "severe": 0,
+        "exact": 4,
+        "mae": 0.2,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "with_senses": {
+        "n": 5,
+        "severe": 0,
+        "exact": 3,
+        "mae": 0.4,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "guarded_vs_with": {
+        "n": 5,
+        "severe": 0,
+        "exact": 3,
+        "mae": 0.4,
+        "fixed": 0,
+        "introduced": 0
+      }
+    },
+    "L1": {
+      "without": {
+        "n": 39,
+        "severe": 10,
+        "exact": 19,
+        "mae": 0.8974358974358975,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "with_senses": {
+        "n": 39,
+        "severe": 2,
+        "exact": 23,
+        "mae": 0.46153846153846156,
+        "fixed": 9,
+        "introduced": 1
+      },
+      "guarded_vs_with": {
+        "n": 39,
+        "severe": 8,
+        "exact": 19,
+        "mae": 0.8205128205128205,
+        "fixed": 0,
+        "introduced": 6
+      }
+    },
+    "L2": {
+      "without": {
+        "n": 29,
+        "severe": 8,
+        "exact": 10,
+        "mae": 0.9310344827586207,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "with_senses": {
+        "n": 29,
+        "severe": 2,
+        "exact": 21,
+        "mae": 0.3448275862068966,
+        "fixed": 7,
+        "introduced": 1
+      },
+      "guarded_vs_with": {
+        "n": 29,
+        "severe": 7,
+        "exact": 16,
+        "mae": 0.6896551724137931,
+        "fixed": 0,
+        "introduced": 5
+      }
+    },
+    "L3": {
+      "without": {
+        "n": 25,
+        "severe": 1,
+        "exact": 5,
+        "mae": 0.84,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "with_senses": {
+        "n": 25,
+        "severe": 1,
+        "exact": 7,
+        "mae": 0.76,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "guarded_vs_with": {
+        "n": 25,
+        "severe": 1,
+        "exact": 7,
+        "mae": 0.76,
+        "fixed": 0,
+        "introduced": 0
+      }
+    },
+    "L4": {
+      "without": {
+        "n": 20,
+        "severe": 0,
+        "exact": 17,
+        "mae": 0.15,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "with_senses": {
+        "n": 20,
+        "severe": 1,
+        "exact": 10,
+        "mae": 0.55,
+        "fixed": 0,
+        "introduced": 1
+      },
+      "guarded_vs_with": {
+        "n": 20,
+        "severe": 1,
+        "exact": 10,
+        "mae": 0.55,
+        "fixed": 0,
+        "introduced": 0
+      }
+    },
+    "L5": {
+      "without": {
+        "n": 19,
+        "severe": 2,
+        "exact": 1,
+        "mae": 1.1578947368421053,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "with_senses": {
+        "n": 19,
+        "severe": 5,
+        "exact": 0,
+        "mae": 1.3157894736842106,
+        "fixed": 1,
+        "introduced": 4
+      },
+      "guarded_vs_with": {
+        "n": 19,
+        "severe": 5,
+        "exact": 0,
+        "mae": 1.3157894736842106,
+        "fixed": 0,
+        "introduced": 0
+      }
+    }
+  },
+  "50": {
+    "all": {
+      "without": {
+        "n": 21,
+        "severe": 6,
+        "exact": 7,
+        "mae": 0.9523809523809523,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "with_senses": {
+        "n": 21,
+        "severe": 3,
+        "exact": 14,
+        "mae": 0.5714285714285714,
+        "fixed": 5,
+        "introduced": 2
+      },
+      "guarded_vs_with": {
+        "n": 21,
+        "severe": 6,
+        "exact": 10,
+        "mae": 0.8095238095238095,
+        "fixed": 2,
+        "introduced": 5
+      }
+    },
+    "drop_ge2": {
+      "without": {
+        "n": 8,
+        "severe": 5,
+        "exact": 1,
+        "mae": 1.5,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "with_senses": {
+        "n": 8,
+        "severe": 2,
+        "exact": 5,
+        "mae": 0.875,
+        "fixed": 5,
+        "introduced": 2
+      },
+      "guarded_vs_with": {
+        "n": 8,
+        "severe": 5,
+        "exact": 1,
+        "mae": 1.5,
+        "fixed": 2,
+        "introduced": 5
+      }
+    },
+    "drop_one": {
+      "without": {
+        "n": 3,
+        "severe": 0,
+        "exact": 0,
+        "mae": 1.0,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "with_senses": {
+        "n": 3,
+        "severe": 0,
+        "exact": 3,
+        "mae": 0.0,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "guarded_vs_with": {
+        "n": 3,
+        "severe": 0,
+        "exact": 3,
+        "mae": 0.0,
+        "fixed": 0,
+        "introduced": 0
+      }
+    },
+    "rise": {
+      "without": {
+        "n": 0,
+        "severe": 0,
+        "exact": 0,
+        "mae": null,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "with_senses": {
+        "n": 0,
+        "severe": 0,
+        "exact": 0,
+        "mae": null,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "guarded_vs_with": {
+        "n": 0,
+        "severe": 0,
+        "exact": 0,
+        "mae": null,
+        "fixed": 0,
+        "introduced": 0
+      }
+    },
+    "initial": {
+      "without": {
+        "n": 12,
+        "severe": 5,
+        "exact": 3,
+        "mae": 1.1666666666666667,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "with_senses": {
+        "n": 12,
+        "severe": 2,
+        "exact": 7,
+        "mae": 0.75,
+        "fixed": 4,
+        "introduced": 1
+      },
+      "guarded_vs_with": {
+        "n": 12,
+        "severe": 5,
+        "exact": 3,
+        "mae": 1.1666666666666667,
+        "fixed": 1,
+        "introduced": 4
+      }
+    },
+    "recovered": {
+      "without": {
+        "n": 9,
+        "severe": 1,
+        "exact": 4,
+        "mae": 0.6666666666666666,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "with_senses": {
+        "n": 9,
+        "severe": 1,
+        "exact": 7,
+        "mae": 0.3333333333333333,
+        "fixed": 1,
+        "introduced": 1
+      },
+      "guarded_vs_with": {
+        "n": 9,
+        "severe": 1,
+        "exact": 7,
+        "mae": 0.3333333333333333,
+        "fixed": 1,
+        "introduced": 1
+      }
+    },
+    "L1": {
+      "without": {
+        "n": 0,
+        "severe": 0,
+        "exact": 0,
+        "mae": null,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "with_senses": {
+        "n": 0,
+        "severe": 0,
+        "exact": 0,
+        "mae": null,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "guarded_vs_with": {
+        "n": 0,
+        "severe": 0,
+        "exact": 0,
+        "mae": null,
+        "fixed": 0,
+        "introduced": 0
+      }
+    },
+    "L2": {
+      "without": {
+        "n": 9,
+        "severe": 6,
+        "exact": 2,
+        "mae": 1.4444444444444444,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "with_senses": {
+        "n": 9,
+        "severe": 1,
+        "exact": 8,
+        "mae": 0.2222222222222222,
+        "fixed": 5,
+        "introduced": 0
+      },
+      "guarded_vs_with": {
+        "n": 9,
+        "severe": 6,
+        "exact": 3,
+        "mae": 1.3333333333333333,
+        "fixed": 0,
+        "introduced": 5
+      }
+    },
+    "L3": {
+      "without": {
+        "n": 7,
+        "severe": 0,
+        "exact": 2,
+        "mae": 0.7142857142857143,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "with_senses": {
+        "n": 7,
+        "severe": 0,
+        "exact": 4,
+        "mae": 0.42857142857142855,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "guarded_vs_with": {
+        "n": 7,
+        "severe": 0,
+        "exact": 4,
+        "mae": 0.42857142857142855,
+        "fixed": 0,
+        "introduced": 0
+      }
+    },
+    "L4": {
+      "without": {
+        "n": 3,
+        "severe": 0,
+        "exact": 3,
+        "mae": 0.0,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "with_senses": {
+        "n": 3,
+        "severe": 1,
+        "exact": 2,
+        "mae": 0.6666666666666666,
+        "fixed": 0,
+        "introduced": 1
+      },
+      "guarded_vs_with": {
+        "n": 3,
+        "severe": 0,
+        "exact": 3,
+        "mae": 0.0,
+        "fixed": 1,
+        "introduced": 0
+      }
+    },
+    "L5": {
+      "without": {
+        "n": 2,
+        "severe": 0,
+        "exact": 0,
+        "mae": 1.0,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "with_senses": {
+        "n": 2,
+        "severe": 1,
+        "exact": 0,
+        "mae": 2.5,
+        "fixed": 0,
+        "introduced": 1
+      },
+      "guarded_vs_with": {
+        "n": 2,
+        "severe": 0,
+        "exact": 0,
+        "mae": 1.0,
+        "fixed": 1,
+        "introduced": 0
+      }
+    }
+  },
+  "all": {
+    "all": {
+      "without": {
+        "n": 153,
+        "severe": 27,
+        "exact": 59,
+        "mae": 0.8366013071895425,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "with_senses": {
+        "n": 153,
+        "severe": 14,
+        "exact": 75,
+        "mae": 0.6209150326797386,
+        "fixed": 22,
+        "introduced": 9
+      },
+      "guarded_vs_with": {
+        "n": 153,
+        "severe": 28,
+        "exact": 62,
+        "mae": 0.8104575163398693,
+        "fixed": 2,
+        "introduced": 16
+      }
+    },
+    "drop_ge2": {
+      "without": {
+        "n": 23,
+        "severe": 16,
+        "exact": 1,
+        "mae": 1.826086956521739,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "with_senses": {
+        "n": 23,
+        "severe": 2,
+        "exact": 14,
+        "mae": 0.5652173913043478,
+        "fixed": 16,
+        "introduced": 2
+      },
+      "guarded_vs_with": {
+        "n": 23,
+        "severe": 16,
+        "exact": 1,
+        "mae": 1.826086956521739,
+        "fixed": 2,
+        "introduced": 16
+      }
+    },
+    "drop_one": {
+      "without": {
+        "n": 40,
+        "severe": 6,
+        "exact": 12,
+        "mae": 0.875,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "with_senses": {
+        "n": 40,
+        "severe": 6,
+        "exact": 17,
+        "mae": 0.725,
+        "fixed": 5,
+        "introduced": 5
+      },
+      "guarded_vs_with": {
+        "n": 40,
+        "severe": 6,
+        "exact": 17,
+        "mae": 0.725,
+        "fixed": 0,
+        "introduced": 0
+      }
+    },
+    "rise": {
+      "without": {
+        "n": 12,
+        "severe": 2,
+        "exact": 5,
+        "mae": 0.9166666666666666,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "with_senses": {
+        "n": 12,
+        "severe": 3,
+        "exact": 3,
+        "mae": 1.0833333333333333,
+        "fixed": 1,
+        "introduced": 2
+      },
+      "guarded_vs_with": {
+        "n": 12,
+        "severe": 3,
+        "exact": 3,
+        "mae": 1.0833333333333333,
+        "fixed": 0,
+        "introduced": 0
+      }
+    },
+    "initial": {
+      "without": {
+        "n": 139,
+        "severe": 26,
+        "exact": 51,
+        "mae": 0.8705035971223022,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "with_senses": {
+        "n": 139,
+        "severe": 13,
+        "exact": 65,
+        "mae": 0.6474820143884892,
+        "fixed": 21,
+        "introduced": 8
+      },
+      "guarded_vs_with": {
+        "n": 139,
+        "severe": 27,
+        "exact": 52,
+        "mae": 0.8561151079136691,
+        "fixed": 1,
+        "introduced": 15
+      }
+    },
+    "recovered": {
+      "without": {
+        "n": 14,
+        "severe": 1,
+        "exact": 8,
+        "mae": 0.5,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "with_senses": {
+        "n": 14,
+        "severe": 1,
+        "exact": 10,
+        "mae": 0.35714285714285715,
+        "fixed": 1,
+        "introduced": 1
+      },
+      "guarded_vs_with": {
+        "n": 14,
+        "severe": 1,
+        "exact": 10,
+        "mae": 0.35714285714285715,
+        "fixed": 1,
+        "introduced": 1
+      }
+    },
+    "L1": {
+      "without": {
+        "n": 39,
+        "severe": 10,
+        "exact": 19,
+        "mae": 0.8974358974358975,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "with_senses": {
+        "n": 39,
+        "severe": 2,
+        "exact": 23,
+        "mae": 0.46153846153846156,
+        "fixed": 9,
+        "introduced": 1
+      },
+      "guarded_vs_with": {
+        "n": 39,
+        "severe": 8,
+        "exact": 19,
+        "mae": 0.8205128205128205,
+        "fixed": 0,
+        "introduced": 6
+      }
+    },
+    "L2": {
+      "without": {
+        "n": 38,
+        "severe": 14,
+        "exact": 12,
+        "mae": 1.0526315789473684,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "with_senses": {
+        "n": 38,
+        "severe": 3,
+        "exact": 29,
+        "mae": 0.3157894736842105,
+        "fixed": 12,
+        "introduced": 1
+      },
+      "guarded_vs_with": {
+        "n": 38,
+        "severe": 13,
+        "exact": 19,
+        "mae": 0.8421052631578947,
+        "fixed": 0,
+        "introduced": 10
+      }
+    },
+    "L3": {
+      "without": {
+        "n": 32,
+        "severe": 1,
+        "exact": 7,
+        "mae": 0.8125,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "with_senses": {
+        "n": 32,
+        "severe": 1,
+        "exact": 11,
+        "mae": 0.6875,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "guarded_vs_with": {
+        "n": 32,
+        "severe": 1,
+        "exact": 11,
+        "mae": 0.6875,
+        "fixed": 0,
+        "introduced": 0
+      }
+    },
+    "L4": {
+      "without": {
+        "n": 23,
+        "severe": 0,
+        "exact": 20,
+        "mae": 0.13043478260869565,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "with_senses": {
+        "n": 23,
+        "severe": 2,
+        "exact": 12,
+        "mae": 0.5652173913043478,
+        "fixed": 0,
+        "introduced": 2
+      },
+      "guarded_vs_with": {
+        "n": 23,
+        "severe": 1,
+        "exact": 13,
+        "mae": 0.4782608695652174,
+        "fixed": 1,
+        "introduced": 0
+      }
+    },
+    "L5": {
+      "without": {
+        "n": 21,
+        "severe": 2,
+        "exact": 1,
+        "mae": 1.1428571428571428,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "with_senses": {
+        "n": 21,
+        "severe": 6,
+        "exact": 0,
+        "mae": 1.4285714285714286,
+        "fixed": 1,
+        "introduced": 5
+      },
+      "guarded_vs_with": {
+        "n": 21,
+        "severe": 5,
+        "exact": 0,
+        "mae": 1.2857142857142858,
+        "fixed": 1,
+        "introduced": 0
+      }
+    }
+  }
+}

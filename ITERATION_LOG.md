@@ -2368,3 +2368,43 @@ POS only 24/12, spelling 15/14, both 33/18. Model unloaded. No DB access.
 support, 550 candidates matching observed POS. Two runs agree on every
 form and source record after ordering. Private CSVs under build/d1/lexical-audit-2026-12-18/verified.
 1,659 tests passed, 78 skipped, 479 subtests passed. No LLM or database.
+
+### 2026-12-18 — Exact lexical index
+
+TDD on private CSV exports. Reused the source audit parser, preserved
+original LOC codes and quarantined conflicting keys. Verified source and
+parent joins and the recovered set. 1,223/1,287 retained and 550/550
+integrated, 1,770 total with explicit noun gender agreement. Offline
+checks passed (1,670 tests, 479 subtests, 78 skipped). No inference,
+score edits or database access.
+
+### 2026-12-18 — Post-restart paired input check
+
+Verified PR #117 and pilot file hashes. Prepared 14 private request pairs
+in build/d1/nemotron-pairs-2026-12-18/paired (5 pilot, 9 selected).
+All controls match the original archived payloads and only senses change.
+100 senses, including 39 for masă. Check context capacity before inference.
+Partial coverage for mormăit and tifos. No model calls or DB operations.
+
+### 2026-12-18 — Nemotron recovered senses
+
+One pre-inference size rejection followed by 14 serial responses. Verified
+all 28 native medians against raw distributions and regenerated the paired
+inputs byte for byte. Severe 1 → 1, exact 8 → 10. Restored unloaded model
+state. No score or database writes. See the recovered-senses report.
+
+### 2026-12-18 — Offline paired definition effect
+
+Joined 139 initial and 14 recovered forms. Recomputed 306 medians from
+probabilities and reproduced the report byte for byte. Definitions reduced
+severe errors 21 → 11 on 132 pilot forms and 6 → 3 on 21 selected forms.
+Blocking large drops would give 22 and 6. No inference or DB access.
+
+### 2026-12-18 — Exact frequency and competing spelling simulation
+
+Checked 153 paired forms against local wordfreq, regenerated alternative
+counts and reproduced both result CSVs. Independently checked 81 rows.
+The 4 → 3 union avoids four severe misses on the pilot and none on the
+selected sample. Extending to larger drops loses ten useful fixes.
+Offline suite passed (1,670 tests, 479 subtests, 78 skipped). No model
+calls, scoring changes or database access.

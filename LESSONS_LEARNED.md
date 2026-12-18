@@ -817,3 +817,29 @@ operations. A page may include a separately attributed headword with a
 different Scrabble key. Search by heading, validate each entry and LOC POS,
 and never inherit a definition from the query. In the 8,132 audit, 213 of
 552 supported forms appeared only under other Scrabble keys.
+
+### 2026-12-18 — Check noun gender before consuming lexical evidence
+
+LOC family N collapses distinct original codes. Retain the raw codes and
+check each sense separately. A matching noun sense can coexist with a
+conflicting one. Two compatible spaCy observations also do not guarantee
+membership in the exact LOC set (43/1,287 previous entries).
+
+### 2026-12-18 — LM Studio Decision input size
+
+Check physical batch size as well as context length. LM Studio rejected
+4,566 tokens with context 8,192 and physical batch 512. Setting context,
+evaluation and physical batches to 8,192 preserved all 39 senses of masă.
+
+### 2026-12-18 — Prediction shift and human error are different measures
+
+Count crossings of the absolute-error threshold separately from the size
+of the prediction shift. Four 4 → 3 shifts on true L5 introduced severe
+errors, while 16 drops of at least two levels fixed severe errors on L1–2.
+
+### 2026-12-18 — Check the support of frequency cutoffs
+
+The local Romanian wordfreq best list starts above one per million.
+No positive observation can test a threshold below that floor. Keep
+missing entries separate and check error magnitude within the severe
+bucket too (as worsens from 2 to 3 while remaining severe).
