@@ -745,3 +745,61 @@ and confusion matrices. Rebuild inherited metrics from validated rows.
 replaced in a resealed fit ledger. Derive expected IDs and groups from
 frozen partitions, check multiplicity and cover every inner candidate.
 Validation IDs belong exclusively to the reserved inner fold.
+
+**[2026-12-14]** Fixed model hash, request objects and load configuration
+did not guarantee identical D1 distributions across runs. For păpușire,
+P(4 or 5) crossed 0.5 by a small margin. Preserve distributions and
+distinguish exact offline replay from live stability.
+
+**[2026-12-14]** Two literal dictionary definitions can paraphrase one
+technical meaning. The usage_labels field also contains grammatical
+annotations. An empty-label count excluded urni and promoted boraci.
+Compare lexical coverage across cohorts before interpreting the filter.
+
+2026-12-14 — FineWeb retained contexts are capped at two here. Count distinct
+normalized document hashes per exact form and compatible POS. Zero retained
+witnesses cannot establish rarity. Compare a documents-only control to see
+both the protection and the useful corrections lost by requiring D1.
+
+2026-12-14 — Distinct normalized document hashes can still repeat the exact
+same retained snippet (vaginism in the 1,000). Check passage duplication
+separately before treating a second witness as independent support.
+
+2026-12-14 — Match usage restrictions to the observed POS before reporting
+document support. The rare verb sense of plici does not mark its two noun
+occurrences. Missing senses remain unknown even with a compatible category.
+
+2026-12-15 — Before tuning a directional override, split residual errors by
+eligible starting level. All four remaining severe true-5 errors start below
+4 and cannot be fixed by tuning the 4→3 filter.
+
+2026-12-15 — On the saved FineWeb vocabulary the IN key contains only
+„in”, although both reviewed passages use the preposition „în” without
+diacritics. Scrabble membership can miss competing running-text spellings.
+
+2026-12-15 — Separate detection from correction. A +1 move rescues only
+baseline minus reference = −2 and introduces severe errors at +1. Detecting
+a three-level underestimate cannot by itself justify a one-level correction.
+
+2026-12-15 — A Romanian spelling with final a can be a correctly written
+definite noun even when the target is a verb and an alternative ends in ă.
+Check morphology and lemma support before attributing the POS mismatch
+to diacritic loss. spaCy lemmas can disagree across passages.
+
+2026-12-16 — Require agreement within each context as well as across documents.
+For pensula the same passage contains both pensula and pensulă as spaCy lemmas.
+Selecting just the first matching lemma can conceal the disagreement.
+
+2026-12-16 — FineWeb snippets lose case before storage. The existing CoRoLa
+ZIP retains a separate case-sensitive word list. Count capitalized tokens
+before normalization and keep this research-only signal out of production.
+
+2026-12-17 — Size the evidence backlog by exact form after validating
+agreement across POS rows. The frozen inventory has 77,698 records but
+75,147 forms. Two raw documents only qualify a form for POS screening.
+
+2026-12-17 — A DEX cache path keyed by stripped spelling matched a different
+original on 1,309 of 28,145 forms. Verify exact original and parent chain
+before extending LOC categories. The extension adds 43 eligible forms.
+Check stacked PR ancestry even after GitHub reports merged. #113 reached
+the old parent branch after #112 had already landed in #102.

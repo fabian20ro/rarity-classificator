@@ -1,0 +1,418 @@
+{
+  "150": {
+    "baseline": {
+      "all": {
+        "n": 150,
+        "severe": 11,
+        "excess_error_total": 14,
+        "exact": 87
+      },
+      "true5": {
+        "n": 22,
+        "severe": 3,
+        "excess_error_total": 5,
+        "exact": 0
+      },
+      "vs_baseline": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      },
+      "vs_relaxed": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      }
+    },
+    "relaxed": {
+      "all": {
+        "n": 150,
+        "severe": 11,
+        "excess_error_total": 14,
+        "exact": 85
+      },
+      "true5": {
+        "n": 22,
+        "severe": 3,
+        "excess_error_total": 5,
+        "exact": 0
+      },
+      "vs_baseline": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      },
+      "vs_relaxed": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      }
+    },
+    "spelling": {
+      "all": {
+        "n": 150,
+        "severe": 9,
+        "excess_error_total": 12,
+        "exact": 83
+      },
+      "true5": {
+        "n": 22,
+        "severe": 2,
+        "excess_error_total": 4,
+        "exact": 0
+      },
+      "vs_baseline": {
+        "severe_avoided": 2,
+        "severe_introduced": 0
+      },
+      "vs_relaxed": {
+        "severe_avoided": 2,
+        "severe_introduced": 0
+      },
+      "flags": 4,
+      "detected": 2,
+      "within_one_flags": 2,
+      "opposite_flags": 0
+    },
+    "name": {
+      "all": {
+        "n": 150,
+        "severe": 11,
+        "excess_error_total": 14,
+        "exact": 84
+      },
+      "true5": {
+        "n": 22,
+        "severe": 3,
+        "excess_error_total": 5,
+        "exact": 0
+      },
+      "vs_baseline": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      },
+      "vs_relaxed": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      },
+      "flags": 1,
+      "detected": 0,
+      "within_one_flags": 1,
+      "opposite_flags": 0
+    },
+    "abbreviation": {
+      "all": {
+        "n": 150,
+        "severe": 11,
+        "excess_error_total": 14,
+        "exact": 84
+      },
+      "true5": {
+        "n": 22,
+        "severe": 3,
+        "excess_error_total": 5,
+        "exact": 0
+      },
+      "vs_baseline": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      },
+      "vs_relaxed": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      },
+      "flags": 1,
+      "detected": 0,
+      "within_one_flags": 1,
+      "opposite_flags": 0
+    },
+    "combined": {
+      "all": {
+        "n": 150,
+        "severe": 9,
+        "excess_error_total": 12,
+        "exact": 81
+      },
+      "true5": {
+        "n": 22,
+        "severe": 2,
+        "excess_error_total": 4,
+        "exact": 0
+      },
+      "vs_baseline": {
+        "severe_avoided": 2,
+        "severe_introduced": 0
+      },
+      "vs_relaxed": {
+        "severe_avoided": 2,
+        "severe_introduced": 0
+      },
+      "flags": 6,
+      "detected": 2,
+      "within_one_flags": 4,
+      "opposite_flags": 0
+    },
+    "case": {
+      "all": {
+        "n": 150,
+        "severe": 11,
+        "excess_error_total": 12,
+        "exact": 83
+      },
+      "true5": {
+        "n": 22,
+        "severe": 3,
+        "excess_error_total": 3,
+        "exact": 0
+      },
+      "vs_baseline": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      },
+      "vs_relaxed": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      },
+      "flags": 4,
+      "detected": 2,
+      "within_one_flags": 2,
+      "opposite_flags": 0
+    },
+    "with_case": {
+      "all": {
+        "n": 150,
+        "severe": 9,
+        "excess_error_total": 10,
+        "exact": 79
+      },
+      "true5": {
+        "n": 22,
+        "severe": 2,
+        "excess_error_total": 2,
+        "exact": 0
+      },
+      "vs_baseline": {
+        "severe_avoided": 2,
+        "severe_introduced": 0
+      },
+      "vs_relaxed": {
+        "severe_avoided": 2,
+        "severe_introduced": 0
+      },
+      "flags": 10,
+      "detected": 4,
+      "within_one_flags": 6,
+      "opposite_flags": 0
+    },
+    "case_insufficient": 0
+  },
+  "50": {
+    "baseline": {
+      "all": {
+        "n": 50,
+        "severe": 13,
+        "excess_error_total": 14,
+        "exact": 10
+      },
+      "true5": {
+        "n": 6,
+        "severe": 1,
+        "excess_error_total": 2,
+        "exact": 0
+      },
+      "vs_baseline": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      },
+      "vs_relaxed": {
+        "severe_avoided": 0,
+        "severe_introduced": 5
+      }
+    },
+    "relaxed": {
+      "all": {
+        "n": 50,
+        "severe": 8,
+        "excess_error_total": 9,
+        "exact": 11
+      },
+      "true5": {
+        "n": 6,
+        "severe": 1,
+        "excess_error_total": 2,
+        "exact": 0
+      },
+      "vs_baseline": {
+        "severe_avoided": 5,
+        "severe_introduced": 0
+      },
+      "vs_relaxed": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      }
+    },
+    "spelling": {
+      "all": {
+        "n": 50,
+        "severe": 8,
+        "excess_error_total": 9,
+        "exact": 11
+      },
+      "true5": {
+        "n": 6,
+        "severe": 1,
+        "excess_error_total": 2,
+        "exact": 0
+      },
+      "vs_baseline": {
+        "severe_avoided": 5,
+        "severe_introduced": 0
+      },
+      "vs_relaxed": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      },
+      "flags": 0,
+      "detected": 0,
+      "within_one_flags": 0,
+      "opposite_flags": 0
+    },
+    "name": {
+      "all": {
+        "n": 50,
+        "severe": 8,
+        "excess_error_total": 9,
+        "exact": 11
+      },
+      "true5": {
+        "n": 6,
+        "severe": 1,
+        "excess_error_total": 2,
+        "exact": 0
+      },
+      "vs_baseline": {
+        "severe_avoided": 5,
+        "severe_introduced": 0
+      },
+      "vs_relaxed": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      },
+      "flags": 0,
+      "detected": 0,
+      "within_one_flags": 0,
+      "opposite_flags": 0
+    },
+    "abbreviation": {
+      "all": {
+        "n": 50,
+        "severe": 8,
+        "excess_error_total": 9,
+        "exact": 11
+      },
+      "true5": {
+        "n": 6,
+        "severe": 1,
+        "excess_error_total": 2,
+        "exact": 0
+      },
+      "vs_baseline": {
+        "severe_avoided": 5,
+        "severe_introduced": 0
+      },
+      "vs_relaxed": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      },
+      "flags": 0,
+      "detected": 0,
+      "within_one_flags": 0,
+      "opposite_flags": 0
+    },
+    "combined": {
+      "all": {
+        "n": 50,
+        "severe": 8,
+        "excess_error_total": 9,
+        "exact": 11
+      },
+      "true5": {
+        "n": 6,
+        "severe": 1,
+        "excess_error_total": 2,
+        "exact": 0
+      },
+      "vs_baseline": {
+        "severe_avoided": 5,
+        "severe_introduced": 0
+      },
+      "vs_relaxed": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      },
+      "flags": 0,
+      "detected": 0,
+      "within_one_flags": 0,
+      "opposite_flags": 0
+    },
+    "case": {
+      "all": {
+        "n": 50,
+        "severe": 8,
+        "excess_error_total": 9,
+        "exact": 11
+      },
+      "true5": {
+        "n": 6,
+        "severe": 1,
+        "excess_error_total": 2,
+        "exact": 0
+      },
+      "vs_baseline": {
+        "severe_avoided": 5,
+        "severe_introduced": 0
+      },
+      "vs_relaxed": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      },
+      "flags": 0,
+      "detected": 0,
+      "within_one_flags": 0,
+      "opposite_flags": 0
+    },
+    "with_case": {
+      "all": {
+        "n": 50,
+        "severe": 8,
+        "excess_error_total": 9,
+        "exact": 11
+      },
+      "true5": {
+        "n": 6,
+        "severe": 1,
+        "excess_error_total": 2,
+        "exact": 0
+      },
+      "vs_baseline": {
+        "severe_avoided": 5,
+        "severe_introduced": 0
+      },
+      "vs_relaxed": {
+        "severe_avoided": 0,
+        "severe_introduced": 0
+      },
+      "flags": 0,
+      "detected": 0,
+      "within_one_flags": 0,
+      "opposite_flags": 0
+    },
+    "case_insufficient": 0
+  },
+  "unlabelled": {
+    "n": 144,
+    "spelling": 7,
+    "name": 0,
+    "abbreviation": 0,
+    "combined": 7,
+    "case": 4,
+    "with_case": 10,
+    "case_insufficient": 0
+  }
+}

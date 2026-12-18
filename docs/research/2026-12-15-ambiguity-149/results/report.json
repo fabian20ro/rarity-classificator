@@ -1,0 +1,114 @@
+{
+  "reviewed": {
+    "n": 5,
+    "flagged": 0,
+    "inventory_alt": 1,
+    "wordfreq_alt": 1,
+    "spelling": 1,
+    "pos_conflict": 2,
+    "flagged_two_definite_nouns": 0,
+    "flagged_judges": {
+      "gpt": {
+        "available": 0,
+        "higher_by_two_or_more": 0,
+        "lower_by_two_or_more": 0,
+        "closer": 0,
+        "farther": 0
+      },
+      "d1_calibrated": {
+        "available": 0,
+        "higher_by_two_or_more": 0,
+        "lower_by_two_or_more": 0,
+        "closer": 0,
+        "farther": 0
+      },
+      "qwen": {
+        "available": 0,
+        "higher_by_two_or_more": 0,
+        "lower_by_two_or_more": 0,
+        "closer": 0,
+        "farther": 0
+      }
+    },
+    "unflagged_judges": {
+      "gpt": {
+        "available": 5,
+        "higher_by_two_or_more": 1,
+        "lower_by_two_or_more": 4,
+        "closer": 1,
+        "farther": 4
+      },
+      "d1_calibrated": {
+        "available": 5,
+        "higher_by_two_or_more": 0,
+        "lower_by_two_or_more": 0,
+        "closer": 0,
+        "farther": 5
+      },
+      "qwen": {
+        "available": 1,
+        "higher_by_two_or_more": 0,
+        "lower_by_two_or_more": 0,
+        "closer": 0,
+        "farther": 1
+      }
+    },
+    "severe_after": 1,
+    "severe": 1
+  },
+  "unlabelled": {
+    "n": 144,
+    "flagged": 14,
+    "inventory_alt": 17,
+    "wordfreq_alt": 13,
+    "spelling": 19,
+    "pos_conflict": 52,
+    "flagged_two_definite_nouns": 10,
+    "flagged_judges": {
+      "gpt": {
+        "available": 14,
+        "higher_by_two_or_more": 1,
+        "lower_by_two_or_more": 2,
+        "closer": 1,
+        "farther": 13
+      },
+      "d1_calibrated": {
+        "available": 14,
+        "higher_by_two_or_more": 0,
+        "lower_by_two_or_more": 0,
+        "closer": 6,
+        "farther": 8
+      },
+      "qwen": {
+        "available": 1,
+        "higher_by_two_or_more": 0,
+        "lower_by_two_or_more": 0,
+        "closer": 1,
+        "farther": 0
+      }
+    },
+    "unflagged_judges": {
+      "gpt": {
+        "available": 130,
+        "higher_by_two_or_more": 1,
+        "lower_by_two_or_more": 5,
+        "closer": 4,
+        "farther": 126
+      },
+      "d1_calibrated": {
+        "available": 130,
+        "higher_by_two_or_more": 13,
+        "lower_by_two_or_more": 0,
+        "closer": 69,
+        "farther": 61
+      },
+      "qwen": {
+        "available": 2,
+        "higher_by_two_or_more": 1,
+        "lower_by_two_or_more": 0,
+        "closer": 1,
+        "farther": 1
+      }
+    }
+  }
+}

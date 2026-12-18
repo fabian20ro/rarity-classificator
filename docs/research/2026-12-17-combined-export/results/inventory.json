@@ -1,0 +1,11 @@
+{
+  "records": 77698,
+  "forms": 75147,
+  "human": 200,
+  "fallback_two_documents": 17668,
+  "outside_sample": 17474,
+  "observed": 10815,
+  "observed_outside_sample": 10671,
+  "observed_two_documents": 10811,
+  "fallback_without_pair": 46464
+}

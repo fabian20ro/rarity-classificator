@@ -2267,3 +2267,87 @@ candidates after resealing. Added 35 tests covering archival checks,
 publication and ordinal reuse. No recorded contamination across 18 primary
 fits and 125 inner splits. All 14 historical results matched byte for byte.
 Ruff clean, 1504 passed, 78 skipped, 479 subtests passed. No inference or DB.
+
+## 2026-12-14 · D1 Score runtime replay and nested loss verification
+
+Started at merged #101 (ad0d3b2). Unloaded idle Inkling twice after it
+returned. Verified model hash and RAM, ran 200 frozen A requests sequentially
+without labels in 61.86 seconds. D1 stayed loaded. Native levels matched
+199/200. Replayed 125 validation losses, 30 pooled means and six selections.
+All selections stable. Five new regressions. Ruff clean, 1509 passed, 78 skipped,
+479 subtests passed. No DB operations or changes to existing scores.
+
+## 2026-12-14 · Selective D1 overrides
+
+Stacked on open #102. Fixed rules before scoring. Reused both native
+distributions with grouped CV150 and separate challenge50. Combined rule
+changed six plus two scores in simulation only. One new severe pilot error,
+one avoided on 50. Both runs gave identical decisions. Baseline retained.
+Six tests added. Ruff passed, 1515 passed, 78 skipped, 479 subtests passed.
+No new model calls, labels or database operations.
+
+2026-12-14 — D1 4→3 document confirmation after #103. TDD on CSV joins,
+document deduplication, exact POS support, abstention and label isolation.
+321 bound contexts, 95 forms with two witnesses. Severe 11/150 and 10/50
+vs 11 and 13. Documents alone regress at true 5. Frozen Nov/Dec outputs
+identical, offline replay byte-identical. Ruff clean, 1522 passed, 78 skipped,
+479 subtests passed. No inference, DB access or score writes.
+
+2026-12-14 — Offline document coverage after #104. TDD on label-free CSV
+coverage and invalid inputs. Reused full150 and 1,000 saved Score distributions.
+830 local spaCy observations. Confirmed 3/50 and 16/950 proposals. All reviewed
+decisions reproduced. Both replays byte-identical. Ruff clean, 1529 passed,
+78 skipped, 479 subtests passed. No LLM, new ratings or DB access.
+
+2026-12-14 — Offline audit of 91 unlabelled document-only disagreements after #105.
+All fail the calibrated gap, nine meet the directional margin. 86 lack lexical
+senses. GPT 2 on 38. Rechecked membership and GPT against the saved comparison,
+byte-identical replay. Ruff clean, 1539 passed, 78 skipped, 479 subtests passed.
+No LLM, rating, DB or score change.
+
+2026-12-15 — Fixed D1 gap relaxation after #106. 14 TDD regressions.
+Relaxed severe 11/150 and 8/50 vs strict 11 and 10. No new severe errors.
+Both snapshots independently checked against class masses, replay byte-identical.
+Ruff clean, 1553 passed, 78 skipped, 479 subtests passed. No LLM, rating or DB access.
+
+2026-12-15 — Residual audit after #107. 10 severe errors outside baseline 4,
+7 underestimates with both contexts rejected, 3 overestimates. 12 within
+tolerance also have two rejections. Cross-checked 321 original decisions.
+13 TDD cases, Ruff clean, 1566 passed, 78 skipped, 479 subtests passed.
+Replay byte-identical. No LLM calls, new ratings or DB access.
+
+2026-12-15 — Ambiguity screen after #108. 106 positive wordfreq forms.
+Broad flags caught 5/7 severe underestimates with 19 within tolerance.
+Narrow flags caught 2/7 with three exact controls. Counts and replay
+byte-identical. Ruff clean, 1579 passed, 78 skipped, 479 subtests passed.
+No ratings, score changes, LLM or database access.
+
+2026-12-15 — Offline spelling + POS coverage after #109. Reproduced 5/5
+reviewed decisions, 0 flags. 14/144 unlabelled flags, 10 with two definite
+noun conflicts. 12 TDD cases, Ruff clean, 1591 passed, 78 skipped, 479 subtests
+passed. Extraction and replay byte-identical. No LLM, rating or DB access.
+
+2026-12-16 — Definite noun audit after #110. 500 contexts across 250 distinct
+forms. Separated lumina and seven unlabelled flags. 2/7 severe underestimates
+still detected. Independent source check on all 19 alerts. Ruff clean, 16 new
+TDD cases, 1607 passed, 78 skipped, 479 subtests passed. Extraction and replay
+byte-identical. No inference, new ratings or DB access.
+
+2026-12-16 — Combined screen after #111. 500 local CPU spaCy passes. NER
+and abbreviations add two false alarms. CoRoLa aggregate case control reduces
+excess only. Relaxed D1 plus spelling/POS reaches 9/150 and 8/50 severe.
+Ruff clean, 16 TDD tests, 1623 passed, 78 skipped, 479 subtests passed.
+Extraction and replay byte-identical. No LLM, rating, DB or upload operations.
+
+2026-12-17 — Combined offline export. TDD, 14 new cases. Cross-checked
+1,000 identities, baselines and ratings with the November comparison.
+Both replay modes match, previous D1 gap results unchanged. 1,637 passed,
+78 skipped, 479 subtests passed. 32 automatic changes after human priority.
+No inference, new ratings, database access or upload.
+
+2026-12-17 — Offline inventory screen, 13 new TDD cases. Processed 63,873
+spaCy snippets and matched all 1,000 historical support counts. Replayed
+28,145 decisions twice and independently verified 9,419 Score candidates.
+No overlap with archived Score, 249 residual spelling alerts. 1,650 tests
+passed, 78 skipped, 479 subtests passed. No LLM, DB, upload or new ratings.
+Included #113 history missing from the #102 branch.

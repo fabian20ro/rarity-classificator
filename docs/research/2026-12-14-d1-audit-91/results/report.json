@@ -1,0 +1,58 @@
+{
+  "n": 91,
+  "gpt_1_2": 38,
+  "distinct_with_corola_and_gpt_1_2": 38,
+  "lexical_among_distinct_gpt_1_2": {
+    "unknown": 37,
+    "unmarked": 1
+  },
+  "corola_median_by_gpt": {
+    "2": 172.5,
+    "3": 120.0,
+    "4": 49
+  },
+  "lower_support_by_gpt": {
+    "3": 5,
+    "2": 3,
+    "4": 1
+  },
+  "gpt_d1_gap_ge2": 23,
+  "blocker_by_gpt": {
+    "2": {
+      "gap": 38
+    },
+    "3": {
+      "gap": 32
+    },
+    "4": {
+      "gap": 21
+    }
+  },
+  "corola_observed": 91,
+  "corola_median": 132,
+  "gpt": {
+    "2": 38,
+    "4": 21,
+    "3": 32
+  },
+  "lexical": {
+    "unknown": 86,
+    "unmarked": 4,
+    "restricted": 1
+  },
+  "blocker": {
+    "gap": 91
+  },
+  "d1_calibrated": {
+    "3": 46,
+    "5": 12,
+    "4": 33
+  },
+  "distinct_passages": {
+    "2": 90,
+    "1": 1
+  },
+  "distinct_hosts": {
+    "2": 91
+  }
+}
