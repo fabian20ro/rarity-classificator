@@ -2377,3 +2377,11 @@ parent joins and the recovered set. 1,223/1,287 retained and 550/550
 integrated, 1,770 total with explicit noun gender agreement. Offline
 checks passed (1,670 tests, 479 subtests, 78 skipped). No inference,
 score edits or database access.
+
+### 2026-12-18 — Post-restart paired input check
+
+Verified PR #117 and pilot file hashes. Prepared 14 private request pairs
+in build/d1/nemotron-pairs-2026-12-18/paired (5 pilot, 9 selected).
+All controls match the original archived payloads and only senses change.
+100 senses, including 39 for masă. Check context capacity before inference.
+Partial coverage for mormăit and tifos. No model calls or DB operations.
