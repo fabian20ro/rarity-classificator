@@ -2471,3 +2471,11 @@ No additional false removals or correct losses at 90%. FineWeb stores
 only two snippets for each of the 21 audit positives. Updated plan.
 Offline suite 1,717 passed, 479 subtests passed, 78 skipped.
 No LLM calls, database access or operational changes.
+
+### 2026-12-18 — FineWeb availability for 11 missed confirmations
+
+Matched the #125 missed set independently. Verified primary extraction
+twice. All 11 have sufficient document counts, 10 have sufficient new
+hosts. Minimum 17 matching new snippets. No additional text retained.
+Updated plan. Offline suite 1,719 passed, 479 subtests passed, 78 skipped.
+No corpus download, LLM requests or DB access.
