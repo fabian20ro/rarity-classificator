@@ -874,3 +874,9 @@ from automated context diagnostics and baseline distance.
 Both sarma snippets point to sârmă, while taler has two coherent uses for
 a scale pan missing from the supplied kitchen-vessel sense. Separate
 orthographic repair from dictionary coverage and noisy text.
+
+### 2026-12-18 — Measure semantic decisions at both levels
+
+A repeated candidate across two documents does not prove a sense match.
+Nemotron repeated a candidate for both noisy flirta snippets. Separate
+binary support, exact candidate agreement and shared sense detection.
