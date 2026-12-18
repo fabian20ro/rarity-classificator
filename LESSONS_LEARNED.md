@@ -862,3 +862,9 @@ After a defined-first campaign, a blank control for a defined score other
 than 3 is intentional. Verify completeness against the conditional rule
 and request hashes. The 509 controls cannot estimate the unconditional
 POS-only distribution for 1,768 forms.
+
+### 2026-12-18 — Exact POS pairs can still be semantically weak
+
+Both contor snippets pass spelling, POS, lemma and basic quality checks,
+yet both concern weight-loss products. Keep semantic support separate
+from automated context diagnostics and baseline distance.

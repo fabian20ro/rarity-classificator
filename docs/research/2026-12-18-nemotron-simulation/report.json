@@ -1,0 +1,176 @@
+{
+  "all": {
+    "baseline": {
+      "4": 1768
+    },
+    "clear_windows": 1724,
+    "competitor": 45,
+    "defined": {
+      "1": 50,
+      "2": 760,
+      "3": 509,
+      "4": 446,
+      "5": 3
+    },
+    "forms": 1768,
+    "guarded": {
+      "1": 50,
+      "2": 760,
+      "3": 147,
+      "4": 808,
+      "5": 3
+    },
+    "ids": 1864,
+    "jump": 810,
+    "lemma_docs": {
+      "0": 70,
+      "1": 52,
+      "2": 1646
+    },
+    "marked_only": 54,
+    "no_unmarked": 243,
+    "number_limited": 36,
+    "pos": {
+      "A": 286,
+      "N": 1170,
+      "V": 312
+    },
+    "review_flags": 289,
+    "trigger": 362,
+    "two_hosts": 1749
+  },
+  "all.csv": "66b5cbbea1f03184f9c8ced42c03cd5c9747f27461476b363f01acee626cdeea",
+  "large": {
+    "baseline": {
+      "4": 810
+    },
+    "clear_windows": 798,
+    "competitor": 28,
+    "defined": {
+      "1": 50,
+      "2": 760
+    },
+    "forms": 810,
+    "guarded": {
+      "1": 50,
+      "2": 760
+    },
+    "ids": 863,
+    "jump": 810,
+    "lemma_docs": {
+      "0": 31,
+      "1": 24,
+      "2": 755
+    },
+    "marked_only": 4,
+    "no_unmarked": 113,
+    "number_limited": 18,
+    "pos": {
+      "A": 106,
+      "N": 493,
+      "V": 211
+    },
+    "review_flags": 120,
+    "trigger": 0,
+    "two_hosts": 801
+  },
+  "large.csv": "cb49704593106581e9d34fc5ffc57762b8ce0ff3f792fcf8d39fc4f4750221f6",
+  "one": {
+    "baseline": {
+      "4": 50
+    },
+    "clear_windows": 49,
+    "competitor": 2,
+    "defined": {
+      "1": 50
+    },
+    "forms": 50,
+    "guarded": {
+      "1": 50
+    },
+    "ids": 54,
+    "jump": 50,
+    "lemma_docs": {
+      "0": 4,
+      "1": 2,
+      "2": 44
+    },
+    "marked_only": 0,
+    "no_unmarked": 5,
+    "number_limited": 1,
+    "pos": {
+      "A": 7,
+      "N": 27,
+      "V": 16
+    },
+    "review_flags": 9,
+    "trigger": 0,
+    "two_hosts": 50
+  },
+  "triggers": {
+    "baseline": {
+      "4": 362
+    },
+    "clear_windows": 350,
+    "competitor": 6,
+    "defined": {
+      "3": 362
+    },
+    "forms": 362,
+    "guarded": {
+      "4": 362
+    },
+    "ids": 376,
+    "jump": 0,
+    "lemma_docs": {
+      "0": 11,
+      "1": 9,
+      "2": 342
+    },
+    "marked_only": 7,
+    "no_unmarked": 39,
+    "number_limited": 6,
+    "pos": {
+      "A": 65,
+      "N": 244,
+      "V": 53
+    },
+    "review_flags": 49,
+    "trigger": 362,
+    "two_hosts": 358
+  },
+  "triggers.csv": "40257ac1e277e8d5c63e013b281dce5ce164b0c964a3296659df9a15f7316805",
+  "two": {
+    "baseline": {
+      "4": 760
+    },
+    "clear_windows": 749,
+    "competitor": 26,
+    "defined": {
+      "2": 760
+    },
+    "forms": 760,
+    "guarded": {
+      "2": 760
+    },
+    "ids": 809,
+    "jump": 760,
+    "lemma_docs": {
+      "0": 27,
+      "1": 22,
+      "2": 711
+    },
+    "marked_only": 4,
+    "no_unmarked": 108,
+    "number_limited": 17,
+    "pos": {
+      "A": 99,
+      "N": 466,
+      "V": 195
+    },
+    "review_flags": 111,
+    "trigger": 0,
+    "two_hosts": 751
+  },
+  "upload_allowed": false
+}
