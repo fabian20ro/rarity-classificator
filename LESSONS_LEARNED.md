@@ -855,3 +855,10 @@ compare conditional second-call rates separately from full-pair costs.
 graminee has a plural parent and a singular child. Project the nearest
 explicit restriction consistently into grammar and usage labels. Retain
 the parent definition as context and preserve the original source tags.
+
+### 2026-12-18 — Conditional controls
+
+After a defined-first campaign, a blank control for a defined score other
+than 3 is intentional. Verify completeness against the conditional rule
+and request hashes. The 509 controls cannot estimate the unconditional
+POS-only distribution for 1,768 forms.

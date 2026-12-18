@@ -1,0 +1,96 @@
+{
+  "by_pos": {
+    "A": {
+      "calls": 383,
+      "controls": {
+        "2": 3,
+        "3": 28,
+        "4": 65,
+        "5": 1
+      },
+      "defined": {
+        "1": 7,
+        "2": 99,
+        "3": 97,
+        "4": 82,
+        "5": 1
+      },
+      "forms": 286,
+      "skipped_controls": 189,
+      "triggers": 65
+    },
+    "N": {
+      "calls": 1506,
+      "controls": {
+        "1": 6,
+        "2": 21,
+        "3": 64,
+        "4": 244,
+        "5": 1
+      },
+      "defined": {
+        "1": 27,
+        "2": 466,
+        "3": 336,
+        "4": 339,
+        "5": 2
+      },
+      "forms": 1170,
+      "skipped_controls": 834,
+      "triggers": 244
+    },
+    "V": {
+      "calls": 388,
+      "controls": {
+        "2": 8,
+        "3": 15,
+        "4": 53
+      },
+      "defined": {
+        "1": 16,
+        "2": 195,
+        "3": 76,
+        "4": 25
+      },
+      "forms": 312,
+      "skipped_controls": 236,
+      "triggers": 53
+    }
+  },
+  "inventory_ids": 1864,
+  "pilot": {
+    "calls": 10,
+    "controls": {},
+    "defined": {
+      "2": 8,
+      "4": 2
+    },
+    "forms": 10,
+    "skipped_controls": 10,
+    "triggers": 0
+  },
+  "predictions.csv": "29cef0a10a5800482392fd98dcee5d91b81c48bf00c3fa5416b7ee251dc5138a",
+  "total": {
+    "calls": 2277,
+    "controls": {
+      "1": 6,
+      "2": 32,
+      "3": 107,
+      "4": 362,
+      "5": 2
+    },
+    "defined": {
+      "1": 50,
+      "2": 760,
+      "3": 509,
+      "4": 446,
+      "5": 3
+    },
+    "forms": 1768,
+    "skipped_controls": 1259,
+    "triggers": 362
+  },
+  "trigger_ids": 376,
+  "triggers.csv": "ec777baac6959f13f1da87b12dbe0b9f15463ae8db8f8849edacc46efec88a71",
+  "upload_allowed": false
+}
