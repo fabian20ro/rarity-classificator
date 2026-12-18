@@ -811,3 +811,9 @@ Context, evaluation and physical batch 4096 with parallel 1 passed all 200.
 2026-12-18 — For paired prompt experiments, cache by the entire rendered
 request. The 61 originally empty sense lists make both POS-only comparisons
 duplicates on those forms. Count coverage separately from actual requests.
+
+2026-12-18 — Exact query validation and cross-page discovery are different
+operations. A page may include a separately attributed headword with a
+different Scrabble key. Search by heading, validate each entry and LOC POS,
+and never inherit a definition from the query. In the 8,132 audit, 213 of
+552 supported forms appeared only under other Scrabble keys.

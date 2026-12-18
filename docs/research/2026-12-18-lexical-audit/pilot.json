@@ -1,0 +1,49 @@
+{
+  "by_pos": {
+    "A": {
+      "matched": 2,
+      "required": 22
+    },
+    "N": {
+      "matched": 10,
+      "required": 46
+    },
+    "V": {
+      "matched": 4,
+      "required": 11
+    }
+  },
+  "coverage": {
+    "full": 12,
+    "none": 47,
+    "partial": 2
+  },
+  "different_game_key_only": 5,
+  "exact_query": 7,
+  "forms": 61,
+  "forms_sha256": "31aa94c1450161709134984b2f957331d9e9657c18a26af3a1f44065756487f4",
+  "heading": 23,
+  "missing_observed_pos": [],
+  "observed_by_pos": {},
+  "observed_match": null,
+  "other_query_only": 13,
+  "pages": {
+    "cache": 12580,
+    "review-consolidated": 13,
+    "review-remaining": 104
+  },
+  "query_supported": 1,
+  "required_pairs": 79,
+  "sources_sha256": "a5228ed9b8190f7ba9ad6a2eb081ab316489727d1f47c65d9e37e632620ea344",
+  "status_counts": {
+    "supported": 157,
+    "wrong_pos": 16
+  },
+  "supported": 14,
+  "supported_pairs": 16,
+  "supported_via_cache": 13,
+  "supported_via_snapshots": 4,
+  "tsv": 0,
+  "unique_senses": 100,
+  "wrong_pos_only": 1
+}

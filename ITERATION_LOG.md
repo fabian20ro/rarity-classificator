@@ -2362,3 +2362,9 @@ responses, then unloaded the temporary model. Offline replay byte-identical.
 identity, timing and byte-identical offline replay. Original 14/9 severe,
 POS only 24/12, spelling 15/14, both 33/18. Model unloaded. No DB access.
 1,655 passed, 78 skipped, 479 subtests passed.
+
+2026-12-18 — Offline cross-page dictionary audit, 61 then 8,132. Verified
+12,728 cache hashes, 117 HTML snapshots and LOC. 14 reviewed forms with
+support, 550 candidates matching observed POS. Two runs agree on every
+form and source record after ordering. Private CSVs under build/d1/lexical-audit-2026-12-18/verified.
+1,659 tests passed, 78 skipped, 479 subtests passed. No LLM or database.
