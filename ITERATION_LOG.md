@@ -2425,3 +2425,10 @@ hashes, links and control differences. Held iest and mula. Regenerated
 byte-identical private outputs. Vocabulary-only counts calibrated against
 692 archived requests. 1,677 tests and 479 subtests passed, 78 skipped.
 No inference, score edits or DB access.
+
+### 2026-12-18 — Strict Nemotron campaign
+
+Ten longest requests verified and reused. Completed 1,768 defined calls
+and 509 conditional controls. Verified 362 transitions, no overlap and
+identical offline replay. 1,686 tests and 479 subtests passed, 78 skipped.
+No DB access or score writes. Restored unloaded model state.
