@@ -205,7 +205,7 @@ def _empty_counts():
     return dict(tokens=0, counts={}, documents={}, hosts={}, seen=[])
 
 
-def _observe(row, wanted, state):
+def _observe(row, wanted, state, witness_limit):
     stats = state["stats"]
     stats["examined_documents"] += 1
     if not all(
@@ -252,7 +252,7 @@ def _observe(row, wanted, state):
     hits = Counter(t for t in tokens if t in wanted)
     if slice_name == "primary":
         pending = {
-            token for token in hits if len(state["witnesses"].get(token, [])) < 2
+            token for token in hits if len(state["witnesses"].get(token, [])) < witness_limit
         }
         for match in TOKEN.finditer(normalized):
             token = match.group()
@@ -327,6 +327,7 @@ def _export(
     max_bytes=1 << 30,
     max_documents=100000,
     max_group_bytes=128 << 20,
+    witness_limit=2,
 ):
     import pyarrow.parquet as pq
 
@@ -335,6 +336,8 @@ def _export(
         or not 1 <= max_documents <= 100000
     ):
         raise ValueError("Invalid experiment limits")
+    if type(witness_limit) is not int or not 1 <= witness_limit <= 200:
+        raise ValueError("Invalid witness limit")
     shards = json.loads(shards_json.read_text())
     if (
         not isinstance(shards, list)
@@ -359,6 +362,7 @@ def _export(
         max_bytes=max_bytes,
         initial_bytes=initial_bytes,
         max_documents=max_documents,
+        witness_limit=witness_limit,
         max_group_bytes=max_group_bytes,
         implementation={
             p.name: _sha256(p)
@@ -473,7 +477,7 @@ def _export(
             )
             rows = next(batches).to_pylist()
             for row in rows:
-                _observe(row, wanted, state)
+                _observe(row, wanted, state, witness_limit)
             state["sampling"].append(dict(item, examined=len(rows)))
             state["next_group"] = index + 1
             _checkpoint(checkpoint, state, binding)
@@ -520,6 +524,7 @@ def _export(
             primary_years=list(range(2020, 2025)),
             support=dict(count=5, documents=3, hosts=2),
             max_documents=max_documents,
+            witness_limit=witness_limit,
             max_transfer_bytes=max_bytes,
             max_group_uncompressed_bytes=max_group_bytes,
             min_free_disk_bytes=5 << 30,

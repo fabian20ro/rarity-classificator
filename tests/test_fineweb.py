@@ -91,6 +91,17 @@ class FineWebTests(unittest.TestCase):
         }
         return result, rows, http
 
+    def test_extended_witness_limit_is_explicit_and_bound_to_campaign(self):
+        docs = self.documents + [dict(self.documents[0], text="A treia casă.")]
+        result, rows, _ = self.run_export(docs, witness_limit=3)
+        self.assertEqual(result["protocol"]["witness_limit"], 3)
+        with (self.root / "out/concordances.csv").open() as stream:
+            hits = [r for r in csv.DictReader(stream) if r["word"] == "casă"]
+        self.assertEqual(len(hits), 3)
+        self.assertEqual(rows[1]["document_count"], "3")
+        with self.assertRaisesRegex(ValueError, "configuration changed"):
+            self.run_export(docs)
+
     def test_exact_surface_counts_preserve_every_inventory_identity(self):
         result, rows, http = self.run_export()
         self.assertEqual([int(rows[i]["count"]) for i in range(1, 6)], [3, 3, 1, 0, 0])

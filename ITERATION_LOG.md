@@ -2479,3 +2479,12 @@ twice. All 11 have sufficient document counts, 10 have sufficient new
 hosts. Minimum 17 matching new snippets. No additional text retained.
 Updated plan. Offline suite 1,719 passed, 479 subtests passed, 78 skipped.
 No corpus download, LLM requests or DB access.
+
+### 2026-12-18 — Bounded FineWeb re-extraction
+
+Replayed the original sample on 50 frozen forms, 385,836,138 payload
+bytes. First 100 snippets identical. Of 1,005 extra exact snippets,
+904 match POS. Nine missed positives have sufficient fresh diverse
+witnesses. Repeated spaCy and report outputs identical. Offline suite
+1,722 passed, 479 subtests passed, 78 skipped. Updated plan.
+No LLM calls, database access or score writes.
