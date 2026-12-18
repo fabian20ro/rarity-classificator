@@ -2439,3 +2439,10 @@ Verified #120 in main. Replayed 2,277 records and checked 3,536 snippets
 offline. Guarding 362 forms leaves all 810 large jumps. Flagged 120 for
 diagnostics. Repeated CSV export byte-identical. 1,696 tests passed,
 479 subtests passed, 78 skipped. No LLM, DB access or score writes.
+
+### 2026-12-18 — Documentary audit of 50 native 4 → 1 differences
+
+Read 100 saved contexts. 21 pairs share a matched sense, 4 link to
+different senses, 18 have one match and 7 none. Verified document keys,
+POS and sense positions, repeated private export byte for byte.
+1,705 tests and 479 subtests passed, 78 skipped. No inference or DB access.
