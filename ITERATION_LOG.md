@@ -2488,3 +2488,12 @@ bytes. First 100 snippets identical. Of 1,005 extra exact snippets,
 witnesses. Repeated spaCy and report outputs identical. Offline suite
 1,722 passed, 479 subtests passed, 78 skipped. Updated plan.
 No LLM calls, database access or score writes.
+
+### 2026-12-18 — Nemotron extra 81
+
+Frozen grid f777cc7. Initial CLI batch mismatch stopped before inference.
+Loaded matching batches via local API. 81 sequential calls in 107 s.
+Verified disjoint times, raw replay and independent pair enumeration.
+Zero recovered and eight new disagreements against the original audit,
+seven requiring an original vote. Restored unloaded model state.
+Offline suite 1,725 passed, 479 subtests passed, 78 skipped. No DB access.

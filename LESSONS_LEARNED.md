@@ -906,3 +906,12 @@ support or local availability of the missing text.
 Extra host counts and matching POS counts cannot be combined independently.
 For gheată both fresh hosts yielded adjective predictions while the sole
 additional noun came from an original host. Intersect the filters per snippet.
+
+### 2026-12-18 — Distinguish original pair agreement from new evidence
+
+A vote from a new document can change the support for a form without
+resolving either original snippet. Count disagreement with the original
+pair separately from verified new-snippet errors. Six of eight added
+disagreements had a single candidate, limiting any inference about order.
+LM Studio CLI defaults used 2048/512 batches. Verify both batch sizes
+before inference when reproducing the 4096/4096 native configuration.

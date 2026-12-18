@@ -1,0 +1,46 @@
+{
+  "base": {
+    "confirmed": 11,
+    "correct": 10,
+    "false": 1,
+    "exact": 9,
+    "conflicts": 0,
+    "recovered": [],
+    "introduced": []
+  },
+  "expanded": {
+    "confirmed": 19,
+    "correct": 10,
+    "false": 9,
+    "exact": 9,
+    "conflicts": 0,
+    "recovered": [],
+    "introduced": [
+      "cerși",
+      "flirta",
+      "locatar",
+      "petardă",
+      "pneu",
+      "pomadă",
+      "reciti",
+      "simpatiza"
+    ]
+  },
+  "bridge": {
+    "confirmed": 18,
+    "correct": 10,
+    "false": 8,
+    "exact": 9,
+    "conflicts": 0,
+    "recovered": [],
+    "introduced": [
+      "cerși",
+      "flirta",
+      "locatar",
+      "petardă",
+      "pneu",
+      "pomadă",
+      "simpatiza"
+    ]
+  }
+}
