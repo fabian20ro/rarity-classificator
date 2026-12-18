@@ -141,7 +141,7 @@ def _pos(text):
     return ""
 
 
-def _loc(loc_file):
+def _loc(loc_file, *, collapse=True):
     result = {}
     for line in loc_file.read_text().splitlines():
         fields = line.split()
@@ -156,7 +156,8 @@ def _loc(loc_file):
         else:
             code = re.sub(r"\d.*", "", fields[1])
         # LOC noun genders collapse to the common POS family, never another spelling.
-        code = {"F": "N", "M": "N", "MF": "N", "VT": "V"}.get(code, code)
+        if collapse:
+            code = {"F": "N", "M": "N", "MF": "N", "VT": "V"}.get(code, code)
         result.setdefault(_lexeme(spelling), set()).add(code)
     return result
 

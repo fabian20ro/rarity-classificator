@@ -803,3 +803,49 @@ original on 1,309 of 28,145 forms. Verify exact original and parent chain
 before extending LOC categories. The extension adds 43 eligible forms.
 Check stacked PR ancestry even after GitHub reports merged. #113 reached
 the old parent branch after #112 had already landed in #102.
+
+2026-12-18 — Nemotron Decision Score requires the entire request to fit the
+physical batch. An 8192 context with batch 512 failed on 3636 tokens.
+Context, evaluation and physical batch 4096 with parallel 1 passed all 200.
+
+2026-12-18 — For paired prompt experiments, cache by the entire rendered
+request. The 61 originally empty sense lists make both POS-only comparisons
+duplicates on those forms. Count coverage separately from actual requests.
+
+2026-12-18 — Exact query validation and cross-page discovery are different
+operations. A page may include a separately attributed headword with a
+different Scrabble key. Search by heading, validate each entry and LOC POS,
+and never inherit a definition from the query. In the 8,132 audit, 213 of
+552 supported forms appeared only under other Scrabble keys.
+
+### 2026-12-18 — Check noun gender before consuming lexical evidence
+
+LOC family N collapses distinct original codes. Retain the raw codes and
+check each sense separately. A matching noun sense can coexist with a
+conflicting one. Two compatible spaCy observations also do not guarantee
+membership in the exact LOC set (43/1,287 previous entries).
+
+### 2026-12-18 — LM Studio Decision input size
+
+Check physical batch size as well as context length. LM Studio rejected
+4,566 tokens with context 8,192 and physical batch 512. Setting context,
+evaluation and physical batches to 8,192 preserved all 39 senses of masă.
+
+### 2026-12-18 — Prediction shift and human error are different measures
+
+Count crossings of the absolute-error threshold separately from the size
+of the prediction shift. Four 4 → 3 shifts on true L5 introduced severe
+errors, while 16 drops of at least two levels fixed severe errors on L1–2.
+
+### 2026-12-18 — Check the support of frequency cutoffs
+
+The local Romanian wordfreq best list starts above one per million.
+No positive observation can test a threshold below that floor. Keep
+missing entries separate and check error magnitude within the severe
+bucket too (as worsens from 2 to 3 while remaining severe).
+
+### 2026-12-18 — Stacked merges and inventory demand
+
+Check actual trees after stacked merges. #115–117 were merged into
+already-merged parents. Main lacked all three. For a directional rule,
+compare conditional second-call rates separately from full-pair costs.

@@ -1,0 +1,72 @@
+{
+  "by_pos": {
+    "A": {
+      "matched": 48,
+      "required": 1853
+    },
+    "I": {
+      "matched": 0,
+      "required": 1
+    },
+    "N": {
+      "matched": 384,
+      "required": 5632
+    },
+    "V": {
+      "matched": 121,
+      "required": 658
+    }
+  },
+  "coverage": {
+    "full": 550,
+    "none": 7580,
+    "partial": 2
+  },
+  "different_game_key_only": 213,
+  "exact_query": 41,
+  "forms": 8132,
+  "forms_sha256": "bf8e516267a49ed739676c408e0c6c1d5fc6cd1d1c6dd2d06a091b357b68756d",
+  "heading": 712,
+  "missing_observed_pos": [
+    "m\u0103rg\u0103rit",
+    "str\u0103nut"
+  ],
+  "observed_by_pos": {
+    "A": {
+      "matched": 47,
+      "required": 1849
+    },
+    "N": {
+      "matched": 382,
+      "required": 5628
+    },
+    "V": {
+      "matched": 121,
+      "required": 655
+    }
+  },
+  "observed_match": 550,
+  "other_query_only": 552,
+  "pages": {
+    "cache": 12580,
+    "review-consolidated": 13,
+    "review-remaining": 104
+  },
+  "query_supported": 0,
+  "required_pairs": 8144,
+  "sources_sha256": "587f6a1a65c4cb50b3437065d772aedbe39b725e88306eba72432d31de33a592",
+  "status_counts": {
+    "empty_definition_or_pos": 3,
+    "missing_source": 1,
+    "supported": 2136,
+    "unaligned": 32,
+    "wrong_pos": 41
+  },
+  "supported": 552,
+  "supported_pairs": 553,
+  "supported_via_cache": 551,
+  "supported_via_snapshots": 4,
+  "tsv": 6,
+  "unique_senses": 1715,
+  "wrong_pos_only": 1
+}

@@ -1,0 +1,86 @@
+{
+  "cohorts": {
+    "previous": {
+      "accepted_pos": {
+        "A": 239,
+        "N": 792,
+        "V": 192
+      },
+      "gender_review": 3,
+      "n": 1287,
+      "partial_accepted": 2,
+      "reasons": {
+        "accepted": 1223,
+        "no_sense": 19,
+        "other_pos": 2,
+        "outside_loc": 43
+      }
+    },
+    "recovered": {
+      "accepted_pos": {
+        "A": 47,
+        "N": 382,
+        "V": 121
+      },
+      "gender_review": 0,
+      "n": 550,
+      "partial_accepted": 0,
+      "reasons": {
+        "accepted": 550
+      }
+    },
+    "remaining": {
+      "accepted_pos": {},
+      "gender_review": 0,
+      "n": 7582,
+      "partial_accepted": 0,
+      "reasons": {
+        "no_sense": 7580,
+        "other_pos": 2
+      }
+    }
+  },
+  "decisions_sha256": "248f65b587058f80c6aabb97105ab01a04a1163f6783414db7c6fc37abd8208e",
+  "pilot": {
+    "exclusions": {
+      "wrong_pos": 16
+    },
+    "forms": 61,
+    "senses": 100,
+    "sha256": {
+      "excluded.csv": "876f365b50bc47112ab3250ec207e6ddbac8f1fcb978970f26cf7cfe3d69e4d4",
+      "forms.csv": "e8ebd91d2c2ff2218965868192c4c312dff1aaac3f6078c09fb6ebf903f802f1",
+      "senses.csv": "c99d80d45709c8db496c3c09a9a70ef845dd449e396bc7b32330a5e0f37c640d",
+      "sources.csv": "e46f754d1aab6fd579115c5d4c96147ba3da7e1c58883bec799e1d904b63c3d9"
+    },
+    "sources": 157,
+    "status": {
+      "no_sense": 47,
+      "supported": 14
+    }
+  },
+  "queue": {
+    "exclusions": {
+      "conflict": 14,
+      "empty_definition_or_pos": 15,
+      "missing_source": 2,
+      "unaligned": 63,
+      "wrong_pos": 201
+    },
+    "forms": 9419,
+    "senses": 4908,
+    "sha256": {
+      "excluded.csv": "c303a0c493f56477ea34c64e3bf48a8a196c3c04db44a7a36d6d9554646760e0",
+      "forms.csv": "3b9633cb476d32a86478813a705633527be8d5ab37547e5b2c7532cdadd9190e",
+      "senses.csv": "871c5379cc8da16732e1a57a6a81c4edab92ca787a46fe769e93ce5b09068fa2",
+      "sources.csv": "26919af729c427cecc7de2c7d5e3b024f67e01b0ef1a6277ae5e8d752741d52e"
+    },
+    "sources": 6128,
+    "status": {
+      "no_sense": 7605,
+      "other_pos": 41,
+      "supported": 1773
+    }
+  },
+  "upload_allowed": false
+}
