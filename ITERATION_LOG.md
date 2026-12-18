@@ -2446,3 +2446,11 @@ Read 100 saved contexts. 21 pairs share a matched sense, 4 link to
 different senses, 18 have one match and 7 none. Verified document keys,
 POS and sense positions, repeated private export byte for byte.
 1,705 tests and 479 subtests passed, 78 skipped. No inference or DB access.
+
+### 2026-12-18 — Blinded Nemotron sense experiment
+
+100 sequential Choice responses in 140 s. Verified request schemas,
+timestamps and raw predictions. Binary agreement 74/100. Shared sense
+precision 14/23 and recall 14/21. Restored unloaded model state. Offline
+replay identical after normalizing CSV endings. Final suite 1,713 passed,
+479 subtests passed, 78 skipped. No DB access or score writes.

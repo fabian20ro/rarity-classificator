@@ -1,0 +1,112 @@
+{
+  "by_candidates": {
+    "multiple": {
+      "accepted": 34,
+      "exact": 24,
+      "false_accept": 9,
+      "n": 58,
+      "rejected": 14,
+      "supported": 41,
+      "unclear": 1
+    },
+    "single": {
+      "accepted": 23,
+      "exact": 23,
+      "false_accept": 6,
+      "n": 42,
+      "rejected": 13,
+      "supported": 27,
+      "unclear": 0
+    }
+  },
+  "by_reference": {
+    "gap": {
+      "accepted": 0,
+      "exact": 0,
+      "false_accept": 5,
+      "n": 11,
+      "rejected": 6,
+      "supported": 0,
+      "unclear": 0
+    },
+    "mention": {
+      "accepted": 0,
+      "exact": 0,
+      "false_accept": 0,
+      "n": 2,
+      "rejected": 2,
+      "supported": 0,
+      "unclear": 0
+    },
+    "name": {
+      "accepted": 0,
+      "exact": 0,
+      "false_accept": 0,
+      "n": 3,
+      "rejected": 3,
+      "supported": 0,
+      "unclear": 0
+    },
+    "noise": {
+      "accepted": 0,
+      "exact": 0,
+      "false_accept": 8,
+      "n": 11,
+      "rejected": 2,
+      "supported": 0,
+      "unclear": 1
+    },
+    "spelling": {
+      "accepted": 0,
+      "exact": 0,
+      "false_accept": 1,
+      "n": 3,
+      "rejected": 2,
+      "supported": 0,
+      "unclear": 0
+    },
+    "unclear": {
+      "accepted": 0,
+      "exact": 0,
+      "false_accept": 1,
+      "n": 2,
+      "rejected": 1,
+      "supported": 0,
+      "unclear": 0
+    }
+  },
+  "exact_both": 15,
+  "first_candidate_exact": 52,
+  "pair_matrix": {
+    "different": {
+      "different": 3,
+      "same": 1
+    },
+    "none": {
+      "none": 3,
+      "one": 3,
+      "same": 1
+    },
+    "one": {
+      "different": 2,
+      "none": 2,
+      "one": 7,
+      "same": 7
+    },
+    "same": {
+      "different": 1,
+      "none": 2,
+      "one": 4,
+      "same": 14
+    }
+  },
+  "total": {
+    "accepted": 57,
+    "exact": 47,
+    "false_accept": 15,
+    "n": 100,
+    "rejected": 27,
+    "supported": 68,
+    "unclear": 1
+  }
+}
