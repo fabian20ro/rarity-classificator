@@ -880,3 +880,10 @@ orthographic repair from dictionary coverage and noisy text.
 A repeated candidate across two documents does not prove a sense match.
 Nemotron repeated a candidate for both noisy flirta snippets. Separate
 binary support, exact candidate agreement and shared sense detection.
+
+### 2026-12-18 — High Choice confidence can survive noisy text
+
+The incoherent colora snippet scored 0.9664. Moving the pair minimum
+from .90 to .95 lost two supported pairs without removing this error.
+Track text quality separately from confidence and report recall against
+all audit positives, including pairs missed before filtering.

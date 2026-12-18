@@ -2454,3 +2454,11 @@ timestamps and raw predictions. Binary agreement 74/100. Shared sense
 precision 14/23 and recall 14/21. Restored unloaded model state. Offline
 replay identical after normalizing CSV endings. Final suite 1,713 passed,
 479 subtests passed, 78 skipped. No DB access or score writes.
+
+### 2026-12-18 — Offline Nemotron pair confidence
+
+Fixed grids before replay. Independently verified all 13 rows from
+#122 and #123. At .90 removed 8/9 false confirmations and lost 4/14
+correct ones. At .60 removed two with no losses. Updated plan.
+Offline suite 1,715 passed, 479 subtests passed, 78 skipped.
+No LLM calls, database access or operational changes.
