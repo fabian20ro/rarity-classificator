@@ -2385,3 +2385,10 @@ in build/d1/nemotron-pairs-2026-12-18/paired (5 pilot, 9 selected).
 All controls match the original archived payloads and only senses change.
 100 senses, including 39 for masă. Check context capacity before inference.
 Partial coverage for mormăit and tifos. No model calls or DB operations.
+
+### 2026-12-18 — Nemotron recovered senses
+
+One pre-inference size rejection followed by 14 serial responses. Verified
+all 28 native medians against raw distributions and regenerated the paired
+inputs byte for byte. Severe 1 → 1, exact 8 → 10. Restored unloaded model
+state. No score or database writes. See the recovered-senses report.

@@ -824,3 +824,9 @@ LOC family N collapses distinct original codes. Retain the raw codes and
 check each sense separately. A matching noun sense can coexist with a
 conflicting one. Two compatible spaCy observations also do not guarantee
 membership in the exact LOC set (43/1,287 previous entries).
+
+### 2026-12-18 — LM Studio Decision input size
+
+Check physical batch size as well as context length. LM Studio rejected
+4,566 tokens with context 8,192 and physical batch 512. Setting context,
+evaluation and physical batches to 8,192 preserved all 39 senses of masă.

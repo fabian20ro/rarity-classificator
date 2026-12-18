@@ -1,0 +1,208 @@
+{
+  "metrics": {
+    "150": {
+      "original": {
+        "n": 5,
+        "severe": 0,
+        "exact": 4,
+        "mae": 0.2,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "enriched": {
+        "n": 5,
+        "severe": 0,
+        "exact": 3,
+        "mae": 0.4,
+        "fixed": 0,
+        "introduced": 0
+      }
+    },
+    "50": {
+      "original": {
+        "n": 9,
+        "severe": 1,
+        "exact": 4,
+        "mae": 0.6666666666666666,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "enriched": {
+        "n": 9,
+        "severe": 1,
+        "exact": 7,
+        "mae": 0.3333333333333333,
+        "fixed": 1,
+        "introduced": 1
+      }
+    },
+    "all": {
+      "original": {
+        "n": 14,
+        "severe": 1,
+        "exact": 8,
+        "mae": 0.5,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "enriched": {
+        "n": 14,
+        "severe": 1,
+        "exact": 10,
+        "mae": 0.35714285714285715,
+        "fixed": 1,
+        "introduced": 1
+      }
+    },
+    "complete": {
+      "original": {
+        "n": 12,
+        "severe": 1,
+        "exact": 7,
+        "mae": 0.5,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "enriched": {
+        "n": 12,
+        "severe": 1,
+        "exact": 8,
+        "mae": 0.4166666666666667,
+        "fixed": 1,
+        "introduced": 1
+      }
+    },
+    "partial": {
+      "original": {
+        "n": 2,
+        "severe": 0,
+        "exact": 1,
+        "mae": 0.5,
+        "fixed": 0,
+        "introduced": 0
+      },
+      "enriched": {
+        "n": 2,
+        "severe": 0,
+        "exact": 2,
+        "mae": 0.0,
+        "fixed": 0,
+        "introduced": 0
+      }
+    }
+  },
+  "pairs": [
+    {
+      "word": "industrializa",
+      "cohort": "50",
+      "human_level": 2,
+      "original": 2,
+      "enriched": 2,
+      "missing_pos": ""
+    },
+    {
+      "word": "iț",
+      "cohort": "150",
+      "human_level": 5,
+      "original": 4,
+      "enriched": 4,
+      "missing_pos": ""
+    },
+    {
+      "word": "lamelă",
+      "cohort": "50",
+      "human_level": 3,
+      "original": 4,
+      "enriched": 3,
+      "missing_pos": ""
+    },
+    {
+      "word": "masă",
+      "cohort": "150",
+      "human_level": 1,
+      "original": 1,
+      "enriched": 1,
+      "missing_pos": ""
+    },
+    {
+      "word": "mormăit",
+      "cohort": "50",
+      "human_level": 3,
+      "original": 4,
+      "enriched": 3,
+      "missing_pos": "N"
+    },
+    {
+      "word": "napolitană",
+      "cohort": "50",
+      "human_level": 2,
+      "original": 4,
+      "enriched": 2,
+      "missing_pos": ""
+    },
+    {
+      "word": "rățoi",
+      "cohort": "50",
+      "human_level": 3,
+      "original": 3,
+      "enriched": 3,
+      "missing_pos": ""
+    },
+    {
+      "word": "recăpăta",
+      "cohort": "50",
+      "human_level": 2,
+      "original": 3,
+      "enriched": 2,
+      "missing_pos": ""
+    },
+    {
+      "word": "român",
+      "cohort": "150",
+      "human_level": 1,
+      "original": 1,
+      "enriched": 1,
+      "missing_pos": ""
+    },
+    {
+      "word": "șuierat",
+      "cohort": "50",
+      "human_level": 3,
+      "original": 4,
+      "enriched": 2,
+      "missing_pos": ""
+    },
+    {
+      "word": "tifos",
+      "cohort": "50",
+      "human_level": 3,
+      "original": 3,
+      "enriched": 3,
+      "missing_pos": "A"
+    },
+    {
+      "word": "țară",
+      "cohort": "150",
+      "human_level": 1,
+      "original": 1,
+      "enriched": 1,
+      "missing_pos": ""
+    },
+    {
+      "word": "urmă",
+      "cohort": "150",
+      "human_level": 1,
+      "original": 1,
+      "enriched": 2,
+      "missing_pos": ""
+    },
+    {
+      "word": "deretica",
+      "cohort": "50",
+      "human_level": 4,
+      "original": 4,
+      "enriched": 2,
+      "missing_pos": ""
+    }
+  ]
+}
