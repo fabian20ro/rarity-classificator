@@ -2392,3 +2392,10 @@ One pre-inference size rejection followed by 14 serial responses. Verified
 all 28 native medians against raw distributions and regenerated the paired
 inputs byte for byte. Severe 1 → 1, exact 8 → 10. Restored unloaded model
 state. No score or database writes. See the recovered-senses report.
+
+### 2026-12-18 — Offline paired definition effect
+
+Joined 139 initial and 14 recovered forms. Recomputed 306 medians from
+probabilities and reproduced the report byte for byte. Definitions reduced
+severe errors 21 → 11 on 132 pilot forms and 6 → 3 on 21 selected forms.
+Blocking large drops would give 22 and 6. No inference or DB access.

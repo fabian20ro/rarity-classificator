@@ -830,3 +830,9 @@ membership in the exact LOC set (43/1,287 previous entries).
 Check physical batch size as well as context length. LM Studio rejected
 4,566 tokens with context 8,192 and physical batch 512. Setting context,
 evaluation and physical batches to 8,192 preserved all 39 senses of masă.
+
+### 2026-12-18 — Prediction shift and human error are different measures
+
+Count crossings of the absolute-error threshold separately from the size
+of the prediction shift. Four 4 → 3 shifts on true L5 introduced severe
+errors, while 16 drops of at least two levels fixed severe errors on L1–2.
