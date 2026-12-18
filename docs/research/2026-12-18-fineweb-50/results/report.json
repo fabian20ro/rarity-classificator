@@ -1,0 +1,34 @@
+{
+  "concordances_sha256": "b743b2f19db2b87f6a5eab4cdcfa7eb22dc2fd9c4b0e7d98fd567af6e6b2dc49",
+  "pos_sha256": "00844cefdc5171fda1d9140a37576ccfa42b6062010e99ad12e70271b8347e2b",
+  "sample_sha256": "4348e995a784423322f36126df44fbe3dbfc1cfd2cf6f3c2c0c93e6bb1a5eb55",
+  "totals": {
+    "all": {
+      "compatible": 904,
+      "compatible_forms": 44,
+      "compatible_hosts_forms": 44,
+      "diverse_forms": 42,
+      "extra_exact": 1005,
+      "extra_exact_forms": 44,
+      "forms": 50,
+      "max_two_per_form": 81,
+      "new_hosts_forms": 42,
+      "other_pos": 90,
+      "unaligned": 11
+    },
+    "missed": {
+      "compatible": 306,
+      "compatible_forms": 10,
+      "compatible_hosts_forms": 10,
+      "diverse_forms": 9,
+      "extra_exact": 322,
+      "extra_exact_forms": 11,
+      "forms": 11,
+      "max_two_per_form": 18,
+      "new_hosts_forms": 9,
+      "other_pos": 12,
+      "unaligned": 4
+    }
+  },
+  "unique_extra_documents": 979
+}

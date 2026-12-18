@@ -900,3 +900,9 @@ The two-snippet cap does not cap document counts. Subtract saved hashes
 from primary document counts and distinct saved hosts from host counts.
 Extra form-document pairs can overlap across words. Do not infer semantic
 support or local availability of the missing text.
+
+### 2026-12-18 — Check diversity after matching POS
+
+Extra host counts and matching POS counts cannot be combined independently.
+For gheată both fresh hosts yielded adjective predictions while the sole
+additional noun came from an original host. Intersect the filters per snippet.
