@@ -1,0 +1,7 @@
+policy,blocked_docs,noise_blocked,confirmed,correct,false,exact_both,false_removed,correct_lost,precision,recall
+none_only,0,0,23,14,9,12,0,0,0.6087,0.6667
+none_90,0,0,11,10,1,9,8,4,0.9091,0.4762
+surface_only,1,0,23,14,9,12,0,0,0.6087,0.6667
+surface_90,1,0,11,10,1,9,8,4,0.9091,0.4762
+strict_only,8,1,21,13,8,11,1,1,0.6190,0.6190
+strict_90,8,1,11,10,1,9,8,4,0.9091,0.4762
