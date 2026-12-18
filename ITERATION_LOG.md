@@ -2399,3 +2399,12 @@ Joined 139 initial and 14 recovered forms. Recomputed 306 medians from
 probabilities and reproduced the report byte for byte. Definitions reduced
 severe errors 21 → 11 on 132 pilot forms and 6 → 3 on 21 selected forms.
 Blocking large drops would give 22 and 6. No inference or DB access.
+
+### 2026-12-18 — Exact frequency and competing spelling simulation
+
+Checked 153 paired forms against local wordfreq, regenerated alternative
+counts and reproduced both result CSVs. Independently checked 81 rows.
+The 4 → 3 union avoids four severe misses on the pilot and none on the
+selected sample. Extending to larger drops loses ten useful fixes.
+Offline suite passed (1,670 tests, 479 subtests, 78 skipped). No model
+calls, scoring changes or database access.

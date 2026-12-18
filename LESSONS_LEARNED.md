@@ -836,3 +836,10 @@ evaluation and physical batches to 8,192 preserved all 39 senses of masă.
 Count crossings of the absolute-error threshold separately from the size
 of the prediction shift. Four 4 → 3 shifts on true L5 introduced severe
 errors, while 16 drops of at least two levels fixed severe errors on L1–2.
+
+### 2026-12-18 — Check the support of frequency cutoffs
+
+The local Romanian wordfreq best list starts above one per million.
+No positive observation can test a threshold below that floor. Keep
+missing entries separate and check error magnitude within the severe
+bucket too (as worsens from 2 to 3 while remaining severe).
