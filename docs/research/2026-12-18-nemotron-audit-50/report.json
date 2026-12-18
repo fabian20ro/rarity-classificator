@@ -1,0 +1,186 @@
+{
+  "all": {
+    "contexts": {
+      "gap": 11,
+      "match": 68,
+      "mention": 2,
+      "name": 3,
+      "noise": 11,
+      "spelling": 3,
+      "unclear": 2
+    },
+    "forms": 50,
+    "support": {
+      "different": 4,
+      "none": 7,
+      "one": 18,
+      "same": 21
+    },
+    "words": {
+      "different": [
+        "debil",
+        "impur",
+        "locatar",
+        "pomadă"
+      ],
+      "none": [
+        "cariocă",
+        "contor",
+        "flirta",
+        "măslină",
+        "sarma",
+        "sădi",
+        "taler"
+      ],
+      "one": [
+        "acadea",
+        "alună",
+        "brioșă",
+        "cerși",
+        "colora",
+        "fașă",
+        "ilogic",
+        "liană",
+        "petardă",
+        "pneu",
+        "reciti",
+        "rână",
+        "scruta",
+        "simpatiza",
+        "săra",
+        "tabac",
+        "vorace",
+        "ședea"
+      ],
+      "same": [
+        "ajusta",
+        "brav",
+        "demite",
+        "fitil",
+        "gheată",
+        "grepfrut",
+        "griș",
+        "gulaș",
+        "ilumina",
+        "imunizare",
+        "opac",
+        "opina",
+        "pancartă",
+        "paner",
+        "profesa",
+        "rejuca",
+        "suav",
+        "tria",
+        "vișin",
+        "șnur",
+        "știulete"
+      ]
+    }
+  },
+  "audit_sha256": "100c14b3339075aa2f8e9c05921cf4cffd7d86182ef0469a89cf6c9a3ec7a000",
+  "flagged": {
+    "contexts": {
+      "gap": 1,
+      "match": 11,
+      "mention": 1,
+      "name": 2,
+      "noise": 1,
+      "spelling": 2
+    },
+    "forms": 9,
+    "support": {
+      "none": 2,
+      "one": 3,
+      "same": 4
+    },
+    "words": {
+      "different": [],
+      "none": [
+        "măslină",
+        "sarma"
+      ],
+      "one": [
+        "alună",
+        "tabac",
+        "vorace"
+      ],
+      "same": [
+        "demite",
+        "fitil",
+        "gheată",
+        "știulete"
+      ]
+    }
+  },
+  "review_sha256": "5e506af1b1fd182e170ce60047952891abb2e0582aa319eba24d23ceb9f6ed7e",
+  "unflagged": {
+    "contexts": {
+      "gap": 10,
+      "match": 57,
+      "mention": 1,
+      "name": 1,
+      "noise": 10,
+      "spelling": 1,
+      "unclear": 2
+    },
+    "forms": 41,
+    "support": {
+      "different": 4,
+      "none": 5,
+      "one": 15,
+      "same": 17
+    },
+    "words": {
+      "different": [
+        "debil",
+        "impur",
+        "locatar",
+        "pomadă"
+      ],
+      "none": [
+        "cariocă",
+        "contor",
+        "flirta",
+        "sădi",
+        "taler"
+      ],
+      "one": [
+        "acadea",
+        "brioșă",
+        "cerși",
+        "colora",
+        "fașă",
+        "ilogic",
+        "liană",
+        "petardă",
+        "pneu",
+        "reciti",
+        "rână",
+        "scruta",
+        "simpatiza",
+        "săra",
+        "ședea"
+      ],
+      "same": [
+        "ajusta",
+        "brav",
+        "grepfrut",
+        "griș",
+        "gulaș",
+        "ilumina",
+        "imunizare",
+        "opac",
+        "opina",
+        "pancartă",
+        "paner",
+        "profesa",
+        "rejuca",
+        "suav",
+        "tria",
+        "vișin",
+        "șnur"
+      ]
+    }
+  },
+  "upload_allowed": false
+}

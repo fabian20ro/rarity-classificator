@@ -868,3 +868,9 @@ POS-only distribution for 1,768 forms.
 Both contor snippets pass spelling, POS, lemma and basic quality checks,
 yet both concern weight-loss products. Keep semantic support separate
 from automated context diagnostics and baseline distance.
+
+### 2026-12-18 — Distinguish spelling conflicts from sense gaps
+
+Both sarma snippets point to sârmă, while taler has two coherent uses for
+a scale pan missing from the supplied kitchen-vessel sense. Separate
+orthographic repair from dictionary coverage and noisy text.
