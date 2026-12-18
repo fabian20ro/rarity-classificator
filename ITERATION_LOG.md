@@ -2408,3 +2408,12 @@ The 4 → 3 union avoids four severe misses on the pilot and none on the
 selected sample. Extending to larger drops loses ten useful fixes.
 Offline suite passed (1,670 tests, 479 subtests, 78 skipped). No model
 calls, scoring changes or database access.
+
+### 2026-12-18 — Offline inventory demand for 4 → 3
+
+Reconciled the #117 merge tree with main. Rebuilt lexical coverage for
+75,147 forms and verified 692 private responses. All 9,945 unprotected
+signal forms with lexical support lack both arms, including the 1,770
+strict subset. Independently checked IDs, spelling alternatives and the
+missing set. CSV replay identical. 1,672 tests and 479 subtests passed,
+78 skipped. No inference, score edits or DB access.

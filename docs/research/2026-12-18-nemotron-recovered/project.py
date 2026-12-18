@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 exp = runpy.run_path(str(HERE.parent / "2026-12-18-nemotron-diacritics/experiment.py"))
 
 
-def project(work):
+def project(work, output=None):
     rows = []
     times = []
     with (work / "paired/pairs.csv").open() as stream:
@@ -59,7 +59,7 @@ def project(work):
     times.sort()
     if any(a >= b for a, b in times) or any(t[1] > u[0] for t, u in zip(times, times[1:])):
         raise ValueError("Invalid timing")
-    with (HERE / "probabilities.csv").open("x", newline="") as stream:
+    with (output or HERE / "probabilities.csv").open("x", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)

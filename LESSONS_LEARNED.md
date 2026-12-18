@@ -843,3 +843,9 @@ The local Romanian wordfreq best list starts above one per million.
 No positive observation can test a threshold below that floor. Keep
 missing entries separate and check error magnitude within the severe
 bucket too (as worsens from 2 to 3 while remaining severe).
+
+### 2026-12-18 — Stacked merges and inventory demand
+
+Check actual trees after stacked merges. #115–117 were merged into
+already-merged parents. Main lacked all three. For a directional rule,
+compare conditional second-call rates separately from full-pair costs.

@@ -1,0 +1,139 @@
+{
+  "automatic": {
+    "actions": {
+      "missing_both": 9945,
+      "needs_senses": 54877,
+      "no_signal": 10125
+    },
+    "archived": {
+      "neither": 74947
+    },
+    "first_calls": 9945,
+    "forms": 74947,
+    "full_pair_calls": 19890,
+    "ids": 77465,
+    "observed": 0,
+    "paired_signal": 0,
+    "partial_ready": 32,
+    "ready_by_signal": {
+      "absent": 9548,
+      "inventory": 252,
+      "lexicon_only": 145
+    },
+    "signals": {
+      "absent": 64132,
+      "inventory": 429,
+      "lexicon_only": 261,
+      "none": 10125
+    },
+    "with_score_3": 0,
+    "without_score_4": 0
+  },
+  "human": {
+    "actions": {
+      "protected": 200
+    },
+    "archived": {
+      "pair": 153,
+      "pos_only": 47
+    },
+    "first_calls": 0,
+    "forms": 200,
+    "full_pair_calls": 0,
+    "ids": 233,
+    "observed": 17,
+    "paired_signal": 80,
+    "partial_ready": 0,
+    "ready_by_signal": {},
+    "signals": {
+      "absent": 94,
+      "inventory": 12,
+      "lexicon_only": 4,
+      "none": 90
+    },
+    "with_score_3": 22,
+    "without_score_4": 60
+  },
+  "inventory": {
+    "actions": {
+      "missing_both": 9945,
+      "needs_senses": 54877,
+      "no_signal": 10125,
+      "protected": 200
+    },
+    "archived": {
+      "neither": 74947,
+      "pair": 153,
+      "pos_only": 47
+    },
+    "first_calls": 9945,
+    "forms": 75147,
+    "full_pair_calls": 19890,
+    "ids": 77698,
+    "observed": 17,
+    "paired_signal": 80,
+    "partial_ready": 32,
+    "ready_by_signal": {
+      "absent": 9548,
+      "inventory": 252,
+      "lexicon_only": 145
+    },
+    "signals": {
+      "absent": 64226,
+      "inventory": 441,
+      "lexicon_only": 265,
+      "none": 10215
+    },
+    "with_score_3": 22,
+    "without_score_4": 60
+  },
+  "inventory.csv": "a3dc7b0c8bdadae8f15c63567b52751d6b571fd9d9117c3cfcbf289ff1522354",
+  "missing.csv": "96f6c835e4f73052cc5d2d4e9ede502b46a72a0be393f633f396395d6cf94b8d",
+  "queue": {
+    "actions": {
+      "missing_both": 1811,
+      "needs_senses": 7608
+    },
+    "archived": {
+      "neither": 9419
+    },
+    "first_calls": 1811,
+    "forms": 9419,
+    "full_pair_calls": 3622,
+    "ids": 9748,
+    "observed": 0,
+    "paired_signal": 0,
+    "partial_ready": 6,
+    "ready_by_signal": {
+      "absent": 1811
+    },
+    "signals": {
+      "absent": 9419
+    },
+    "with_score_3": 0,
+    "without_score_4": 0
+  },
+  "strict_queue": {
+    "actions": {
+      "missing_both": 1770
+    },
+    "archived": {
+      "neither": 1770
+    },
+    "first_calls": 1770,
+    "forms": 1770,
+    "full_pair_calls": 3540,
+    "ids": 1867,
+    "observed": 0,
+    "paired_signal": 0,
+    "partial_ready": 2,
+    "ready_by_signal": {
+      "absent": 1770
+    },
+    "signals": {
+      "absent": 1770
+    },
+    "with_score_3": 0,
+    "without_score_4": 0
+  }
+}
