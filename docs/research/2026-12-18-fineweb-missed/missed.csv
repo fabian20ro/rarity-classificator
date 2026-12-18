@@ -1,0 +1,12 @@
+word,documents,hosts,saved,saved_hosts,original,needed,extra_docs,extra_hosts,enough_docs,enough_new_hosts
+fitil,13,12,2,2,one,1,11,10,1,1
+gheată,5,4,2,2,one,1,3,2,1,1
+știulete,6,6,2,2,one,1,4,4,1,1
+vișin,9,9,2,2,same,1,7,7,1,1
+șnur,54,54,2,2,none,2,52,52,1,1
+ajusta,164,155,2,2,none,2,162,153,1,1
+grepfrut,24,24,2,2,same,2,22,22,1,1
+griș,27,25,2,2,different,2,25,23,1,1
+gulaș,14,13,2,2,same,2,12,11,1,1
+opina,4,3,2,2,one,2,2,1,1,0
+suav,24,23,2,2,same,1,22,21,1,1

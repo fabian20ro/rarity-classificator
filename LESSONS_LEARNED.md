@@ -893,3 +893,10 @@ all audit positives, including pairs missed before filtering.
 Strict window length caught one false confirmation and lost one correct
 one, both already below .90. Compare retained identities against the
 confidence-only control to avoid double counting upstream abstentions.
+
+### 2026-12-18 — FineWeb counts beyond the concordance cap
+
+The two-snippet cap does not cap document counts. Subtract saved hashes
+from primary document counts and distinct saved hosts from host counts.
+Extra form-document pairs can overlap across words. Do not infer semantic
+support or local availability of the missing text.
