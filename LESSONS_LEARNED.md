@@ -849,3 +849,9 @@ bucket too (as worsens from 2 to 3 while remaining severe).
 Check actual trees after stacked merges. #115–117 were merged into
 already-merged parents. Main lacked all three. For a directional rule,
 compare conditional second-call rates separately from full-pair costs.
+
+### 2026-12-18 — Number restrictions in nested senses
+
+graminee has a plural parent and a singular child. Project the nearest
+explicit restriction consistently into grammar and usage labels. Retain
+the parent definition as context and preserve the original source tags.
