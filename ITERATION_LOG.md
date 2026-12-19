@@ -2504,3 +2504,11 @@ Replayed the original 100 occurrences. Verified AUC by independent rank
 sums. Combined non-vote majority removes one false acceptance and no
 supported acceptances. Updated plan. Offline checks 1,727 passed,
 479 subtests passed, 78 skipped. No model requests or database access.
+
+### 2026-12-19 — Fixed-budget Nemotron risk ranking
+
+Froze protocol in 7464510. Five grouped folds, independent rank-sum
+and budget checks. At ten slots unclear found eight false acceptances,
+winner uncertainty seven and the conditional rule six. No gated pairs
+affected by occurrence queues. Offline suite 1,729 passed, 479 subtests
+passed, 78 skipped. Updated plan. No inference or DB access.
