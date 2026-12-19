@@ -2552,3 +2552,11 @@ Frozen requests in 4da5e9c. First 20 at 4096, one HTTP 400, remaining
 Restored unloaded state. Verified raw replay and independently recomputed
 agreement of 134/156 and 103/120 versus D1 103/156 and 75/120.
 Offline suite 1,740 passed, 479 subtests passed, 78 skipped. No DB access.
+
+### 2026-12-19 — Nemotron strong acceptance audit after #135
+
+Replayed 156 predictions offline. Verified all 69 strong votes against
+private requests and snippets, with byte-identical public CSVs. Seven
+rejections cite incoherence, four share a host. No spelling or explicit
+POS/number veto among them. No new ratings, model calls or DB access.
+Offline checks 1,741 passed, 479 subtests passed, 78 skipped.

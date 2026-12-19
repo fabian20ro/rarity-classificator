@@ -959,3 +959,9 @@ zero to four errors. Report bounds and distinct forms alongside hits.
 The archived 40-sense request failed at 4096 and succeeded unchanged
 with 6384 input tokens at 8192. The 156-grid peak was 6880. Retain
 candidate order and check context and both batch sizes before replay.
+
+### 2026-12-19 — Separate snippet eligibility from local sense choice
+
+Both rejected rănire snippets on distinct hosts selected the same sole sense
+above 97%. Check candidate count and original rejection reason before treating
+cross-document agreement as evidence of coherent usage.
