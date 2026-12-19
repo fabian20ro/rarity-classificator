@@ -1,0 +1,13 @@
+sample,group,decision,n,improved,worse,both_correct,both_wrong
+all,all,eligible,126,35,1,86,4
+all,all,rejected,30,5,8,8,9
+all,single,eligible,10,0,0,10,0
+all,single,rejected,4,2,0,0,2
+all,multiple,eligible,116,35,1,76,4
+all,multiple,rejected,26,3,8,8,7
+new_host,all,eligible,94,31,0,60,3
+new_host,all,rejected,26,4,7,8,7
+new_host,single,eligible,6,0,0,6,0
+new_host,single,rejected,4,2,0,0,2
+new_host,multiple,eligible,88,31,0,54,3
+new_host,multiple,rejected,22,2,7,8,5

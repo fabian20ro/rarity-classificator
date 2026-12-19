@@ -94,7 +94,7 @@ def process(root, work, online=False):
     return process_queries(queries, work, HERE / "requests.sha256", online)
 
 
-def process_queries(queries, work, frozen, online=False):
+def process_queries(queries, work, frozen, online=False, *, token_limit=4096):
     if digest(list(queries.values())) != frozen.read_text().strip():
         raise ValueError("Unexpected requests")
     records = work / "responses"
@@ -107,7 +107,7 @@ def process_queries(queries, work, frozen, online=False):
         for (word, doc), q in queries.items():
             path = records / (digest(q) + ".json")
             if not path.exists() and online:
-                raw = native["collect"](session, q)
+                raw = native["collect"](session, q, token_limit=token_limit)
                 temp = path.with_suffix(".tmp")
                 temp.write_text(json.dumps(raw, ensure_ascii=False))
                 temp.replace(path)

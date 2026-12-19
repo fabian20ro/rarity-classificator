@@ -953,3 +953,9 @@ Binary eligibility cannot establish shared sense identity across documents.
 The Nemotron conditional percentile maps 49 of 101 positive D1 votes
 to 38/43. At ten slots, ordering tied scores can move the result from
 zero to four errors. Report bounds and distinct forms alongside hits.
+
+### 2026-12-19 — Preserve long candidate lists in native Choice
+
+The archived 40-sense request failed at 4096 and succeeded unchanged
+with 6384 input tokens at 8192. The 156-grid peak was 6880. Retain
+candidate order and check context and both batch sizes before replay.

@@ -63,6 +63,79 @@ def budget(rows, method, k):
     )
 
 
+def evaluate(targets, predictions, train):
+    rows = []
+    for d in predictions:
+        cid = d["context_id"]
+        if cid not in targets:
+            continue
+        r = targets[cid]
+        if (r["word"], r["candidates"], "complete") != (
+            d["word"],
+            d["candidate_count"],
+            d["status"],
+        ):
+            raise ValueError("Incompatible occurrence")
+        group = "single" if r["candidates"] == "1" else "multiple"
+        choice = d["choice"]
+        accept = choice.startswith("S")
+        extra = (
+            scores(
+                json.loads(d["probabilities_json"], parse_float=Decimal),
+                choice,
+                group,
+                *train[group],
+            )
+            if accept
+            else dict.fromkeys(METHODS, "")
+        )
+        rows.append(
+            dict(
+                word=r["word"],
+                slot=cid,
+                doc_group=r["doc_group"],
+                shared_host=r["shared_host"],
+                group=group,
+                choice=choice,
+                decision=r["decision"],
+                accepted=int(accept),
+                error=int(accept and r["decision"] == "rejected"),
+                **extra,
+            )
+        )
+    if len(rows) != 156 or {r["slot"] for r in rows} != targets.keys():
+        raise ValueError("Incomplete or duplicate model responses")
+    summary = []
+    results = []
+    for name, data in [
+        ("all", rows),
+        ("new_host", [r for r in rows if r["shared_host"] == "0"]),
+    ]:
+        if len(data) != (156 if name == "all" else 120):
+            raise ValueError("Unexpected cohort size")
+        accepted = [r for r in data if r["accepted"]]
+        for group in ("all", "single", "multiple"):
+            subset = [r for r in data if group == "all" or r["group"] == group]
+            votes = [r for r in subset if r["accepted"]]
+            strong = [r for r in votes if r["winner"] <= Decimal(".10")]
+            summary.append(
+                dict(
+                    sample=name,
+                    group=group,
+                    n=len(subset),
+                    accepted=len(votes),
+                    errors=sum(r["error"] for r in votes),
+                    strong=len(strong),
+                    strong_errors=sum(r["error"] for r in strong),
+                    missed=sum(not r["accepted"] and r["decision"] == "eligible" for r in subset),
+                )
+            )
+        for m in METHODS:
+            for k in (5, 10, 15):
+                results.append(dict(sample=name, **budget(accepted, m, k)))
+    return rows, summary, results
+
+
 def replay(out):
     with TemporaryDirectory(dir=out.parent) as tmp:
         tmp = Path(tmp)
@@ -77,77 +150,7 @@ def replay(out):
             DOC / "2026-11-09-d1-occurrence-sense/predictions.csv",
             "f3f7049fcf99505f3703c3b6f7191b0debb6a7abc8eba778105f110ba7ac327c",
         )
-        rows = []
-        for d in predictions:
-            cid = d["context_id"]
-            if cid not in targets:
-                continue
-            r = targets[cid]
-            if (r["word"], r["candidates"], "complete") != (
-                d["word"],
-                d["candidate_count"],
-                d["status"],
-            ):
-                raise ValueError("Incompatible occurrence")
-            group = "single" if r["candidates"] == "1" else "multiple"
-            choice = d["choice"]
-            accept = choice.startswith("S")
-            extra = (
-                scores(
-                    json.loads(d["probabilities_json"], parse_float=Decimal),
-                    choice,
-                    group,
-                    *train[group],
-                )
-                if accept
-                else dict.fromkeys(METHODS, "")
-            )
-            rows.append(
-                dict(
-                    word=r["word"],
-                    slot=cid,
-                    doc_group=r["doc_group"],
-                    shared_host=r["shared_host"],
-                    group=group,
-                    choice=choice,
-                    decision=r["decision"],
-                    accepted=int(accept),
-                    error=int(accept and r["decision"] == "rejected"),
-                    **extra,
-                )
-            )
-        if len(rows) != 156 or {r["slot"] for r in rows} != targets.keys():
-            raise ValueError("Incomplete or duplicate D1 responses")
-        summary = []
-        results = []
-        for name, data in [
-            ("all", rows),
-            ("new_host", [r for r in rows if r["shared_host"] == "0"]),
-        ]:
-            if len(data) != (156 if name == "all" else 120):
-                raise ValueError("Unexpected cohort size")
-            accepted = [r for r in data if r["accepted"]]
-            for group in ("all", "single", "multiple"):
-                subset = [r for r in data if group == "all" or r["group"] == group]
-                votes = [r for r in subset if r["accepted"]]
-                strong = [r for r in votes if r["winner"] <= Decimal(".10")]
-                summary.append(
-                    dict(
-                        sample=name,
-                        group=group,
-                        n=len(subset),
-                        accepted=len(votes),
-                        errors=sum(r["error"] for r in votes),
-                        strong=len(strong),
-                        strong_errors=sum(r["error"] for r in strong),
-                        missed=sum(
-                            not r["accepted"] and r["decision"] == "eligible" for r in subset
-                        ),
-                    )
-                )
-            for m in METHODS:
-                for k in (5, 10, 15):
-                    results.append(dict(sample=name, **budget(accepted, m, k)))
+        rows, summary, results = evaluate(targets, predictions, train)
         stage = tmp / "results"
         stage.mkdir()
         for filename, items in [("contexts", rows), ("coverage", summary), ("budgets", results)]:

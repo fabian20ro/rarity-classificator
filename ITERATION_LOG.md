@@ -2544,3 +2544,11 @@ uncertainty captured 3/14 and 4/11 false acceptances at ten slots,
 versus 2/14 and 2/11 for unclear. No positive vote reached 90%.
 Offline suite 1,738 passed, 479 subtests passed, 78 skipped. Updated
 plan. No new judgments, LLM requests or DB access.
+
+### 2026-12-19 — Matched Nemotron and D1 transfer
+
+Frozen requests in 4da5e9c. First 20 at 4096, one HTTP 400, remaining
+136 at 8192. 156 sequential responses, no overlaps, 692 s elapsed.
+Restored unloaded state. Verified raw replay and independently recomputed
+agreement of 134/156 and 103/120 versus D1 103/156 and 75/120.
+Offline suite 1,740 passed, 479 subtests passed, 78 skipped. No DB access.

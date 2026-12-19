@@ -63,7 +63,7 @@ def validate(q, d, estimate):
     return next(i + 1 for i in range(5) if sum(p[str(k)] for k in range(i + 1)) >= 0.5)
 
 
-def collect(session, q):
+def collect(session, q, *, token_limit=4096):
     if int(subprocess.check_output(["sysctl", "-n", "kern.memorystatus_vm_pressure_level"])) == 4:
         raise RuntimeError("Memory pressure")
     models = session.get(URL + "/api/v1/models", timeout=10, allow_redirects=False).json()["models"]
@@ -72,7 +72,7 @@ def collect(session, q):
         len(instances) != 1
         or instances[0]["config"]["parallel"] != 1
         or any(
-            instances[0]["config"][k] != 4096
+            instances[0]["config"][k] != token_limit
             for k in ("context_length", "physical_batch_size", "eval_batch_size")
         )
     ):

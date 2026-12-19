@@ -1,0 +1,7 @@
+sample,group,n,accepted,errors,strong,strong_errors,missed
+all,all,156,138,17,69,7,5
+all,single,14,12,2,11,2,0
+all,multiple,142,126,15,58,5,5
+new_host,all,120,105,14,51,6,3
+new_host,single,10,8,2,7,2,0
+new_host,multiple,110,97,12,44,4,3
