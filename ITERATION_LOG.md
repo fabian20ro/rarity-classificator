@@ -2497,3 +2497,10 @@ Verified disjoint times, raw replay and independent pair enumeration.
 Zero recovered and eight new disagreements against the original audit,
 seven requiring an original vote. Restored unloaded model state.
 Offline suite 1,725 passed, 479 subtests passed, 78 skipped. No DB access.
+
+### 2026-12-19 — Offline refusal and uncertainty audit
+
+Replayed the original 100 occurrences. Verified AUC by independent rank
+sums. Combined non-vote majority removes one false acceptance and no
+supported acceptances. Updated plan. Offline checks 1,727 passed,
+479 subtests passed, 78 skipped. No model requests or database access.
