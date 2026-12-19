@@ -1,0 +1,11 @@
+fold,group,train,errors,selected
+0,single,24,6,unclear
+0,multiple,34,7,none
+1,single,19,1,unclear
+1,multiple,37,8,none
+2,single,25,6,unclear
+2,multiple,30,8,none
+3,single,24,6,unclear
+3,multiple,36,6,none
+4,single,24,5,unclear
+4,multiple,35,7,none

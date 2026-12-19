@@ -928,3 +928,9 @@ and keep the audit's inconclusive label separate from model abstention.
 The within-stratum AUC winners repeated in all folds yet their pooled
 raw scores found six errors at ten slots versus eight for unclear alone.
 Check the fixed-budget ranking and the population surviving other gates.
+
+### 2026-12-19 — Fit the percentile reference inside each training fold
+
+Apply the current fold's chosen signal to both training and held-out
+observations. Other folds' held-out scores can depend on the target
+labels. Preserve exact ranks and check ties at the budget boundary.

@@ -2512,3 +2512,11 @@ and budget checks. At ten slots unclear found eight false acceptances,
 winner uncertainty seven and the conditional rule six. No gated pairs
 affected by occurrence queues. Offline suite 1,729 passed, 479 subtests
 passed, 78 skipped. Updated plan. No inference or DB access.
+
+### 2026-12-19 — Within-group risk percentiles
+
+Froze protocol in ba662cc. Verified 432 held-out percentiles by binary
+search. Raw #130 controls reproduced. At ten slots the conditional
+rule improved from six to eight findings, matching raw unclear.
+No changes among gated pairs. Offline suite 1,731 passed, 479 subtests
+passed, 78 skipped. Updated plan. No model calls or DB access.
