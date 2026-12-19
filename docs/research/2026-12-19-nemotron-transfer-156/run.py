@@ -54,7 +54,7 @@ if __name__ == "__main__":
     else:
         work = Path(sys.argv[2])
         rows = pilot["process_queries"](
-            queries, work, HERE / "requests.sha256", sys.argv[3:] == ["collect"]
+            queries, work, HERE / "requests.sha256", sys.argv[3:] == ["collect"], token_limit=8192
         )
         with (work / "predictions.csv").open("x", newline="") as stream:
             writer = csv.DictWriter(
