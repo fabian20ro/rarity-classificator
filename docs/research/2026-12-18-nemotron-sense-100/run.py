@@ -91,7 +91,11 @@ def grid(root):
 
 def process(root, work, online=False):
     queries = grid(root)
-    if digest(list(queries.values())) != (HERE / "requests.sha256").read_text().strip():
+    return process_queries(queries, work, HERE / "requests.sha256", online)
+
+
+def process_queries(queries, work, frozen, online=False):
+    if digest(list(queries.values())) != frozen.read_text().strip():
         raise ValueError("Unexpected requests")
     records = work / "responses"
     records.mkdir(exist_ok=True)
@@ -130,7 +134,7 @@ def process(root, work, online=False):
             )
             if online and len(rows) % 20 == 0:
                 print(len(rows), flush=True)
-        if len(list(records.glob("*.json"))) != 100:
+        if len(list(records.glob("*.json"))) != len(queries):
             raise ValueError("Unexpected records")
         return rows
 
