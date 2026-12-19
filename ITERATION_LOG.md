@@ -2528,3 +2528,11 @@ sums and binary search. At ten slots pct_oof tied unclear 61 times and
 lost 39 times. Ten cutoff ties could affect yield. Updated plan.
 Offline suite 1,734 passed, 479 subtests passed, 78 skipped.
 No LLM requests, database access or scoring changes.
+
+### 2026-12-19 — Independent context feasibility
+
+Verified 321 archived reviews, document and host overlap, 156 complete
+D1 distributions and no matching Nemotron Choice campaign. No independent
+same-sense pair labels. Reproduced private and public projections. Initial
+test run overlapped a report update. Final offline suite 1,736 passed,
+479 subtests passed, 78 skipped. No new judgments, LLM or database access.

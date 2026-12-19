@@ -940,3 +940,10 @@ labels. Preserve exact ranks and check ties at the budget boundary.
 Repeated grouped fits reuse the same pooled votes. Raw unfitted rankings
 are constant by construction. Report paired comparisons and mixed ties
 at the cutoff separately from the number of repeated rounds.
+
+### 2026-12-19 — Disjoint words can share FineWeb documents
+
+The November and December cohorts have no spellings or exact snippets
+in common, yet 22 November contexts share 14 document hashes with the
+December pool. Check document identity before claiming independence.
+Binary eligibility cannot establish shared sense identity across documents.
