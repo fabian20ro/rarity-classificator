@@ -2536,3 +2536,11 @@ D1 distributions and no matching Nemotron Choice campaign. No independent
 same-sense pair labels. Reproduced private and public projections. Initial
 test run overlapped a report update. Final offline suite 1,736 passed,
 479 subtests passed, 78 skipped. No new judgments, LLM or database access.
+
+### 2026-12-19 — Frozen prioritization transfer to D1
+
+Verified 606 percentiles and all 72 budget rows independently. Winner
+uncertainty captured 3/14 and 4/11 false acceptances at ten slots,
+versus 2/14 and 2/11 for unclear. No positive vote reached 90%.
+Offline suite 1,738 passed, 479 subtests passed, 78 skipped. Updated
+plan. No new judgments, LLM requests or DB access.
