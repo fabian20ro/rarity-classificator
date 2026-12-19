@@ -934,3 +934,9 @@ Check the fixed-budget ranking and the population surviving other gates.
 Apply the current fold's chosen signal to both training and held-out
 observations. Other folds' held-out scores can depend on the target
 labels. Preserve exact ranks and check ties at the budget boundary.
+
+### 2026-12-19 — Separate split stability from generalization
+
+Repeated grouped fits reuse the same pooled votes. Raw unfitted rankings
+are constant by construction. Report paired comparisons and mixed ties
+at the cutoff separately from the number of repeated rounds.
