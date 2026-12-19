@@ -947,3 +947,9 @@ The November and December cohorts have no spellings or exact snippets
 in common, yet 22 November contexts share 14 document hashes with the
 December pool. Check document identity before claiming independence.
 Binary eligibility cannot establish shared sense identity across documents.
+
+### 2026-12-19 — Transferred percentile ties can dominate short queues
+
+The Nemotron conditional percentile maps 49 of 101 positive D1 votes
+to 38/43. At ten slots, ordering tied scores can move the result from
+zero to four errors. Report bounds and distinct forms alongside hits.
