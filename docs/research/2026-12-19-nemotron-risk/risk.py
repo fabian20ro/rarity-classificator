@@ -97,6 +97,26 @@ def evaluate(rows, pairs, methods=METHODS):
     return results, direct
 
 
+def score(rows, pairs, *, percentiles):
+    fits = crossfit(rows, percentiles=percentiles)
+    methods = METHODS
+    if percentiles:
+        methods += tuple("pct_" + m for m in METHODS)
+    shared = []
+    for pair in pairs:
+        if pair["predicted"] == "same":
+            members = [r for r in rows if r["word"] == pair["word"]]
+            shared.append(
+                dict(
+                    word=pair["word"],
+                    error=int(pair["reference"] != "same"),
+                    **{m: max(r[m] for r in members) for m in methods},
+                )
+            )
+    strong = [r for r in shared if r["winner"] <= Decimal(".10")]
+    return fits, dict(shared=shared, strong=strong), methods
+
+
 def replay(out, *, percentiles=False):
     with TemporaryDirectory(dir=out.parent) as tmp:
         source = Path(tmp) / "predictions.csv"
@@ -132,23 +152,8 @@ def replay(out, *, percentiles=False):
                     fixed=unclear if single else none,
                 )
             )
-        fits = crossfit(rows, percentiles=percentiles)
-        methods = METHODS
-        if percentiles:
-            methods += tuple("pct_" + m for m in METHODS)
-        shared = []
-        for pair in pairs:
-            if pair["predicted"] == "same":
-                members = [r for r in rows if r["word"] == pair["word"]]
-                shared.append(
-                    dict(
-                        word=pair["word"],
-                        error=int(pair["reference"] != "same"),
-                        **{m: max(r[m] for r in members) for m in methods},
-                    )
-                )
-        strong = [r for r in shared if r["winner"] <= Decimal(".10")]
-        results, direct = evaluate(rows, dict(shared=shared, strong=strong), methods)
+        fits, groups, methods = score(rows, pairs, percentiles=percentiles)
+        results, direct = evaluate(rows, groups, methods)
         stage = Path(tmp) / "results"
         stage.mkdir()
         for name, data in [

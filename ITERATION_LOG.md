@@ -2520,3 +2520,11 @@ search. Raw #130 controls reproduced. At ten slots the conditional
 rule improved from six to eight findings, matching raw unclear.
 No changes among gated pairs. Offline suite 1,731 passed, 479 subtests
 passed, 78 skipped. Updated plan. No model calls or DB access.
+
+### 2026-12-19 — Repeated grouped stability check
+
+Reproduced #131 and verified 100 new partitions independently by rank
+sums and binary search. At ten slots pct_oof tied unclear 61 times and
+lost 39 times. Ten cutoff ties could affect yield. Updated plan.
+Offline suite 1,734 passed, 479 subtests passed, 78 skipped.
+No LLM requests, database access or scoring changes.
