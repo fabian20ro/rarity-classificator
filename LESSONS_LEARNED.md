@@ -915,3 +915,10 @@ pair separately from verified new-snippet errors. Six of eight added
 disagreements had a single candidate, limiting any inference about order.
 LM Studio CLI defaults used 2048/512 batches. Verify both batch sizes
 before inference when reproducing the 4096/4096 native configuration.
+
+### 2026-12-19 — Separate abstention frequency from ranking ability
+
+Unclear won only once in 100 contexts. Its probability ranked false
+acceptances better than none_supported in the single-candidate subset,
+but the ordering reversed with multiple candidates. Report both slices
+and keep the audit's inconclusive label separate from model abstention.
