@@ -1,6 +1,7 @@
 """Grouped out-of-fold ranking on frozen Choice predictions."""
 
 from decimal import Decimal
+from fractions import Fraction
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -30,7 +31,13 @@ def fit(train):
     return "none" if wins("none") > wins("unclear") else "unclear"
 
 
-def crossfit(rows):
+def percentile(train, key, value):
+    if not train:
+        raise ValueError("Empty percentile reference group")
+    return Fraction(sum(2 * (r[key] < value) + (r[key] == value) for r in train), 2 * len(train))
+
+
+def crossfit(rows, *, percentiles=False):
     fits = []
     for fold in range(5):
         for group in ("single", "multiple"):
@@ -48,6 +55,10 @@ def crossfit(rows):
             for r in rows:
                 if r["fold"] == fold and r["group"] == group:
                     r["oof"] = r[selected]
+                    if percentiles:
+                        for method in METHODS:
+                            key = selected if method == "oof" else method
+                            r["pct_" + method] = percentile(train, key, r[key])
     return fits
 
 
@@ -55,9 +66,9 @@ def rank(rows, method):
     return sorted(rows, key=lambda r: (-r[method], r["word"], r.get("slot", "")))
 
 
-def evaluate(rows, pairs):
+def evaluate(rows, pairs, methods=METHODS):
     results = []
-    for method in METHODS:
+    for method in methods:
         ordered = rank(rows, method)
         for k in (5, 10, 15):
             review = ordered[:k]
@@ -71,7 +82,7 @@ def evaluate(rows, pairs):
             results.append(item)
     direct = []
     for name, group in pairs.items():
-        for method in METHODS:
+        for method in methods:
             top = rank(group, method)[:3]
             found = sum(r["error"] for r in top)
             direct.append(
@@ -86,7 +97,7 @@ def evaluate(rows, pairs):
     return results, direct
 
 
-def replay(out):
+def replay(out, *, percentiles=False):
     with TemporaryDirectory(dir=out.parent) as tmp:
         source = Path(tmp) / "predictions.csv"
         source.write_bytes((pilot["HERE"] / "predictions.csv").read_bytes())
@@ -121,7 +132,10 @@ def replay(out):
                     fixed=unclear if single else none,
                 )
             )
-        fits = crossfit(rows)
+        fits = crossfit(rows, percentiles=percentiles)
+        methods = METHODS
+        if percentiles:
+            methods += tuple("pct_" + m for m in METHODS)
         shared = []
         for pair in pairs:
             if pair["predicted"] == "same":
@@ -130,11 +144,11 @@ def replay(out):
                     dict(
                         word=pair["word"],
                         error=int(pair["reference"] != "same"),
-                        **{m: max(r[m] for r in members) for m in METHODS},
+                        **{m: max(r[m] for r in members) for m in methods},
                     )
                 )
         strong = [r for r in shared if r["winner"] <= Decimal(".10")]
-        results, direct = evaluate(rows, dict(shared=shared, strong=strong))
+        results, direct = evaluate(rows, dict(shared=shared, strong=strong), methods)
         stage = Path(tmp) / "results"
         stage.mkdir()
         for name, data in [
