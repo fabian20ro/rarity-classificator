@@ -922,3 +922,9 @@ Unclear won only once in 100 contexts. Its probability ranked false
 acceptances better than none_supported in the single-candidate subset,
 but the ordering reversed with multiple candidates. Report both slices
 and keep the audit's inconclusive label separate from model abstention.
+
+### 2026-12-19 — Validate the actual review budget
+
+The within-stratum AUC winners repeated in all folds yet their pooled
+raw scores found six errors at ten slots versus eight for unclear alone.
+Check the fixed-budget ranking and the population surviving other gates.
