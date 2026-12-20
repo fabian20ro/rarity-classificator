@@ -2560,3 +2560,11 @@ private requests and snippets, with byte-identical public CSVs. Seven
 rejections cite incoherence, four share a host. No spelling or explicit
 POS/number veto among them. No new ratings, model calls or DB access.
 Offline checks 1,741 passed, 479 subtests passed, 78 skipped.
+
+### 2026-12-20 — Coherence replay and offline Nemotron staging
+
+Verified #136 at 9cb6172. Fixed filters before replay. Both strong errors
+caught came from the dominant host. Reproduced public signals from private
+text. Verified 74,516 staged requests and 430 archived responses, protected
+200 forms and held mânca for POS. Vocabulary only. No inference, new labels
+or DB access. Offline checks 1,744 passed, 479 subtests passed, 78 skipped.
