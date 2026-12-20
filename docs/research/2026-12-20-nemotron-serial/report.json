@@ -1,0 +1,18 @@
+{
+  "forms": 75147,
+  "ids": 77698,
+  "max_tokens": 635,
+  "model": "nvidia-nemotron-3.5-decision-8b",
+  "question": "cd4b1311516879daa3eba95d408fb3dc7004f85103b48ae839a6220df9ae3f1f",
+  "reserve": 512,
+  "sha256": {
+    "ledger.csv": "32637e659eb5c9c3c3eec3e111342f4a631698651e1cd7e1dc12eb4eb7d934a4",
+    "requests.jsonl": "d20cf6f77ae70ea0c2c0dae841306a8531c349130ecfc6d68802f58896e435ac"
+  },
+  "status": {
+    "cached": 430,
+    "pending": 74517,
+    "protected": 200
+  },
+  "upload_allowed": false
+}

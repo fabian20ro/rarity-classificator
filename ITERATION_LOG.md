@@ -2568,3 +2568,11 @@ caught came from the dominant host. Reproduced public signals from private
 text. Verified 74,516 staged requests and 430 archived responses, protected
 200 forms and held mânca for POS. Vocabulary only. No inference, new labels
 or DB access. Offline checks 1,744 passed, 479 subtests passed, 78 skipped.
+
+### 2026-12-20 — Serial Nemotron pilot after #137
+
+Started from 8c2b43f. Test-first POS reconciliation, recovery, manifest
+selection and exclusive lock. Froze 74,517 requests at 92a0698. Ran ten
+serial native calls in 11.602 s, restored empty model state and reproduced
+scores.csv offline. No DB access. 1,749 tests and 479 subtests passed,
+78 skipped. Full run remains pending.
