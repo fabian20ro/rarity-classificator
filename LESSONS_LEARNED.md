@@ -965,3 +965,9 @@ candidate order and check context and both batch sizes before replay.
 Both rejected rănire snippets on distinct hosts selected the same sole sense
 above 97%. Check candidate count and original rejection reason before treating
 cross-document agreement as evidence of coherent usage.
+
+### 2026-12-20 — Compare complete POS requests before cache reuse
+
+Only 430 of 509 archived controls match LOC-only inputs. Removing senses
+from a definition-enriched payload can retain additional POS labels.
+Compare request hashes and the actual archived payload before reuse.
