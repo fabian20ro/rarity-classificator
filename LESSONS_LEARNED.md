@@ -971,3 +971,9 @@ cross-document agreement as evidence of coherent usage.
 Only 430 of 509 archived controls match LOC-only inputs. Removing senses
 from a definition-enriched payload can retain additional POS labels.
 Compare request hashes and the actual archived payload before reuse.
+
+### 2026-12-20 — LOC stress removal can merge heterogeneous rows
+
+For mânca, T 1 coexists with VT 11 after removing the stress mark.
+Use the corroborated transitive paradigm for ID 118802 only. Avoid
+inferring a global POS mapping from this collision.
