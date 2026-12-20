@@ -45,7 +45,7 @@ def load(root):
     return forms, lex, candidates, prior, questions
 
 
-def plan(forms, lex, candidates, prior, questions):
+def plan(forms, lex, candidates, prior, questions, *, resolve_loc=False):
     codes = {r["word"]: r["loc_detail"].split("|") for r in lex}
     members = defaultdict(dict)
     for r in candidates:
@@ -67,6 +67,14 @@ def plan(forms, lex, candidates, prior, questions):
         ):
             yield "protected", None, ""
             continue
+        if (
+            resolve_loc
+            and word == "mânca"
+            and set(ids) == {"118802"}
+            and ids["118802"]["type"] == "V"
+            and codes[word] == ["T", "VT"]
+        ):
+            codes[word] = ["VT"]
         if set(codes[word]) - POS.keys():
             yield "hold_pos", None, ""
             continue
@@ -90,7 +98,7 @@ def plan(forms, lex, candidates, prior, questions):
         yield ("cached" if hit else "pending"), q, hit["control_record"] if hit else ""
 
 
-def prepare(root, counter, vocab, out):
+def prepare(root, counter, vocab, out, *, resolve_loc=False):
     inputs = load(root)
     rows = []
     requests = []
@@ -98,7 +106,9 @@ def prepare(root, counter, vocab, out):
         stage = Path(tmp) / "stage"
         stage.mkdir()
         with (stage / "requests.jsonl").open("x") as stream:
-            for form, (status, q, record) in zip(inputs[0], plan(*inputs), strict=True):
+            for form, (status, q, record) in zip(
+                inputs[0], plan(*inputs, resolve_loc=resolve_loc), strict=True
+            ):
                 if status == "pending":
                     requests.append(q)
                     stream.write(json.dumps(q, sort_keys=True, ensure_ascii=False) + "\n")
