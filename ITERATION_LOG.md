@@ -2598,3 +2598,12 @@ a snapshot path collision in preview. Added independent validation.
 OrioleDB 1.8 restored all 77,698 scores after 3,896 changes. Exercised
 ledger failure, missing receipt, revision drift, retries and blocked
 reapply. No project connection, production changes or model calls.
+
+## 2026-12-22 · Transactional Nemotron production adapter
+
+Started from merged #139. Added offline package and deployment verification,
+dedicated service binding and locked pre/post checks. TDD exposed column
+grants invisible to table checks. Local TLS OrioleDB with a restricted role
+rejected drift including a late ledger mutation. Verified 3,896 changes and
+77,698 restored scores. 103 targeted tests, 73 subtests and 7 integration
+checks passed. Production operations disabled. No project connection or LLM.

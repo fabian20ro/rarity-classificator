@@ -1,11 +1,12 @@
 """One accepted Nemotron batch. No DSN lookup or installation."""
 
-from contextlib import contextmanager
 import hashlib
 import json
+from contextlib import contextmanager
 from pathlib import Path
-from .automatic_promotion_flow import _unchanged, _json, _execute_prepared
-from .evaluation.dataset import _sha256, _read_csv
+
+from .automatic_promotion_flow import _execute_prepared, _json, _unchanged
+from .evaluation.dataset import _read_csv, _sha256
 
 DOCS = Path(__file__).resolve().parents[2] / "docs"
 APPROVAL = DOCS / "research/2026-12-22-nemotron-guarded-batch/approval.json"
@@ -24,11 +25,25 @@ def run(
     confirm_package=None,
     expected_epoch=None,
 ):
+    return _run(
+        package,
+        snapshot,
+        out,
+        action,
+        (lambda approval: _Rehearsal(store, approval)) if store is not None else None,
+        confirm_package,
+        expected_epoch,
+    )
+
+
+def _run(
+    package, snapshot, out, action, store_factory, confirm_package, expected_epoch
+):
     if action != "dry-run" and (
         action not in ("apply", "rollback")
         or confirm_package != PACKAGE
         or not expected_epoch
-        or store is None
+        or store_factory is None
     ):
         raise ValueError(
             "Explicit action, store, package confirmation and epoch required"
@@ -81,7 +96,7 @@ def run(
                 approval,
                 out,
                 action,
-                _Rehearsal(store, approval),
+                store_factory(approval),
                 expected_epoch,
                 contract,
                 forward,
@@ -107,6 +122,7 @@ class _Rehearsal:
     @contextmanager
     def transaction(self):
         from psycopg.conninfo import conninfo_to_dict
+
         from .automatic_promotion_postgres import PostgresAutomaticStore
 
         if type(self.store) is not PostgresAutomaticStore:

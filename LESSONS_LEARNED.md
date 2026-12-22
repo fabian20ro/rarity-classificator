@@ -989,3 +989,10 @@ credential drift. Verify project availability before changing credentials.
 A snapshot argument equal to inventory.csv let the later output digest
 overwrite its expected digest in the preview map. Verify the snapshot
 independently before constructing the map. Covered by the private replay.
+
+### 2026-12-22 — Table privileges alone miss column grants
+
+A restricted OrioleDB executor with SELECT(singleton) on the private
+installation receipt still passed the table-level privilege checks.
+Inspect column ACLs and grant options as well. The production-adapter
+rehearsal exercises both cases.
