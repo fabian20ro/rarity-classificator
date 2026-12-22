@@ -1009,3 +1009,9 @@ establish which sense was used.
 Acetic has no standalone definition in the selected tree. Both archived
 documents attest acid acetic after allowing acidul as the inflected head.
 Keep phrase evidence separate and anchor it to the target offset.
+
+## 2026-12-23 · A single common candidate can mask a verbal use
+
+Descojit matched one adjective on both hosts despite a previously
+rejected verbal occurrence. Report prior contextual rejections separately
+from unresolved cases and count severe regressions alongside fixes.

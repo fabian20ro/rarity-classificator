@@ -10,9 +10,10 @@ from pathlib import Path
 
 from classificator.evaluation.dataset import _sha256
 
-work, old, out = map(Path, sys.argv[1:])
+controls = sys.argv[4:] == ["--controls"]
+work, old, out = map(Path, sys.argv[1:4])
 pool = Path(__file__).resolve().parents[1] / "2026-12-22-context-1800/results/forms.csv"
-for p, sha in [
+pins = [
     (
         work / "heads.json",
         "ef31a44dc05a09e711435b1614312d9e76eadff01d23ce916be3bdc84a87a2e8",
@@ -34,7 +35,23 @@ for p, sha in [
         old / "occurrences.csv",
         "6128e7f2feedd072635d0ecb78b1e074a8e50c4bf7597de68d7a33e36bfca8df",
     ),
-]:
+]
+if controls:
+    pool = work / "controls.csv"
+    pins = [
+        (work / name, sha)
+        for name, sha in {
+            "controls.csv": "b06bc47ae9c6d54054b86a8c94a6a185a49f0b175b5dbbc1798cf8f5c2fa1481",
+            "heads.json": "fd79296ee0659b9d5698d745c3b7889fccb662a2090c3a6721d570a0472a2587",
+            "records.json": "8ffaee11abe2aaab849614b19c1b165ee7304414e4a15466975c078e794c21bb",
+            "trees.json": "c20ee58598802f4cdd9777add5d5caa66370c1d7994582e1b826d8351e663b1e",
+            "docs.csv": "97775fed38687f4ab6f6aee3e6884f2697175ca9d99d79974456211dc98d837c",
+            "occurrences.csv": "725fcfccc7bc52197ec616c17f8ccb1c00732ccf752c010a7117292bb26f05e6",
+        }.items()
+    ]
+    if work != old:
+        raise ValueError(old)
+for p, sha in pins:
     if _sha256(p) != sha:
         raise ValueError(p)
 
@@ -106,11 +123,19 @@ def chain(m):
     return path[::-1]
 
 
+def models(r):
+    allowed = set(r["detail"].split("|"))
+    if "MF" in allowed:
+        allowed.update(["M", "F"])
+    return allowed
+
+
 def eligible(r, l, e, main, t, path, tags):
     model = l[14]
     if (
         main != "1"
-        or model not in ({"M", "F"} if r["detail"] == "MF" else {r["detail"]})
+        or model not in models(r)
+        or model not in pos
         or pos.get(model) not in labels["2", l[0]]
     ):
         return "lemma_pos"
@@ -144,6 +169,9 @@ def eligible(r, l, e, main, t, path, tags):
 
 
 def matches(o, l, tags):
+    expected = {"V": "VERB", "VT": "VERB", "A": "ADJ"}.get(l[14], "NOUN")
+    if o["direct"] != "True" or o["pos"] != expected:
+        return False
     morph = set(o["morph"].split("|"))
     if l[16] == "U" and "VerbForm=Fin" in morph and "Person=3" not in morph:
         return False
@@ -206,18 +234,21 @@ forms = []
 paths = []
 private = []
 for r in read(pool):
-    if r["conservative_pool"] != "1":
+    if not controls and r["conservative_pool"] != "1":
         continue
     w = r["word"]
     rs = occ[w]
-    if len({o["host"] for o in rs}) != 2 or len({o["document"] for o in rs}) != 2:
+    pair = (
+        len({o["host"] for o in rs}) == 2
+        and len({o["document"] for o in rs}) == 2
+        and len({" ".join(docs[w, o["document"]].split()) for o in rs}) == 2
+    )
+    if not controls and not pair:
         raise ValueError(w)
     for o in rs:
         a = int(o["offset"])
-        if (
-            o["direct"] != "True"
-            or docs[w, o["document"]][a : a + len(w)] != w
-            or o["pos"] != r["same_pos"]
+        if docs[w, o["document"]][a : a + len(w)] != w or (
+            not controls and (o["direct"] != "True" or o["pos"] != r["same_pos"])
         ):
             raise ValueError(w)
     candidates = set()
@@ -241,11 +272,11 @@ for r in read(pool):
                     if status == "candidate":
                         candidates.add(m[0])
                         hits = {o["document"] for o in rs if matches(o, l, tags)}
-                        if len(hits) == 2:
+                        if pair and len(hits) == 2:
                             shared.add(m[0])
                     if status == "phrase" and not any(x[2] == "5" for x in path[:-1]):
                         hits = phrase_hits(m, w, rs, l, tags)
-                        if len(hits) == 2:
+                        if pair and len(hits) == 2:
                             phrases.add(m[0])
                     reasons[status] += 1
                     source_ids = join(x[2] for x in ms[m[0]])
@@ -288,7 +319,7 @@ for r in read(pool):
             if not header or header[1].lower().replace("'", "") != w:
                 continue
             model = {"s. f.": "F", "s. n.": "N", "adj.": "A"}[header[2]]
-            if model != r["detail"] or "@" in header[3] or "$" in header[3]:
+            if model not in models(r) or "@" in header[3] or "$" in header[3]:
                 continue
             if set(re.findall("#(.*?)#", header[3])) - {"Livr.", "Chim."}:
                 continue
@@ -303,7 +334,7 @@ for r in read(pool):
                 hits = {o["document"] for o in rs if matches(o, l, tags)}
                 sid = "D" + article[1]
                 candidates.add(sid)
-                if len(hits) == 2:
+                if pair and len(hits) == 2:
                     shared.add(sid)
                 reasons["literal"] += 1
                 row = dict(
@@ -341,7 +372,7 @@ for r in read(pool):
             diagnostic=json.dumps(reasons, sort_keys=True),
         )
     )
-if len(forms) != 761:
+if len(forms) != (200 if controls else 761):
     raise ValueError("incomplete")
 out.mkdir(exist_ok=True)
 save(work / "definitions.csv", private)

@@ -2652,3 +2652,11 @@ Parsed the pinned dexonline archive as data. 740/761 have standalone
 definitions, 729 share candidates across both documents, three more
 match phrases only. Checked 1,726 paths and all form summaries. Full
 replay matched CSVs byte for byte. No ratings, LLM or database operations.
+
+## 2026-12-23 · Paired lexical controls on 150/50
+
+Replayed the public archive and 321 archived snippets. Unique-candidate
+4→3 fixed three severe errors and introduced one on the risk set. Multiple
+candidates changed no severe errors. One overlapping phrase. Full replay
+matched CSVs byte for byte and the 761-form regression passed. No new
+ratings, LLM or database operations.

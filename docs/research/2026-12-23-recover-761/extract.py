@@ -12,6 +12,14 @@ from classificator.evaluation.dataset import _sha256
 here = Path(__file__).resolve().parent
 pool = here.parent / "2026-12-22-context-1800/results/forms.csv"
 work = Path(sys.argv[1])
+controls = len(sys.argv) > 2 and sys.argv[2] == "--controls"
+if controls:
+    pool = work / "controls.csv"
+    if (
+        _sha256(pool)
+        != "b06bc47ae9c6d54054b86a8c94a6a185a49f0b175b5dbbc1798cf8f5c2fa1481"
+    ):
+        raise ValueError(pool)
 archive = work / "dex.sql.gz"
 if (
     _sha256(archive)
@@ -19,7 +27,11 @@ if (
 ):
     raise ValueError("Different dexonline release")
 with pool.open() as f:
-    words = {r["word"] for r in csv.DictReader(f) if r["conservative_pool"] == "1"}
+    words = {
+        r["word"]
+        for r in csv.DictReader(f)
+        if controls or r["conservative_pool"] == "1"
+    }
 # Only parse the INSERT syntax for these two tables. Fail on any unmatched input.
 field = rb"(?:'(?:[^'\\]++|\\.)*+'|NULL|-?[0-9]+(?:\.[0-9]+)?)"
 
