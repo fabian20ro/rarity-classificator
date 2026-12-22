@@ -2615,3 +2615,11 @@ adapter checks, including column grants and delegation. ROLLBACK.
 Exact snapshot and prior receipt, no Nemotron receipt. Regenerated the
 package byte for byte and verified 3,896 changes and inverse offline.
 Seven executor tests passed. No DB writes, LLM calls or action enablement.
+
+## 2026-12-22 · One-time production apply after explicit owner authorization
+
+Repeated read-only checks at 16:35:58 UTC, then committed 3,896 changes
+and the automatic receipt. Independent read at 16:36:35 UTC verified all
+77,698 rows, receipt and revisions. Private evidence retained under
+build/d1/nemotron-batch-2026-12-22/production-2026-12-22/post-0vepmy9j.
+No persistent authorization, rollback or model calls.

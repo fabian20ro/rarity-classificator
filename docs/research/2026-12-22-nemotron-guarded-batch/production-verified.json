@@ -1,0 +1,17 @@
+{
+  "verified_at": "2026-12-22T16:36:35.445368+00:00",
+  "state": "applied",
+  "package": "7559c3a3382f1b9fbd1a01fe1c7636c5f06bffc55857760bff5128c3b2a127f1",
+  "changes": {
+    "4->2": 1690,
+    "4->5": 1599,
+    "4->3": 607
+  },
+  "forms": 3720,
+  "inventory": 77698,
+  "unaffected": 73802,
+  "receipt_matches": true,
+  "revision_checks": true,
+  "snapshot_sha256": "ca3e9d8924477c9b4664b2ccd35d8a396ecf6465239594e2e4249fb42b47d89a",
+  "authorized_actions": []
+}
