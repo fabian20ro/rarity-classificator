@@ -2637,3 +2637,11 @@ Compared nine signals across 16 frequency-bearing competitors and 34
 fallback forms lacking eligible senses. Rechecked metrics and replayed
 all outputs byte for byte. Exploratory 16→12 severe errors on 200, with
 only ten affected controls. Keep production unchanged. No DB or model calls.
+
+## 2026-12-22 · Offline evidence audit on 1,800 exposed forms
+
+Replayed selection and tagged 3,679 archived occurrences locally. Verified
+831 two-host lemma/POS matches, 23 shared candidate sets, 52 ambiguity
+flags and 168 possible participles. Checked all 761 conservative fallback
+cache keys. Only four pages present. Replayed CSV and hashes byte for byte.
+No new evaluations, LLM requests, database access or score changes.

@@ -1,0 +1,4 @@
+route,n,ids,ambiguous,duplicate_snippet,part_verb_loc,conservative_pool,l1,multi_pos,db_pos_diff,multiple_entries,multiple_paradigms,any_part,two_part,two_direct,two_clean,two_sites,has_sense,multiple_senses,shared,same_alternate,two_article,single_candidate,same_pos,same_part,any_article
+spelling,325,343,24,1,2,0,14,4,1,13,18,7,2,48,271,324,178,144,23,49,48,1,48,2,80
+fallback,1475,1502,28,2,70,761,0,4,1,0,28,161,80,783,1250,1461,0,0,0,7,2,0,783,73,2
+all,1800,1845,52,3,72,761,14,8,2,13,46,168,82,831,1521,1785,178,144,23,56,50,1,831,75,82

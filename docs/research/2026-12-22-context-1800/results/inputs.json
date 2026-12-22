@@ -1,0 +1,23 @@
+{
+  "1000-judges-2026-10-31/inputs-final/provenance.csv": "3a48664db586b7174e09520e6428a6c413441669d8475bec38136d6a602758aa",
+  "cache/ACETIC.json": "aea36677bf3eed1587d5e9e248ef534f47672ac0f9ef7f0bc61be366b9caf9ea",
+  "cache/LOCATIUNE.json": "b58a8842bc6dbe2c650fcf2fc7b56ca1a7f26280e0f95fbb65e8784c8c77f766",
+  "cache/NATIE.json": "5f6be3cb34aa6b29dc5891403c911c7670f44f2c16e7b18ec160d46fcf338510",
+  "cache/REMIS.json": "bb2658125a6aa7075d0c52464fec69d46226b4e1453a69e77fb759c13b0494ef",
+  "docs.csv": "a3d62c5a188dcc64645ff74cfaac4aff0d2d87afa8ba727b4ce5c5cc275fd312",
+  "language.csv": "c12123b1d5b765ab01c4f6c807e85c53654eedd5d4dfe7b1f69d89ee5b197214",
+  "loc.txt": "580b3fa904f8a6f305c48312e9ed32b9ee6ca5eaae051e4566bea9a0a7522692",
+  "local-source-audit-2026-10-24/inventory-evidence.csv": "5771ec9db8eb4b691790dbdb8f1e73861bf307a9444257fc3fbeeda21529d4aa",
+  "nemotron-135-2026-12-22/results/votes.csv": "4251c2024c8b0c591cdf7ce96e18547f06849a24debfd8df4939a8d08224a16a",
+  "nemotron-batch-2026-12-22/production-2026-12-22/post-0vepmy9j/snapshot.csv": "ca3e9d8924477c9b4664b2ccd35d8a396ecf6465239594e2e4249fb42b47d89a",
+  "nemotron-coverage-2026-12-18/index/excluded.csv": "8377ffe971c6d6b373a87f428e835d158246c73fff794fddb4337258ddcdfa16",
+  "nemotron-coverage-2026-12-18/index/forms.csv": "c96c5960584b5189900650c63c0296170c9a057c2e27cb25c74cef008b2ee239",
+  "nemotron-coverage-2026-12-18/index/senses.csv": "33d0aa65cd16c112f52e8dfb87fa192e3ebd3e6c546347f671a5120dd2cfa772",
+  "nemotron-coverage-2026-12-18/index/sources.csv": "90a256b7ff52045b84092b2bf3310b10564e2cd5ed9e83e94649c68641ea7d10",
+  "nemotron-extra-81-2026-12-18/predictions.csv": "700a0c974cf312672b19697b69ccc3d2449b0020cd6ed85ed96fa9731f1df099",
+  "nemotron-sense-100-2026-12-18/predictions.csv": "8f981a652ebf55824610a1ceb9c8ab8da05884513e95cf3071da3ac3dafdc44f",
+  "nemotron-strict-2026-12-18/audit50/audit.csv": "100c14b3339075aa2f8e9c05921cf4cffd7d86182ef0469a89cf6c9a3ec7a000",
+  "nemotron-transfer-156-2026-12-19/predictions.csv": "363cf31cf813656fad61420668f7601a592f7c8087fda21f6d83728395304ed1",
+  "pos.csv": "a2482e212865cf0ede8cbde258185225a67d307201acf2dcd5177bb2f0932248",
+  "targets.csv": "ce41cc1b963110d0ec8aec14a56c49de23196944425b32d819f26e7bff987f5c"
+}

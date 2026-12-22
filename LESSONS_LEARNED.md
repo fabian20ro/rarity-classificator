@@ -996,3 +996,10 @@ A restricted OrioleDB executor with SELECT(singleton) on the private
 installation receipt still passed the table-level privilege checks.
 Inspect column ACLs and grant options as well. The production-adapter
 rehearsal exercises both cases.
+
+## 2026-12-22 · Repeated participle tags can share the same error
+
+Both FineWeb excerpts for clorhidrat yielded clorhidra without a LOC
+verb. Check the observed lemma against LOC and retain occurrence-level
+ambiguity even when two hosts agree. A shared candidate ID alone cannot
+establish which sense was used.
