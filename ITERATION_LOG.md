@@ -2660,3 +2660,10 @@ Replayed the public archive and 321 archived snippets. Unique-candidate
 candidates changed no severe errors. One overlapping phrase. Full replay
 matched CSVs byte for byte and the 761-form regression passed. No new
 ratings, LLM or database operations.
+
+## 2026-12-23 · Corpus and lexical sensitivity
+
+Replayed the 12 lexical proposals and two additional corpus-only forms.
+Combined occurrence and quality checks gave 9/150 and 3/50 severe errors,
+9/150 and 6/50 after withholding proposals with prior rejections. Checked
+all policy deltas and reproduced CSVs offline. No ratings, LLM or DB.

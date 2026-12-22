@@ -1015,3 +1015,9 @@ Keep phrase evidence separate and anchor it to the target offset.
 Descojit matched one adjective on both hosts despite a previously
 rejected verbal occurrence. Report prior contextual rejections separately
 from unresolved cases and count severe regressions alongside fixes.
+
+## 2026-12-23 · Unicode clitic hyphens matter for participle checks
+
+The archived le‑a descojit uses U+2011 and spaCy reports ADJ. Test the
+auxiliary at the occurrence offset including Unicode hyphens. Excluding
+every possible participle also discards ghemuit and muls on the corpus route.
