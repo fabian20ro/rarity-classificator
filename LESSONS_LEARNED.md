@@ -983,3 +983,9 @@ inferring a global POS mapping from this collision.
 The dedicated pooler returned tenant/user not found while the provider
 reported the project inactive. This failure alone does not establish
 credential drift. Verify project availability before changing credentials.
+
+### 2026-12-22 — Validate each input before combining path-keyed digests
+
+A snapshot argument equal to inventory.csv let the later output digest
+overwrite its expected digest in the preview map. Verify the snapshot
+independently before constructing the map. Covered by the private replay.

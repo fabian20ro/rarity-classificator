@@ -1,0 +1,11 @@
+{
+  "policy": "nemotron-l2-l5-v1",
+  "approved_on": "2026-12-22",
+  "package_id": "7559c3a3382f1b9fbd1a01fe1c7636c5f06bffc55857760bff5128c3b2a127f1",
+  "candidate_sha256": "03989937db635c5e6095240b24b71f1d50c7e7a6963076d33c125ecf1614f702",
+  "epoch_sha256": "6f7c230fd3c22353e077d0013a55b022f3853a016a77b295d93494cf2fc300ff",
+  "transitions": {"4->2": 1690, "4->3": 607, "4->5": 1599},
+  "unchanged_l1_anchor_failures": "accepted for this manifest only",
+  "population_accuracy": "unknown",
+  "production_authorized": false
+}

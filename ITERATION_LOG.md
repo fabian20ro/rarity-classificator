@@ -2590,3 +2590,11 @@ Dedicated READ ONLY preflight passed all 25 checks at 14:56 UTC.
 All 77,698 rows matched November 7. Offline replay and inverse verified
 3,896 ID changes. Proposed one-batch L2–L5 policy. Anchor failures
 unchanged, approval pending, application blocked. No DB writes or LLM calls.
+
+## 2026-12-22 · Approved Nemotron executor and isolated rollback
+
+Pinned approval and reused the automatic transaction protocol. TDD exposed
+a snapshot path collision in preview. Added independent validation.
+OrioleDB 1.8 restored all 77,698 scores after 3,896 changes. Exercised
+ledger failure, missing receipt, revision drift, retries and blocked
+reapply. No project connection, production changes or model calls.
