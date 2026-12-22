@@ -2607,3 +2607,11 @@ grants invisible to table checks. Local TLS OrioleDB with a restricted role
 rejected drift including a late ledger mutation. Verified 3,896 changes and
 77,698 restored scores. 103 targeted tests, 73 subtests and 7 integration
 checks passed. Production operations disabled. No project connection or LLM.
+
+## 2026-12-22 · Extended Supabase preflight after #140
+
+At 16:03:27 UTC the dedicated read-only transaction passed the merged
+adapter checks, including column grants and delegation. ROLLBACK.
+Exact snapshot and prior receipt, no Nemotron receipt. Regenerated the
+package byte for byte and verified 3,896 changes and inverse offline.
+Seven executor tests passed. No DB writes, LLM calls or action enablement.

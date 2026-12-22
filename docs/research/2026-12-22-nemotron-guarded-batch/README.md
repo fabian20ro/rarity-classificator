@@ -93,8 +93,8 @@ the hosted pooler, actual grants, schema or external DDL activity.
   RLS, policy, trigger, prior receipt and extra-column drift. RLS drift
   also blocked rollback. A late prior-receipt mutation during ledger insert
   aborted both score and ledger writes.
-- Next step is a read-only comparison on the restored deployment with
-  the expanded checks, before requesting a separate operational decision.
+- [Extended read-only preflight](extended-preflight.json) passed after PR #140.
+  Production actions remain disabled pending separate authorization.
   Administrative changes must remain quiescent during execution. Table
   locks do not serialize every role or grant change.
 

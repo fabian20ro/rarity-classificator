@@ -1,0 +1,13 @@
+{
+  "observed_at": "2026-12-22T16:03:27.568480+00:00",
+  "manifest": "7559c3a3382f1b9fbd1a01fe1c7636c5f06bffc55857760bff5128c3b2a127f1",
+  "transaction": "REPEATABLE READ READ ONLY",
+  "end": "ROLLBACK",
+  "adapter_checks_passed": true,
+  "previous_receipt_matches": true,
+  "nemotron_receipt_present": false,
+  "snapshot_matches": true,
+  "rows": 77698,
+  "offline_roundtrip": true,
+  "authorized_actions": []
+}
