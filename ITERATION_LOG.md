@@ -2630,3 +2630,10 @@ Verified references and archived predictions before overrides. Separated
 OOF, experiment and fitted baselines. Corrected-evidence Qwen covers 162.
 Final policy avoided eight severe errors and added zero vs OOF. All four
 outputs reproduced byte for byte. No model calls, database access or new ratings.
+
+## 2026-12-22 · Offline competitor and fallback audit
+
+Compared nine signals across 16 frequency-bearing competitors and 34
+fallback forms lacking eligible senses. Rechecked metrics and replayed
+all outputs byte for byte. Exploratory 16→12 severe errors on 200, with
+only ten affected controls. Keep production unchanged. No DB or model calls.
