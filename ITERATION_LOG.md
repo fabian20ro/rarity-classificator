@@ -2674,3 +2674,11 @@ Checked all 70,781 archived FineWeb windows against checkpoint witnesses.
 Five additional documents, no shared candidate on two fresh hosts. Holding
 other decisions fixed gave 9/150 and 6/50 severe errors. Replayed all CSVs
 byte for byte. No new ratings, downloads, LLM or database operations.
+
+## 2026-12-23 · FineWeb five-form reextraction
+
+Seed binding tested red then green. Two sequential 100k samples charged
+870492442 bytes including reserves. Four pairs replicated morphologically
+on new hosts. Descojit had no new document. Simulated 9/150 and 3/50.
+69 focused tests and 27 subtests passed. Offline replay byte-identical.
+No new ratings, LLM or database operations.

@@ -1027,3 +1027,9 @@ every possible participle also discards ghemuit and muls on the corpus route.
 Five additional FineWeb documents survived only under other anchors.
 Two extra descojit windows were duplicates by document. Count distinct
 document hashes and hosts before interpreting lexical replication.
+
+## 2026-12-23 · Disjoint row groups can share hosts
+
+For muls the second FineWeb sample had ten compatible hosts after
+participle and supine filtering. Removing hosts from the original sample
+left eight. Track document, host and row-group overlap separately.

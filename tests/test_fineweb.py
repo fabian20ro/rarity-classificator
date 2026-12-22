@@ -91,6 +91,12 @@ class FineWebTests(unittest.TestCase):
         }
         return result, rows, http
 
+    def test_alternate_sample_cannot_resume_another_seed(self):
+        result, _, _ = self.run_export(seed=20261223)
+        self.assertEqual(result["protocol"]["seed"], 20261223)
+        with self.assertRaisesRegex(ValueError, "configuration changed"):
+            self.run_export()
+
     def test_extended_witness_limit_is_explicit_and_bound_to_campaign(self):
         docs = self.documents + [dict(self.documents[0], text="A treia casă.")]
         result, rows, _ = self.run_export(docs, witness_limit=3)

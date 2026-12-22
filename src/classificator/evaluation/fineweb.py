@@ -328,6 +328,7 @@ def _export(
     max_documents=100000,
     max_group_bytes=128 << 20,
     witness_limit=2,
+    seed=20261026,
 ):
     import pyarrow.parquet as pq
 
@@ -336,6 +337,8 @@ def _export(
         or not 1 <= max_documents <= 100000
     ):
         raise ValueError("Invalid experiment limits")
+    if type(seed) is not int:
+        raise ValueError("Invalid sample seed")
     if type(witness_limit) is not int or not 1 <= witness_limit <= 200:
         raise ValueError("Invalid witness limit")
     shards = json.loads(shards_json.read_text())
@@ -357,6 +360,7 @@ def _export(
         raise ValueError("Invalid decompression limit")
     output_dir.mkdir(exist_ok=True)
     binding = dict(
+        seed=seed,
         vocabulary=_sha256(vocabulary_csv),
         shards=_sha256(shards_json),
         max_bytes=max_bytes,
@@ -423,7 +427,7 @@ def _export(
             source = _RemoteFile(session, shard, budget)
             readers.append(pq.ParquetFile(source, pre_buffer=False))
         plans = []
-        randomizer = random.Random(20261026)
+        randomizer = random.Random(seed)
         for index, (shard, parquet) in enumerate(zip(shards, readers)):
             order = list(range(parquet.num_row_groups))
             randomizer.shuffle(order)
@@ -454,7 +458,7 @@ def _export(
             plan.extend(
                 local[round_index] for local in plans if round_index < len(local)
             )
-        _save(output_dir / "sample-plan.json", dict(seed=20261026, groups=plan))
+        _save(output_dir / "sample-plan.json", dict(seed=seed, groups=plan))
         for index, item in enumerate(plan):
             if index < state["next_group"]:
                 continue
@@ -528,7 +532,7 @@ def _export(
             max_transfer_bytes=max_bytes,
             max_group_uncompressed_bytes=max_group_bytes,
             min_free_disk_bytes=5 << 30,
-            seed=20261026,
+            seed=seed,
             language_min_score=0.8,
             excluded_hosts=list(EXCLUDED_HOSTS),
             deduplication="normalized exact text within each temporal slice",
