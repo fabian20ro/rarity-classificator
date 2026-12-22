@@ -1003,3 +1003,9 @@ Both FineWeb excerpts for clorhidrat yielded clorhidra without a LOC
 verb. Check the observed lemma against LOC and retain occurrence-level
 ambiguity even when two hosts agree. A shared candidate ID alone cannot
 establish which sense was used.
+
+## 2026-12-23 · A dictionary phrase can survive an empty standalone sense
+
+Acetic has no standalone definition in the selected tree. Both archived
+documents attest acid acetic after allowing acidul as the inflected head.
+Keep phrase evidence separate and anchor it to the target offset.

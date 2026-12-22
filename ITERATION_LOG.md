@@ -2645,3 +2645,10 @@ Replayed selection and tagged 3,679 archived occurrences locally. Verified
 flags and 168 possible participles. Checked all 761 conservative fallback
 cache keys. Only four pages present. Replayed CSV and hashes byte for byte.
 No new evaluations, LLM requests, database access or score changes.
+
+## 2026-12-23 · Public dictionary recovery and two-document replay
+
+Parsed the pinned dexonline archive as data. 740/761 have standalone
+definitions, 729 share candidates across both documents, three more
+match phrases only. Checked 1,726 paths and all form summaries. Full
+replay matched CSVs byte for byte. No ratings, LLM or database operations.
