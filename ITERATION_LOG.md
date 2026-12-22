@@ -2576,3 +2576,10 @@ selection and exclusive lock. Froze 74,517 requests at 92a0698. Ran ten
 serial native calls in 11.602 s, restored empty model state and reproduced
 scores.csv offline. No DB access. 1,749 tests and 479 subtests passed,
 78 skipped. Full run remains pending.
+
+## 2026-12-22 — Guarded Nemotron batch
+
+Held 55 forms across 58 IDs. Replayed 3,896 proposed changes and their
+inverse against 77,698 archived rows. Legacy anchor thresholds fail.
+Live read-only preflight blocked by inactive project. No application or
+model calls. Decision recorded in the guarded batch research folder.

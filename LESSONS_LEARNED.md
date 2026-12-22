@@ -977,3 +977,9 @@ Compare request hashes and the actual archived payload before reuse.
 For mânca, T 1 coexists with VT 11 after removing the stress mark.
 Use the corroborated transitive paradigm for ID 118802 only. Avoid
 inferring a global POS mapping from this collision.
+
+### 2026-12-22 — Check project status before diagnosing executor login
+
+The dedicated pooler returned tenant/user not found while the provider
+reported the project inactive. This failure alone does not establish
+credential drift. Verify project availability before changing credentials.
