@@ -60,12 +60,45 @@ columns. The executor rejects the production epoch and non-fixture DSNs.
 - Missing receipt, stale revision and reapplication after rollback rejected.
   Duplicate requests returned historical receipts. Forced ledger failure
   left both the inventory and receipt table unchanged.
-- Production remains disabled. Review the executor, then prepare a dedicated
-  adapter enforcing deployment checks, epoch, previous ledger and full
-  fingerprints under lock. Repeat read-only preflight and require separate
-  permission before any production action.
 
-Run with Docker and the pinned image in tests/postgres_harness.py already
+## Production adapter rehearsal
+
+[run_production](../../../src/classificator/nemotron_production.py) defaults to
+offline preview. It verifies the local service and CA digests and permissions,
+installation capture, previous receipt, epoch, snapshot and accepted package.
+No public DSN override. Apply and rollback each require separate authorization
+bound to this package plus explicit package confirmation. Both are disabled.
+Policy acceptance and merge grant neither operation.
+
+Under the shared inventory and ledger locks, the adapter checks verified TLS,
+session identity, role capabilities, memberships, effective grants, column
+ACLs, grant options, RLS, triggers, owners, engine, revision contract and
+the prior ledger. The adapter repeats these checks before commit. The full
+read includes fingerprints of all non-score, non-revision columns. The
+executor compares the projected and actual state after the last ledger write.
+Historical retries return the receipt without claiming fresh score verification.
+
+The additional integration test used a loopback TLS certificate and the
+restricted executor login on PostgreSQL 17.9 / OrioleDB 1.8. The test
+substitutes local authorization, service, epoch, schema observations,
+fingerprints and a synthetic prior receipt. All 77,698 archived identities,
+scores and revisions and the entire frozen batch are real local inputs.
+The fixture has one extra data column and RLS enabled. It cannot certify
+the hosted pooler, actual grants, schema or external DDL activity.
+
+- Verified 1,690 changes to 2, 607 to 3 and 1,599 to 5. All started at 4.
+  Retry found the committed receipt. Rollback restored all scores and
+  preserved all 73,802 unaffected revisions.
+- Refused TLS downgrade, role, epoch, table/column grants, grant option,
+  RLS, policy, trigger, prior receipt and extra-column drift. RLS drift
+  also blocked rollback. A late prior-receipt mutation during ledger insert
+  aborted both score and ledger writes.
+- Next step is a read-only comparison on the restored deployment with
+  the expanded checks, before requesting a separate operational decision.
+  Administrative changes must remain quiescent during execution. Table
+  locks do not serialize every role or grant change.
+
+Run with OpenSSL, the private archive and Docker with the pinned image in tests/postgres_harness.py already
 available. Use a fresh private directory for artifacts.
 
 ```sh
