@@ -172,13 +172,6 @@ def _execute(
     changes,
     protected,
 ):
-    package_id = approval["package_id"]
-    approval_sha = _sha256(approval_path)
-    original = _indexed(
-        Path(contract["inputs"]["snapshot"]["path"]),
-        {"word", "type", "rarity_level", "version"},
-    )
-    guards = _indexed(package / "human-guards.csv", {"word", "type", "expected_level"})
     forward = [
         dict(
             live_word_id=r["word_id"],
@@ -192,6 +185,42 @@ def _execute(
         for route in ROUTES
         for r in changes[route]
     ]
+    return _execute_prepared(
+        approval_path,
+        approval,
+        out,
+        action,
+        store,
+        expected_epoch,
+        contract,
+        forward,
+        protected,
+        package / "human-guards.csv",
+    )
+
+
+def _execute_prepared(
+    approval_path,
+    approval,
+    out,
+    action,
+    store,
+    expected_epoch,
+    contract,
+    forward,
+    protected,
+    guard_path,
+    *,
+    check_state=None,
+    check_quality=None,
+):
+    package_id = approval["package_id"]
+    approval_sha = _sha256(approval_path)
+    original = _indexed(
+        Path(contract["inputs"]["snapshot"]["path"]),
+        {"word", "type", "rarity_level", "version"},
+    )
+    guards = _indexed(guard_path, {"word", "type", "expected_level"})
     ids = [r["live_word_id"] for r in forward]
     epoch = dict(kind="sequence-v1", epoch=expected_epoch)
     _json(
@@ -219,6 +248,8 @@ def _execute(
                 for i, r in before.items()
             ):
                 raise ValueError("Inventory identity or membership drift")
+            if check_state:
+                check_state(before, original, action, receipt)
             for wid, guard in guards.items():
                 if before[wid]["rarity_level"] != guard["expected_level"]:
                     raise ValueError("Protected human score changed")
@@ -272,6 +303,8 @@ def _execute(
             quality = json.loads(json.dumps(quality))
             _json(out / "live-quality.json", quality)
             _unchanged(protected)
+            if check_quality:
+                check_quality(quality)
             affected = tx.update(updates)
             if sorted(affected) != sorted(ids):
                 raise ValueError("Wrong affected-row identity/count")

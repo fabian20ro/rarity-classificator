@@ -2576,3 +2576,25 @@ selection and exclusive lock. Froze 74,517 requests at 92a0698. Ran ten
 serial native calls in 11.602 s, restored empty model state and reproduced
 scores.csv offline. No DB access. 1,749 tests and 479 subtests passed,
 78 skipped. Full run remains pending.
+
+## 2026-12-22 — Guarded Nemotron batch
+
+Held 55 forms across 58 IDs. Replayed 3,896 proposed changes and their
+inverse against 77,698 archived rows. Legacy anchor thresholds fail.
+Live read-only preflight blocked by inactive project. No application or
+model calls. Decision recorded in the guarded batch research folder.
+
+## 2026-12-22 · Nemotron acceptance proposal after reactivation
+
+Dedicated READ ONLY preflight passed all 25 checks at 14:56 UTC.
+All 77,698 rows matched November 7. Offline replay and inverse verified
+3,896 ID changes. Proposed one-batch L2–L5 policy. Anchor failures
+unchanged, approval pending, application blocked. No DB writes or LLM calls.
+
+## 2026-12-22 · Approved Nemotron executor and isolated rollback
+
+Pinned approval and reused the automatic transaction protocol. TDD exposed
+a snapshot path collision in preview. Added independent validation.
+OrioleDB 1.8 restored all 77,698 scores after 3,896 changes. Exercised
+ledger failure, missing receipt, revision drift, retries and blocked
+reapply. No project connection, production changes or model calls.

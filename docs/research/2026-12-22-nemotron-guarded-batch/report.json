@@ -1,0 +1,87 @@
+{
+  "policy": "hold55-v1",
+  "mode": "audit",
+  "upload_authorized": false,
+  "ready_to_apply": false,
+  "live_match_required": true,
+  "approval": "pending",
+  "executor_compatible": false,
+  "previous": {
+    "distribution": {
+      "1": 978,
+      "2": 6291,
+      "3": 4389,
+      "4": 66009,
+      "5": 31
+    },
+    "total_rows": 77698,
+    "level_column": "rarity_level",
+    "l1_jaccard": 1.0,
+    "l1_intersection": 978,
+    "l1_candidate_size": 978,
+    "l1_word_count": 876,
+    "l1_reference_size": 978,
+    "anchor_precision": 0.0821917808219178,
+    "anchor_recall": 0.5625,
+    "passed": false,
+    "failures": [
+      "anchor_l1_precision 0.0822 < min 0.8000",
+      "anchor_l1_recall 0.5625 < min 0.8000"
+    ]
+  },
+  "quality": {
+    "distribution": {
+      "1": 978,
+      "2": 7981,
+      "3": 4996,
+      "4": 62113,
+      "5": 1630
+    },
+    "total_rows": 77698,
+    "level_column": "final_level",
+    "l1_jaccard": 1.0,
+    "l1_intersection": 978,
+    "l1_candidate_size": 978,
+    "l1_word_count": 876,
+    "l1_reference_size": 978,
+    "anchor_precision": 0.0821917808219178,
+    "anchor_recall": 0.5625,
+    "passed": false,
+    "failures": [
+      "anchor_l1_precision 0.0822 < min 0.8000",
+      "anchor_l1_recall 0.5625 < min 0.8000"
+    ]
+  },
+  "totals": {
+    "inventory": {
+      "ids": 77698,
+      "forms": 75147
+    },
+    "apply": {
+      "ids": 3896,
+      "forms": 3720
+    },
+    "rollback": {
+      "ids": 3896,
+      "forms": 3720
+    },
+    "held": {
+      "ids": 58,
+      "forms": 55
+    },
+    "human_guards": {
+      "ids": 233,
+      "forms": 200
+    }
+  },
+  "delta_ids": {
+    "2": 1690,
+    "5": 1599,
+    "3": 607
+  },
+  "delta_forms": {
+    "2": 1594,
+    "3": 577,
+    "5": 1549
+  }
+}
