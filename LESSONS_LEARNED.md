@@ -1021,3 +1021,9 @@ from unresolved cases and count severe regressions alongside fixes.
 The archived le‑a descojit uses U+2011 and spaCy reports ADJ. Test the
 auxiliary at the occurrence offset including Unicode hyphens. Excluding
 every possible participle also discards ghemuit and muls on the corpus route.
+
+## 2026-12-23 · Search retained windows beyond the anchor word
+
+Five additional FineWeb documents survived only under other anchors.
+Two extra descojit windows were duplicates by document. Count distinct
+document hashes and hosts before interpreting lexical replication.

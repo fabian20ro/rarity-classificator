@@ -2667,3 +2667,10 @@ Replayed the 12 lexical proposals and two additional corpus-only forms.
 Combined occurrence and quality checks gave 9/150 and 3/50 severe errors,
 9/150 and 6/50 after withholding proposals with prior rejections. Checked
 all policy deltas and reproduced CSVs offline. No ratings, LLM or DB.
+
+## 2026-12-23 · Additional context search
+
+Checked all 70,781 archived FineWeb windows against checkpoint witnesses.
+Five additional documents, no shared candidate on two fresh hosts. Holding
+other decisions fixed gave 9/150 and 6/50 severe errors. Replayed all CSVs
+byte for byte. No new ratings, downloads, LLM or database operations.
