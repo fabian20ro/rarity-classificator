@@ -2623,3 +2623,10 @@ and the automatic receipt. Independent read at 16:36:35 UTC verified all
 77,698 rows, receipt and revisions. Private evidence retained under
 build/d1/nemotron-batch-2026-12-22/production-2026-12-22/post-0vepmy9j.
 No persistent authorization, rollback or model calls.
+
+## 2026-12-22 · Offline final comparison on 150/50
+
+Verified references and archived predictions before overrides. Separated
+OOF, experiment and fitted baselines. Corrected-evidence Qwen covers 162.
+Final policy avoided eight severe errors and added zero vs OOF. All four
+outputs reproduced byte for byte. No model calls, database access or new ratings.
