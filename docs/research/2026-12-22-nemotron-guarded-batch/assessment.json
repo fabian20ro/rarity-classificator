@@ -1,0 +1,13 @@
+{
+  "policy": "nemotron-l2-l5-audit-v1",
+  "package": "7559c3a3382f1b9fbd1a01fe1c7636c5f06bffc55857760bff5128c3b2a127f1",
+  "scope_matches": true,
+  "preflight_matches": true,
+  "failed_checks": [],
+  "legacy_passed": false,
+  "approval": "pending",
+  "upload_authorized": false,
+  "executor_compatible": false,
+  "population_accuracy": "unknown",
+  "observed_at": "2026-12-22T14:56:01.129222+00:00"
+}

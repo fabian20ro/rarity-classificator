@@ -2583,3 +2583,10 @@ Held 55 forms across 58 IDs. Replayed 3,896 proposed changes and their
 inverse against 77,698 archived rows. Legacy anchor thresholds fail.
 Live read-only preflight blocked by inactive project. No application or
 model calls. Decision recorded in the guarded batch research folder.
+
+## 2026-12-22 · Nemotron acceptance proposal after reactivation
+
+Dedicated READ ONLY preflight passed all 25 checks at 14:56 UTC.
+All 77,698 rows matched November 7. Offline replay and inverse verified
+3,896 ID changes. Proposed one-batch L2–L5 policy. Anchor failures
+unchanged, approval pending, application blocked. No DB writes or LLM calls.

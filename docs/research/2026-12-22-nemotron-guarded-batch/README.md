@@ -31,15 +31,15 @@ or worsen measured 150/50 results. The effect on population error is unknown.
   candidate, and replays wordfreq and fallback only. It cannot authorize
   this candidate. This audit format is deliberately outside that executor.
   Do not reuse the previous approval or pass these CSVs to an uploader.
-- Live preflight attempted December 22. The dedicated connection failed
-  before authentication. Supabase reported the project inactive and the
-  read-only query was unavailable. No live state or privileges verified.
-  No restoration, database writes or model calls.
-- Before any future decision, require a successful dedicated read-only
-  preflight checking the revision epoch, role privileges, RLS, triggers,
-  ledger, full snapshot and guard rows. Reject drift and regenerate from
-  verified inputs. A separate policy, executor support with transactional
-  checks, isolated rehearsal and explicit acceptance are still required.
+- [Live read-only preflight](assessment.json) passed after reactivation
+  on December 22 at 14:56:01 UTC. All 25 checks passed. The dedicated
+  TLS session ended with ROLLBACK. The 77,698 rows matched November 7
+  byte for byte, including revisions. The simulated inverse restored every
+  live score. No database changes or model calls.
+- [Proposed L2–L5 policy](POLICY.md) requires separate owner acceptance
+  of the unchanged L1 anchor failures for this exact batch. Application
+  remains blocked. Require executor review, isolated rehearsal and a
+  fresh transactional check before any future write.
 
 ## Private replay
 
