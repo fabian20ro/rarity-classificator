@@ -2718,3 +2718,10 @@ Verified 77,698 IDs and 75,147 forms offline. Replayed controls and
 aggregate CSVs identically. 9/150 and 7/50 severe errors without human
 overrides. Identified 618 and 19 research candidates. No new judgments,
 LLM or DB access. Suspended syntax work.
+
+## 2026-12-23 · Frequency threshold sensitivity
+
+Replayed the global snapshot and nine 4→3 variants on both baselines.
+FineWeb ≥1 ppm removed three severe errors on 50, none on 150.
+1,605 exposed after holds. CSV replay identical, lint clean.
+No new ratings, model calls or database operations.

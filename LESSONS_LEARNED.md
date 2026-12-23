@@ -1064,3 +1064,9 @@ plural readings of pecete and the feminine plural reading of vierme.
 The proposed export differs from the verified snapshot for 55 held
 forms (58 IDs). Reconcile holds by production ID before collapsing to
 exact spelling. Keep protected scores out of accuracy estimates.
+
+## 2026-12-23 · Check whether a regression was observable
+
+Only a true 5 can become a new severe error under 4→3. None of the
+15 distinct controls selected across nine frequency variants was a
+true 5. Report this blind spot alongside zero observed regressions.
