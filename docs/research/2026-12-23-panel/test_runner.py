@@ -251,3 +251,17 @@ def test_separate_gpt_muse_from_nemotron(tmp_path):
         assert list(csv.DictReader(f)) == [
             dict(item="a", gpt_muse_gap="0", gpt_muse_agreed="2", nemotron="5")
         ]
+
+
+def test_panel_requests_luna_low_explicitly(monkeypatch):
+    from panel_adapters import gpt_vote
+    from panel_cli import config
+
+    def capture(args, **kwargs):
+        assert args[args.index("--model") + 1] == "gpt-6-luna"
+        assert 'model_reasoning_effort="low"' in args
+        raise TimeoutError
+
+    monkeypatch.setattr("panel_adapters.subprocess.run", capture)
+    with pytest.raises(TimeoutError):
+        gpt_vote(config["gpt"], "blind")
