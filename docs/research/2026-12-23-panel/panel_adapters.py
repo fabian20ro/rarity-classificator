@@ -21,7 +21,7 @@ def loaded_instance(session, spec):
     loaded = [
         (m, i)
         for m in catalog(session)
-        if m["type"] == "llm"
+        if m["type"] in ("llm", "decision")
         for i in m["loaded_instances"]
     ]
     if len(loaded) != 1:
@@ -29,7 +29,8 @@ def loaded_instance(session, spec):
     model, instance = loaded[0]
     if (
         any(
-            model[k] != spec[k] for k in ("key", "architecture", "format", "size_bytes")
+            model[k] != spec[k]
+            for k in ("key", "architecture", "format", "size_bytes", "type")
         )
         or model["quantization"]["name"] != spec["quantization"]
         or instance["id"] != spec["key"]
@@ -42,6 +43,8 @@ def loaded_instance(session, spec):
 
 def local_vote(session, spec, text):
     instance = loaded_instance(session, spec)
+    if spec["type"] == "decision":
+        return decision_vote(session, instance["id"], text)
     reply = session.post(
         URL + "/v1/chat/completions",
         json=dict(
@@ -127,3 +130,54 @@ def gpt_vote(spec, text):
                 returncode=result.returncode, stdout=result.stdout, stderr=result.stderr
             )
         )
+
+
+def decision_vote(session, model, text):
+    criteria = [
+        "Vocabular cotidian de bază",
+        "Comun",
+        "Familiaritate moderată",
+        "Rar, specializat, regional sau literar",
+        "Foarte obscur sau puternic arhaic",
+    ]
+    question = dict(
+        type="score",
+        instructions="Aplică scala de familiaritate din prompt, în ordinea criteriilor.",
+        criteria=criteria,
+    )
+    reply = session.post(
+        URL + "/v1/systemone",
+        json=dict(
+            model=model, state=dict(prompt=text), questions=dict(ro_score=question)
+        ),
+        timeout=(10, 240),
+        allow_redirects=False,
+    )
+    if reply.status_code in (429, 500, 502, 503):
+        raise Retryable()
+    reply.raise_for_status()
+    try:
+        data = reply.json()
+        if data["model"] != model:
+            raise RuntimeError("Response identity changed")
+        answer = data["answers"]["ro_score"]
+        if answer["type"] != "score" or answer["legend"] != dict(
+            zip("01234", criteria)
+        ):
+            raise RuntimeError("Decision scale changed")
+        probs = answer["probabilities"]
+        if (
+            set(probs) != set("01234")
+            or not all(type(x) in (float, int) and 0 <= x <= 1 for x in probs.values())
+            or abs(sum(probs.values()) - 1) > 1e-6
+        ):
+            raise Retryable()
+        return str(
+            next(
+                i + 1
+                for i in range(5)
+                if sum(probs[str(j)] for j in range(i + 1)) >= 0.5
+            )
+        )
+    except (ValueError, TypeError, KeyError) as exc:
+        raise Retryable() from exc

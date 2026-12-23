@@ -8,17 +8,27 @@ Lotul final nu este deschis de executor.
 
 - GPT-6.1 Sol low figurează în catalogul local Codex 0.179.0.
   Autentificare ChatGPT prezentă. Nicio atestare a versiunii din server.
-- Qwen3.8 27B Splash 4bit lipsește. Parametrii de identificare provin
-  din campania arhivată din octombrie. Nu pornim nici GPT cât timp
-  lipsește o configurație locală din catalog.
-- Meta Muse Glimmer 1.5 30B MLX 4bit este instalat, neîncărcat.
-  Familia declarată muse_glimmer diferă de qwen3_5. Efort low propus
-  în locul valorii implicite xhigh. Fără verificare prin inferență
-  a suportului românei, a formatului sau a parametrilor acceptați.
-- Urmează restabilirea Qwen sau revizuirea explicită a panelului.
-  Înainte de colectare, probă tehnică pe exemple fictive în română,
-  verificarea versiunilor și a memoriei. Fără schimbări după primele
-  rezultate. Nicio descărcare, încărcare sau inferență în acest PR.
+- NVIDIA Nemotron 3.5 Decision 8B GGUF Q8_0 și Meta Muse Glimmer
+  1.5 30B MLX 4bit instalate, neîncărcate. Muse configurat low.
+- Înainte de colectare, probă tehnică în română pe exemple fictive.
+  Verificăm memoria, versiunile, formatul și acceptarea parametrilor.
+  Nicio descărcare, încărcare sau inferență în acest PR.
+
+## Amendament v1.1 înainte de rezultate
+
+Nemotron Decision înlocuiește Qwen în ambele loturi. Păstrăm fișierele
+v1, eșantionul, promptul și ordinea de selecție. Adaptorul transmite
+același mesaj în state.prompt la /v1/systemone. Întrebarea ro_score
+reia cele cinci criterii în ordine. Votul este primul nivel 1–5 la
+care probabilitatea cumulată atinge 0,5. GPT și Muse dau cifra direct.
+
+Nemotron a contribuit la clasificarea curentă. Raportăm întâi distanța
+GPT–Muse și acoperirea acordului exact pe fiecare strat. Comparăm
+scorul curent cu acest acord doar pe intersecție. Dezacordurile rămân
+vizibile, fără arbitraj automat. Mediana celor trei rămâne utilă pentru
+selecția fișelor, dar nu constituie validare independentă a lui Nemotron.
+Adaptorul pentru selecția v1 folosește doar pozițiile celor trei voturi.
+Exporturile indică modelele reale.
 
 ## Verificare
 
@@ -47,7 +57,7 @@ Comanda explicită de pornire și reluare este
 Rezultate private în panel-dev, lângă frozen. Nu porniți două
 sesiuni. Lock comun utilizatorului și lock pe rezultate. GPT rulează
 primul în sesiuni Codex efemere, fără context de proiect. Evenimentele
-de instrumente sau avertismentele opresc rularea. Urmează Qwen și
+de instrumente sau avertismentele opresc rularea. Urmează Nemotron și
 Muse, câte un model local încărcat explicit la un moment dat, cu
 ID egal cu cheia din catalog, context 4096 și parallel 1. La schimbare
 executorul se oprește dacă instanța așteptată lipsește. Reluați după
@@ -62,7 +72,7 @@ La timeout verificați că serverul a terminat înainte de reluare.
 Maximum trei încercări per pereche, inclusiv după restart.
 La epuizare se oprește fără completări. Voturile valide salvate sunt
 reutilizate. Modificări ale configurației, mesajelor sau înregistrărilor
-blochează reluarea. votes.csv și cards.json apar numai după 3.000
+blochează reluarea. votes.csv, agreement.csv și cards.json apar numai după 3.000
 de voturi valide. Nicio estimare în fișele de review.
 
 Dacă există cazuri eligibile, rulați

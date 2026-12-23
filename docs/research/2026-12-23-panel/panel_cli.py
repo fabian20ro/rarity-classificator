@@ -15,13 +15,13 @@ config = json.loads((ROOT / "config.json").read_text())
 
 def check_local(models, require=False):
     status = {}
-    for role in ("qwen", "muse"):
+    for role in ("nemotron", "muse"):
         spec = config[role]
         matches = [m for m in models if m["key"] == spec["key"]]
         status[role] = "missing"
         if len(matches) == 1:
             m = matches[0]
-            ok = (
+            ok = m["type"] == spec["type"] and (
                 all(m[k] == spec[k] for k in ("architecture", "format", "size_bytes"))
                 and m["quantization"]["name"] == spec["quantization"]
             )

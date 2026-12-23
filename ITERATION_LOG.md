@@ -2754,3 +2754,8 @@ checked. Muse installed, Qwen missing. Synthetic interruption and replay
 passed after fixing completed campaign reopens. Chromium 360×640 passed.
 12 focused tests, 1,788 suite tests, 479 subtests passed, 85 skipped.
 No model inference, loading, database access or deployment.
+
+### 2026-12-23 · Panel v1.1
+Replaced missing Qwen before collection. Verified local catalog and login.
+TDD for native Nemotron score and separate GPT–Muse agreement. 14 focused
+tests passed. Replayed 3,000 synthetic votes across interruption. No DB or inference.

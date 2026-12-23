@@ -14,7 +14,9 @@ from classificator.lock_manager import acquire_output_lock
 ROOT = Path(__file__).resolve().parent
 PROTOCOL = ROOT.parent / "2026-12-23-independent-1500"
 sys.path.insert(0, str(PROTOCOL))
-from review import MODELS, shortlist
+from review import MODELS as V1_SLOTS, shortlist
+
+MODELS = ("gpt", "nemotron", "muse")
 
 POS = {
     "N": "substantiv",
@@ -132,6 +134,16 @@ def run(cards, out, config, vote, *, lock=None, guard=None):
             writer.writerows(results.values())
         tmp.replace(out / "votes.csv")
 
+        report = out / "agreement.tmp"
+        with report.open("w", newline="") as stream:
+            writer = csv.writer(stream, lineterminator="\n")
+            writer.writerow(["item", "gpt_muse_gap", "gpt_muse_agreed", "nemotron"])
+            for item, row in results.items():
+                gap = abs(int(row["gpt"]) - int(row["muse"]))
+                writer.writerow(
+                    [item, gap, row["gpt"] if gap == 0 else "", row["nemotron"]]
+                )
+        report.replace(out / "agreement.csv")
         return results
 
 
@@ -180,6 +192,12 @@ def execute(pack, out, config, vote, guard=None):
             k: {m: int(row[m]) for m in MODELS} | {"current": current[k]}
             for k, row in votes.items()
         }
-        selected = shortlist(cards, panel)
+        # V1 ranks unordered votes. Adapt positional slots only at that boundary.
+        ranked_input = {
+            k: dict(zip(V1_SLOTS, (row[m] for m in MODELS), strict=True))
+            | {"current": row["current"]}
+            for k, row in panel.items()
+        }
+        selected = shortlist(cards, ranked_input)
         _write_json(out / "cards.json", selected)
         return len(selected)

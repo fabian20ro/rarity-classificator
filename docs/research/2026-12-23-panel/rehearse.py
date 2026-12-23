@@ -15,7 +15,7 @@ def main(pack):
         calls.append(role)
         if len(calls) == 1002:
             raise KeyboardInterrupt
-        return {"gpt": "1", "qwen": "5", "muse": "3"}[role]
+        return {"gpt": "1", "nemotron": "5", "muse": "3"}[role]
 
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
@@ -29,7 +29,7 @@ def main(pack):
         assert not (folder / "votes.csv").exists()
         for _ in range(2):
             assert execute(pack, folder, {"synthetic": True}, fake) == 100
-        assert calls == ["gpt"] * 1000 + ["qwen"] * 1001 + ["muse"] * 1000
+        assert calls == ["gpt"] * 1000 + ["nemotron"] * 1001 + ["muse"] * 1000
         cards = json.loads((folder / "cards.json").read_text())
         assert len(cards) == 100 and all(
             set(c) == {"item", "word", "valid_pos"} for c in cards
