@@ -1058,3 +1058,9 @@ In a căror satisfacere the relative tracks its antecedent. In cea a cărui
 întemeietor a pronoun was linked as det. Check the actual relation
 before comparing features. Exact inflections also refuted both spaCy
 plural readings of pecete and the feminine plural reading of vierme.
+
+## 2026-12-23 · Check applied scores against held forms
+
+The proposed export differs from the verified snapshot for 55 held
+forms (58 IDs). Reconcile holds by production ID before collapsing to
+exact spelling. Keep protected scores out of accuracy estimates.

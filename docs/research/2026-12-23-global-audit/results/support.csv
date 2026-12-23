@@ -1,0 +1,6 @@
+group,n,both,fw_only,co_only,neither,both_1pm,no_minimal
+auto,74947,22343,72,24717,27815,9014,65401
+fallback4,60412,9819,68,23561,26964,618,54586
+fallback5,1549,23,0,683,843,0,0
+minimal_lower2,1428,128,0,852,448,12,0
+baseline_gap2,1594,1129,1,457,7,87,0

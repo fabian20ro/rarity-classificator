@@ -2711,3 +2711,10 @@ with parser errors, two rule scope issues and seven unresolved. Compared
 both tokens and retained lexical IDs. 38 focused tests passed. Replays
 of pairs, inflections, comparison and inventory participles identical.
 No new evaluations, LLM or database operations.
+
+## 2026-12-23 · Global post-apply audit
+
+Verified 77,698 IDs and 75,147 forms offline. Replayed controls and
+aggregate CSVs identically. 9/150 and 7/50 severe errors without human
+overrides. Identified 618 and 19 research candidates. No new judgments,
+LLM or DB access. Suspended syntax work.
