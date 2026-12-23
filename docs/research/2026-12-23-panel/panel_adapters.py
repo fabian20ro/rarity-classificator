@@ -101,7 +101,7 @@ def gpt_vote(spec, text):
             spec["key"],
         ]
         for setting in (
-            'model_reasoning_effort="low"',
+            f'model_reasoning_effort="{spec["effort"]}"',
             "project_doc_max_bytes=0",
             'web_search="disabled"',
             "features.shell_tool=false",

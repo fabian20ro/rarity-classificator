@@ -1094,3 +1094,7 @@ Keep review answers outside the vote receipt set.
 When a judge contributed to the current scores, preserve agreement and
 coverage for the remaining judges separately. Blind prompts alone cannot
 remove shared-model dependence.
+
+### 2026-12-23 · Codex effort
+Catalog validation can pass while the CLI still uses a hardcoded effort.
+Pass the checked effort to exec and assert the emitted argument.
