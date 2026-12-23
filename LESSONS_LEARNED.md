@@ -1033,3 +1033,9 @@ document hashes and hosts before interpreting lexical replication.
 For muls the second FineWeb sample had ten compatible hosts after
 participle and supine filtering. Removing hosts from the original sample
 left eight. Track document, host and row-group overlap separately.
+
+## 2026-12-23 · Separate coordination from list risk
+
+Both new învinețire contexts involve coordination with sau or ori.
+A blanket coordination exclusion removes both. Measure it separately
+from comma lists. Two hosts for ghemuit can also support different POS.

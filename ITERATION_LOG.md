@@ -2682,3 +2682,10 @@ Seed binding tested red then green. Two sequential 100k samples charged
 on new hosts. Descojit had no new document. Simulated 9/150 and 3/50.
 69 focused tests and 27 subtests passed. Offline replay byte-identical.
 No new ratings, LLM or database operations.
+
+## 2026-12-23 · Offline syntax replay
+
+Parsed 315 saved occurrences. New-host shared candidates fell from four
+forms to one under positive syntax. Severe errors moved from 9/3 to 9/5.
+38 focused tests passed, replay identical. No downloads, new judgments,
+LLM or database operations.
