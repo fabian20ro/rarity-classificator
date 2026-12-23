@@ -1,0 +1,5 @@
+{
+  "gpt": {"key":"gpt-6.1-sol","effort":"low","cli":"0.179.0"},
+  "qwen": {"key":"qwen3.8-27b-splash","architecture":"qwen3_5","format":"splash","quantization":"4bit","size_bytes":17382672684,"context":4096,"effort":"none"},
+  "muse": {"key":"meta/muse-glimmer-1.5","architecture":"muse_glimmer","format":"mlx","quantization":"4bit","size_bytes":17405063072,"context":4096,"effort":"low"}
+}

@@ -1083,3 +1083,9 @@ Legacy campaigns cover every spelling. Excluding all recent screens
 and predictions left only 24,967 current level-4 forms. Separate the
 screen-only stratum and disclose absent classes before interpreting
 a holdout. New blinded votes cannot undo historical selection bias.
+
+## 2026-12-23 · Reopen completed campaigns after publishing review cards
+
+A synthetic 3,000-vote run exposed cards.json being read as a vote.
+Check restart after the downstream projection exists as well as mid-run.
+Keep review answers outside the vote receipt set.

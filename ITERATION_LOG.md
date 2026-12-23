@@ -2746,3 +2746,11 @@ Built 1,000 + 500 exact spellings in separate private packs. Audited
 33 historical sources. Replayed byte-identically with a different
 Python hash seed. Four protocol tests and 1,788 suite tests passed,
 85 skipped, 479 subtests. No inference, human ratings or DB access.
+
+## 2026-12-23 · Independent panel executor and minimal review
+
+TDD at the agreed execution and browser boundaries. GPT catalog/login
+checked. Muse installed, Qwen missing. Synthetic interruption and replay
+passed after fixing completed campaign reopens. Chromium 360×640 passed.
+12 focused tests, 1,788 suite tests, 479 subtests passed, 85 skipped.
+No model inference, loading, database access or deployment.
