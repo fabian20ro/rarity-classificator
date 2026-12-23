@@ -2732,3 +2732,10 @@ No new ratings, model calls or database operations.
 Nemotron responses plus GPT/D1 comparisons. Six of 15 true fives missed
 in the separate 60-control replay. Five CSVs reproduced identically.
 No new evaluations, inference or database access.
+
+## 2026-12-23 · Spelling sensitivity and PR preparation
+
+Verified three protected fives in the applied snapshot. Replayed
+19 candidates at 10×, tested 5× and 20×. The +2 option introduces
+a severe error on as at 5×. Local CSV replays identical. Offline
+suite 1,788 passed, 85 skipped, 479 subtests. No DB or model calls.
