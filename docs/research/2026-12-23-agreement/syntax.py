@@ -48,3 +48,25 @@ def assess(t, verbal_form):
         serial=int(serial),
         coordinated=int(coordinated),
     )
+
+
+def retain(r, rule):
+    if (
+        r["excluded"]
+        or not r["candidates"]
+        or r["part"] == "1"
+        or r["supine_risk"] == "1"
+        or r["prose"] == "0"
+    ):
+        return False
+    if rule == "prose":
+        return True
+    if r["serial"] or r["agreement"] == "conflict":
+        return False
+    if rule == "screen":
+        return True
+    if r["coordinated"]:
+        return False
+    if rule == "uncoordinated":
+        return True
+    return r["agreement"] in ("agree", "nominal")

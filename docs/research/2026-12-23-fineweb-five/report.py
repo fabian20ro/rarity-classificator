@@ -1,12 +1,11 @@
 """Frozen out-of-sample sensitivity. No audit decisions or ratings in filtering."""
 
 import csv
-import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from grammar import risks
+from grammar import prose_ok, risks
 
 from classificator.evaluation.definition_frequency import TOKEN
 
@@ -74,12 +73,7 @@ for o, l in zip(read(work / "pos.csv"), read(work / "language.csv"), strict=True
                 ids.update(allowed[w, "N"])
     # Sensitivity only, computed without gold labels. Require diacritics
     # outside the target, no immediate repetitions and no selected spam markers.
-    outside = text[:a] + " " + text[a + len(w) :]
-    prose = (
-        bool(re.search("[ăâîșț]", outside))
-        and not re.search(r"\b(\w+)\s+\1\b", text)
-        and not re.search(r"\b(?:porn\w*|xxx|sex\w*|video|watch|download)\b", text)
-    )
+    prose = prose_ok(text, a, w)
     records.append(
         dict(
             o,

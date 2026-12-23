@@ -16,3 +16,12 @@ def risks(prefix, morph, participle):
         "VerbForm=Part" in morph or bool(participle and AUX.search(prefix)),
         bool(participle and SUPINE.search(prefix)),
     )
+
+
+def prose_ok(text, a, w):
+    outside = text[:a] + " " + text[a + len(w) :]
+    return (
+        bool(re.search("[ăâîșț]", outside))
+        and not re.search(r"\b(\w+)\s+\1\b", text)
+        and not re.search(r"\b(?:porn\w*|xxx|sex\w*|video|watch|download)\b", text)
+    )

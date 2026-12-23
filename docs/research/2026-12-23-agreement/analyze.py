@@ -7,7 +7,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import spacy
-from syntax import assess
+from syntax import assess, retain
 
 if not __debug__:
     raise RuntimeError("Assertions required")
@@ -70,28 +70,6 @@ for r in obs:
         )
     records.append(dict(r, **features))
 first = {r["host_hash"] for r in obs if r["seed"] == "20261026"}
-
-
-def retain(r, rule):
-    if (
-        r["excluded"]
-        or not r["candidates"]
-        or r["part"] == "1"
-        or r["supine_risk"] == "1"
-        or r["prose"] == "0"
-    ):
-        return False
-    if rule == "prose":
-        return True
-    if r["serial"] or r["agreement"] == "conflict":
-        return False
-    if rule == "screen":
-        return True
-    if r["coordinated"]:
-        return False
-    if rule == "uncoordinated":
-        return True
-    return r["agreement"] in ("agree", "nominal")
 
 
 summary = []

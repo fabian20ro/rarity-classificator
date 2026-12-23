@@ -2689,3 +2689,10 @@ Parsed 315 saved occurrences. New-host shared candidates fell from four
 forms to one under positive syntax. Severe errors moved from 9/3 to 9/5.
 38 focused tests passed, replay identical. No downloads, new judgments,
 LLM or database operations.
+
+## 2026-12-23 · Paired syntax filters on 321 audited fragments
+
+335 offsets, 242/79 fragments. Strict removed 2/6 false accepts and lost
+13/3 eligible vs prose. Isolated conflict removed one false on 50.
+38 focused tests passed. Byte-identical 761, 200, five-form, agreement
+and new syntax replays. No new judgments, LLM or database operations.

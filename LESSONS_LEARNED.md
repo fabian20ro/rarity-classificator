@@ -1039,3 +1039,9 @@ left eight. Track document, host and row-group overlap separately.
 Both new învinețire contexts involve coordination with sau or ori.
 A blanket coordination exclusion removes both. Measure it separately
 from comma lists. Two hosts for ghemuit can also support different POS.
+
+## 2026-12-23 · Check redundant syntax gates per fragment
+
+Removing the coordination ban from strict syntax changed zero of 321
+decisions. Explicit adjective agreement or nominal role already excluded
+those cases. Compare each gate both before and after positive evidence.

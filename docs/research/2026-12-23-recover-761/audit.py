@@ -8,6 +8,8 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from lexical_match import matches
+
 from classificator.evaluation.dataset import _sha256
 
 controls = sys.argv[4:] == ["--controls"]
@@ -168,36 +170,6 @@ def eligible(r, l, e, main, t, path, tags):
     return "candidate"
 
 
-def matches(o, l, tags):
-    expected = {"V": "VERB", "VT": "VERB", "A": "ADJ"}.get(l[14], "NOUN")
-    if o["direct"] != "True" or o["pos"] != expected:
-        return False
-    morph = set(o["morph"].split("|"))
-    if l[16] == "U" and "VerbForm=Fin" in morph and "Person=3" not in morph:
-        return False
-    if (
-        "(numai) singular" in tags or "(la) singular" in tags or l[16] == "S"
-    ) and "Number=Sing" not in morph:
-        return False
-    if "(la) plural" in tags and "Number=Plur" not in morph:
-        return False
-    if "articulat" in tags and "Definite=Def" not in morph:
-        return False
-    if "feminin" in tags and "Gender=Fem" not in morph:
-        return False
-    if "neutru" in tags and l[14] != "N":
-        return False
-    if l[14] in ("N", "M", "F"):
-        gender = (
-            "Fem"
-            if l[14] == "F" or (l[14] == "N" and "Number=Plur" in morph)
-            else "Masc"
-        )
-        if "Gender=" + gender not in morph:
-            return False
-    return True
-
-
 heads = group(json.loads((work / "heads.json").read_text()), 0)
 
 
@@ -215,7 +187,7 @@ def phrase_hits(m, w, rs, l, tags):
                 + r"\Z"
             )
             for o in rs:
-                if matches(o, l, tags) and re.search(
+                if matches(o, l[14], l[16], tags) and re.search(
                     before, docs[w, o["document"]][: int(o["offset"])]
                 ):
                     found.add(o["document"])
@@ -271,7 +243,9 @@ for r in read(pool):
                     hits = set()
                     if status == "candidate":
                         candidates.add(m[0])
-                        hits = {o["document"] for o in rs if matches(o, l, tags)}
+                        hits = {
+                            o["document"] for o in rs if matches(o, l[14], l[16], tags)
+                        }
                         if pair and len(hits) == 2:
                             shared.add(m[0])
                     if status == "phrase" and not any(x[2] == "5" for x in path[:-1]):
@@ -331,7 +305,7 @@ for r in read(pool):
                 ):
                     continue
                 tags = labels["2", l[0]] | set(re.findall("#(.*?)#", header[3]))
-                hits = {o["document"] for o in rs if matches(o, l, tags)}
+                hits = {o["document"] for o in rs if matches(o, l[14], l[16], tags)}
                 sid = "D" + article[1]
                 candidates.add(sid)
                 if pair and len(hits) == 2:
