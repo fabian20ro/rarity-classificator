@@ -1051,3 +1051,10 @@ those cases. Compare each gate both before and after positive evidence.
 123 forms overlap between 151 dictionary participles and 168 observed
 participles. Ten dictionary forms have paired lexical evidence and zero
 observed forms do. Zero losses in the latter group cannot establish safety.
+
+## 2026-12-23 · Dependency labels alone do not license agreement
+
+In a căror satisfacere the relative tracks its antecedent. In cea a cărui
+întemeietor a pronoun was linked as det. Check the actual relation
+before comparing features. Exact inflections also refuted both spaCy
+plural readings of pecete and the feminine plural reading of vierme.

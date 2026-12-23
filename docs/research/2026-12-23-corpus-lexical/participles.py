@@ -1,11 +1,10 @@
 """Read participles for the pinned controls or inventory from the private archive."""
 
 import csv
-import gzip
 import sys
 from pathlib import Path
 
-from extract import archive, controls, pattern, pool, words, work
+from extract import controls, pool, rows, words, work
 
 from classificator.evaluation.dataset import _sha256
 
@@ -20,23 +19,6 @@ if sys.argv[2:3] == ["--inventory"] and len(sys.argv) == 4:
     work = Path(sys.argv[3])
 elif not controls:
     raise ValueError("use --controls or --inventory OUTPUT_DIR")
-
-
-def rows(table, n):
-    prefix = f"INSERT INTO `{table}` VALUES ".encode()
-    parse = pattern(n)
-    with gzip.open(archive) as stream:
-        for line in stream:
-            if not line.startswith(prefix):
-                continue
-            data = line[len(prefix) :].rstrip()
-            i = 0
-            while i < len(data):
-                m = parse.match(data, i)
-                if not m:
-                    raise ValueError((table, i))
-                i = m.end()
-                yield m
 
 
 keys = {w.encode() for w in words}

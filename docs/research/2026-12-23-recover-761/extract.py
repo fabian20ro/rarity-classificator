@@ -40,6 +40,23 @@ def pattern(n):
     return re.compile(rb"\(" + b",".join([b"(" + field + b")"] * n) + rb"\)(?:,|;$)")
 
 
+def rows(table, n):
+    prefix = f"INSERT INTO `{table}` VALUES ".encode()
+    parse = pattern(n)
+    with gzip.open(archive) as stream:
+        for line in stream:
+            if not line.startswith(prefix):
+                continue
+            data = line[len(prefix) :].rstrip()
+            i = 0
+            while i < len(data):
+                m = parse.match(data, i)
+                if not m:
+                    raise ValueError((table, i))
+                i = m.end()
+                yield m
+
+
 formats = {b"Source": pattern(29), b"Definition": pattern(14)}
 
 

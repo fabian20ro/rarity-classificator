@@ -2703,3 +2703,11 @@ Replayed 3,679 archived occurrences. Lexical pairs 755 → 740, prose
 514 → 503. All losses on recovered adjectives and nouns. No new
 judgments, LLM or database operations. 38 focused tests passed,
 inventory extraction and paired replay byte-identical.
+
+## 2026-12-23 · Exact dexonline agreement replay
+
+18 conflicts across 15 forms. Two clear article mismatches, four forms
+with parser errors, two rule scope issues and seven unresolved. Compared
+both tokens and retained lexical IDs. 38 focused tests passed. Replays
+of pairs, inflections, comparison and inventory participles identical.
+No new evaluations, LLM or database operations.
