@@ -996,3 +996,83 @@ A restricted OrioleDB executor with SELECT(singleton) on the private
 installation receipt still passed the table-level privilege checks.
 Inspect column ACLs and grant options as well. The production-adapter
 rehearsal exercises both cases.
+
+## 2026-12-22 · Repeated participle tags can share the same error
+
+Both FineWeb excerpts for clorhidrat yielded clorhidra without a LOC
+verb. Check the observed lemma against LOC and retain occurrence-level
+ambiguity even when two hosts agree. A shared candidate ID alone cannot
+establish which sense was used.
+
+## 2026-12-23 · A dictionary phrase can survive an empty standalone sense
+
+Acetic has no standalone definition in the selected tree. Both archived
+documents attest acid acetic after allowing acidul as the inflected head.
+Keep phrase evidence separate and anchor it to the target offset.
+
+## 2026-12-23 · A single common candidate can mask a verbal use
+
+Descojit matched one adjective on both hosts despite a previously
+rejected verbal occurrence. Report prior contextual rejections separately
+from unresolved cases and count severe regressions alongside fixes.
+
+## 2026-12-23 · Unicode clitic hyphens matter for participle checks
+
+The archived le‑a descojit uses U+2011 and spaCy reports ADJ. Test the
+auxiliary at the occurrence offset including Unicode hyphens. Excluding
+every possible participle also discards ghemuit and muls on the corpus route.
+
+## 2026-12-23 · Search retained windows beyond the anchor word
+
+Five additional FineWeb documents survived only under other anchors.
+Two extra descojit windows were duplicates by document. Count distinct
+document hashes and hosts before interpreting lexical replication.
+
+## 2026-12-23 · Disjoint row groups can share hosts
+
+For muls the second FineWeb sample had ten compatible hosts after
+participle and supine filtering. Removing hosts from the original sample
+left eight. Track document, host and row-group overlap separately.
+
+## 2026-12-23 · Separate coordination from list risk
+
+Both new învinețire contexts involve coordination with sau or ori.
+A blanket coordination exclusion removes both. Measure it separately
+from comma lists. Two hosts for ghemuit can also support different POS.
+
+## 2026-12-23 · Check redundant syntax gates per fragment
+
+Removing the coordination ban from strict syntax changed zero of 321
+decisions. Explicit adjective agreement or nominal role already excluded
+those cases. Compare each gate both before and after positive evidence.
+
+## 2026-12-23 · Report the participle denominator before exclusions
+
+123 forms overlap between 151 dictionary participles and 168 observed
+participles. Ten dictionary forms have paired lexical evidence and zero
+observed forms do. Zero losses in the latter group cannot establish safety.
+
+## 2026-12-23 · Dependency labels alone do not license agreement
+
+In a căror satisfacere the relative tracks its antecedent. In cea a cărui
+întemeietor a pronoun was linked as det. Check the actual relation
+before comparing features. Exact inflections also refuted both spaCy
+plural readings of pecete and the feminine plural reading of vierme.
+
+## 2026-12-23 · Check applied scores against held forms
+
+The proposed export differs from the verified snapshot for 55 held
+forms (58 IDs). Reconcile holds by production ID before collapsing to
+exact spelling. Keep protected scores out of accuracy estimates.
+
+## 2026-12-23 · Check whether a regression was observable
+
+Only a true 5 can become a new severe error under 4→3. None of the
+15 distinct controls selected across nine frequency variants was a
+true 5. Report this blind spot alongside zero observed regressions.
+
+## 2026-12-23 · Count families and missing scores separately
+
+Dictionary was routed after minimal=4. Of 39 Nemotron alerts on the
+FineWeb subset, 35 appear only there. Prompt variants are correlated.
+Three true fives on separate controls had minimal=3 and bypassed that gate.

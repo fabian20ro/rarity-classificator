@@ -1,0 +1,7 @@
+group,mode,n,true5,signals,correct5,missed5
+150,paired,41,14,11,8,6
+150,routed,41,14,11,8,6
+50,paired,19,1,1,1,0
+50,routed,19,1,1,1,0
+all,paired,60,15,12,9,6
+all,routed,60,15,12,9,6

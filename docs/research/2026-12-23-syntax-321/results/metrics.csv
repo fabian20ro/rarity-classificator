@@ -1,0 +1,17 @@
+cohort,rule,fragments,eligible,rejected,unresolved,correct,false,unknown,false_removed,correct_lost,unknown_removed
+150,prose,242,141,67,34,58,9,20,0,0,0
+150,screen,242,141,67,34,56,9,19,0,2,1
+150,uncoordinated,242,141,67,34,48,9,16,0,10,4
+150,positive,242,141,67,34,45,7,13,2,13,7
+150,conflict_only,242,141,67,34,58,9,20,0,0,0
+150,serial_only,242,141,67,34,56,9,19,0,2,1
+150,positive_keep_coord,242,141,67,34,45,7,13,2,13,7
+150,positive_keep_verbs,242,141,67,34,46,7,13,2,12,7
+50,prose,79,12,30,37,5,8,23,0,0,0
+50,screen,79,12,30,37,4,6,21,2,1,2
+50,uncoordinated,79,12,30,37,3,5,19,3,2,4
+50,positive,79,12,30,37,2,2,13,6,3,10
+50,conflict_only,79,12,30,37,5,7,23,1,0,0
+50,serial_only,79,12,30,37,4,7,21,1,1,2
+50,positive_keep_coord,79,12,30,37,2,2,13,6,3,10
+50,positive_keep_verbs,79,12,30,37,3,3,17,5,2,6

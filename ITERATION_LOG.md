@@ -2607,3 +2607,135 @@ grants invisible to table checks. Local TLS OrioleDB with a restricted role
 rejected drift including a late ledger mutation. Verified 3,896 changes and
 77,698 restored scores. 103 targeted tests, 73 subtests and 7 integration
 checks passed. Production operations disabled. No project connection or LLM.
+
+## 2026-12-22 · Extended Supabase preflight after #140
+
+At 16:03:27 UTC the dedicated read-only transaction passed the merged
+adapter checks, including column grants and delegation. ROLLBACK.
+Exact snapshot and prior receipt, no Nemotron receipt. Regenerated the
+package byte for byte and verified 3,896 changes and inverse offline.
+Seven executor tests passed. No DB writes, LLM calls or action enablement.
+
+## 2026-12-22 · One-time production apply after explicit owner authorization
+
+Repeated read-only checks at 16:35:58 UTC, then committed 3,896 changes
+and the automatic receipt. Independent read at 16:36:35 UTC verified all
+77,698 rows, receipt and revisions. Private evidence retained under
+build/d1/nemotron-batch-2026-12-22/production-2026-12-22/post-0vepmy9j.
+No persistent authorization, rollback or model calls.
+
+## 2026-12-22 · Offline final comparison on 150/50
+
+Verified references and archived predictions before overrides. Separated
+OOF, experiment and fitted baselines. Corrected-evidence Qwen covers 162.
+Final policy avoided eight severe errors and added zero vs OOF. All four
+outputs reproduced byte for byte. No model calls, database access or new ratings.
+
+## 2026-12-22 · Offline competitor and fallback audit
+
+Compared nine signals across 16 frequency-bearing competitors and 34
+fallback forms lacking eligible senses. Rechecked metrics and replayed
+all outputs byte for byte. Exploratory 16→12 severe errors on 200, with
+only ten affected controls. Keep production unchanged. No DB or model calls.
+
+## 2026-12-22 · Offline evidence audit on 1,800 exposed forms
+
+Replayed selection and tagged 3,679 archived occurrences locally. Verified
+831 two-host lemma/POS matches, 23 shared candidate sets, 52 ambiguity
+flags and 168 possible participles. Checked all 761 conservative fallback
+cache keys. Only four pages present. Replayed CSV and hashes byte for byte.
+No new evaluations, LLM requests, database access or score changes.
+
+## 2026-12-23 · Public dictionary recovery and two-document replay
+
+Parsed the pinned dexonline archive as data. 740/761 have standalone
+definitions, 729 share candidates across both documents, three more
+match phrases only. Checked 1,726 paths and all form summaries. Full
+replay matched CSVs byte for byte. No ratings, LLM or database operations.
+
+## 2026-12-23 · Paired lexical controls on 150/50
+
+Replayed the public archive and 321 archived snippets. Unique-candidate
+4→3 fixed three severe errors and introduced one on the risk set. Multiple
+candidates changed no severe errors. One overlapping phrase. Full replay
+matched CSVs byte for byte and the 761-form regression passed. No new
+ratings, LLM or database operations.
+
+## 2026-12-23 · Corpus and lexical sensitivity
+
+Replayed the 12 lexical proposals and two additional corpus-only forms.
+Combined occurrence and quality checks gave 9/150 and 3/50 severe errors,
+9/150 and 6/50 after withholding proposals with prior rejections. Checked
+all policy deltas and reproduced CSVs offline. No ratings, LLM or DB.
+
+## 2026-12-23 · Additional context search
+
+Checked all 70,781 archived FineWeb windows against checkpoint witnesses.
+Five additional documents, no shared candidate on two fresh hosts. Holding
+other decisions fixed gave 9/150 and 6/50 severe errors. Replayed all CSVs
+byte for byte. No new ratings, downloads, LLM or database operations.
+
+## 2026-12-23 · FineWeb five-form reextraction
+
+Seed binding tested red then green. Two sequential 100k samples charged
+870492442 bytes including reserves. Four pairs replicated morphologically
+on new hosts. Descojit had no new document. Simulated 9/150 and 3/50.
+69 focused tests and 27 subtests passed. Offline replay byte-identical.
+No new ratings, LLM or database operations.
+
+## 2026-12-23 · Offline syntax replay
+
+Parsed 315 saved occurrences. New-host shared candidates fell from four
+forms to one under positive syntax. Severe errors moved from 9/3 to 9/5.
+38 focused tests passed, replay identical. No downloads, new judgments,
+LLM or database operations.
+
+## 2026-12-23 · Paired syntax filters on 321 audited fragments
+
+335 offsets, 242/79 fragments. Strict removed 2/6 false accepts and lost
+13/3 eligible vs prose. Isolated conflict removed one false on 50.
+38 focused tests passed. Byte-identical 761, 200, five-form, agreement
+and new syntax replays. No new judgments, LLM or database operations.
+
+## 2026-12-23 · Agreement conflicts on 1,800 forms
+
+Replayed 3,679 archived occurrences. Lexical pairs 755 → 740, prose
+514 → 503. All losses on recovered adjectives and nouns. No new
+judgments, LLM or database operations. 38 focused tests passed,
+inventory extraction and paired replay byte-identical.
+
+## 2026-12-23 · Exact dexonline agreement replay
+
+18 conflicts across 15 forms. Two clear article mismatches, four forms
+with parser errors, two rule scope issues and seven unresolved. Compared
+both tokens and retained lexical IDs. 38 focused tests passed. Replays
+of pairs, inflections, comparison and inventory participles identical.
+No new evaluations, LLM or database operations.
+
+## 2026-12-23 · Global post-apply audit
+
+Verified 77,698 IDs and 75,147 forms offline. Replayed controls and
+aggregate CSVs identically. 9/150 and 7/50 severe errors without human
+overrides. Identified 618 and 19 research candidates. No new judgments,
+LLM or DB access. Suspended syntax work.
+
+## 2026-12-23 · Frequency threshold sensitivity
+
+Replayed the global snapshot and nine 4→3 variants on both baselines.
+FineWeb ≥1 ppm removed three severe errors on 50, none on 150.
+1,605 exposed after holds. CSV replay identical, lint clean.
+No new ratings, model calls or database operations.
+
+## 2026-12-23 · FineWeb 1,605 archived level-5 risk
+
+428 forms covered, 45 alerts, 1,177 unknown. Verified 556 archived
+Nemotron responses plus GPT/D1 comparisons. Six of 15 true fives missed
+in the separate 60-control replay. Five CSVs reproduced identically.
+No new evaluations, inference or database access.
+
+## 2026-12-23 · Spelling sensitivity and PR preparation
+
+Verified three protected fives in the applied snapshot. Replayed
+19 candidates at 10×, tested 5× and 20×. The +2 option introduces
+a severe error on as at 5×. Local CSV replays identical. Offline
+suite 1,788 passed, 85 skipped, 479 subtests. No DB or model calls.

@@ -1,0 +1,13 @@
+baseline,cohort,rule,changed,severe,fixed,added,exact,closer,worse
+base,150,current,0,9,0,0,90,0,0
+base,150,previous,2,9,0,0,88,0,2
+base,150,replace_disputed,2,9,0,0,88,0,2
+base,50,current,0,7,0,0,16,0,0
+base,50,previous,10,3,4,0,20,9,1
+base,50,replace_disputed,6,6,1,0,19,5,1
+frozen,150,current,0,8,0,0,95,0,0
+frozen,150,previous,2,8,0,0,93,0,2
+frozen,150,replace_disputed,2,8,0,0,93,0,2
+frozen,50,current,0,7,0,0,16,0,0
+frozen,50,previous,10,3,4,0,20,9,1
+frozen,50,replace_disputed,6,6,1,0,19,5,1

@@ -1,0 +1,17 @@
+baseline,cohort,rule,diagnostic,changed,before,after,fixed,added,exact_lost,exact_gain
+base,150,clean_occurrence,no_rejection,2,9,9,0,0,2,0
+base,150,clean_occurrence,both_eligible,2,9,9,0,0,2,0
+base,150,unique_extension,no_rejection,1,9,9,0,0,1,0
+base,150,unique_extension,both_eligible,1,9,9,0,0,1,0
+frozen,150,clean_occurrence,no_rejection,2,8,8,0,0,2,0
+frozen,150,clean_occurrence,both_eligible,2,8,8,0,0,2,0
+frozen,150,unique_extension,no_rejection,1,8,8,0,0,1,0
+frozen,150,unique_extension,both_eligible,1,8,8,0,0,1,0
+base,50,clean_occurrence,no_rejection,6,7,6,1,0,1,4
+base,50,clean_occurrence,both_eligible,0,7,7,0,0,0,0
+base,50,unique_extension,no_rejection,4,7,6,1,0,1,2
+base,50,unique_extension,both_eligible,0,7,7,0,0,0,0
+frozen,50,clean_occurrence,no_rejection,6,7,6,1,0,1,4
+frozen,50,clean_occurrence,both_eligible,0,7,7,0,0,0,0
+frozen,50,unique_extension,no_rejection,4,7,6,1,0,1,2
+frozen,50,unique_extension,both_eligible,0,7,7,0,0,0,0

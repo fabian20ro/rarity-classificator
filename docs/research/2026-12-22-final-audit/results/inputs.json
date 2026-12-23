@@ -1,0 +1,17 @@
+{
+  "pilot-2026-10-17/data/evaluations/2026-10-21-fabian-short/working-reference-150.csv": "32f36c283df1842065f3e72d8baab1a358792fa71b7ead34a55f17666fb16aa2",
+  "review50-2026-10-31/review-responses.csv": "4a5296c9387f18e99e9462bf78135eac8c7e476d355eff98c17903e7ce09a4f5",
+  "human-corrections-2026-11-02/simulation-restored.csv": "d52b8cdbfc0cfdd5d8184f68bf34d8660dcfbd49e20eebf6a1cdd2bb4b64d10d",
+  "offline-wordfreq-2026-10-24/export/scores.csv": "8cb9d68b75d586efe97bfc84a9165f1a3fda7332033182ce7907d75d1bf848e0",
+  "omni-primitives-2026-10-30/comparison/predictions.csv": "9f73a7b03f7a4ecdd43b9633febc9bd7b95e91a2916579a11aae59716b3f2398",
+  "gpt-judge-2026-10-31/comparison/comparison.csv": "26521e84fb50b48284ff75be944dd47027d8d9cee8bf8d5219cbc11123df35d9",
+  "qwen-judge-curated-2026-10-30/comparison/comparison.csv": "2e4a049dadb700fcc57c6a65860d6ba645868146da46fb04fa18af1a7c6a8170",
+  "omni-1000-2026-11-07/comparison/comparison.csv": "eb66d8ba71c57de898fe65449dbf607ff6f15590d2a95f36dd138ae4ff9dbff6",
+  "nemotron-prompts16-2026-12-20/results/predictions.csv": "7fe131d7775845de7b38933c56db450e38444fb3350dc3aeeb14157b0cfdb0af",
+  "nemotron-asymmetric-2026-12-22/results/predictions.csv": "708a46f7614d4c2f499bbfa83506972a67d236dbe935bfeb529ed5de386cb21b",
+  "nemotron-semantic255-2026-12-22/final/predictions.csv": "dcef0e899e07a51f68c6c739a68a70b668342fc85900074dadf3a4f6bbaa8b26",
+  "nemotron-batch-2026-12-22/package/held.csv": "606c29300fce39158c7201666434d52d53f4b8a3d83f583f7989f68cfb1b1ebd",
+  "nemotron-prompts16-2026-12-20/recheck60/results/predictions.csv": "090a4f82c120696ac34df56935f7d294a1802140a1ae094e68a8557c375adaf0",
+  "1000-judges-2026-10-31/comparison-inputs/qwen.csv": "fb90ae728c13e1b766676a97f69f0e3b025de7902f46ba0759611c182cbb018a",
+  "1000-judges-2026-10-31/comparison-inputs/gpt.csv": "6ede5fc409fe2a0fdd4ab39c5793fab791bcc6142a0b925fc973d3da1dc0a9be"
+}

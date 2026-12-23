@@ -1,0 +1,11 @@
+cohort,group,n,severe,eligible_pair,any_rejected,unresolved_only_or_mixed,docs,rejected_docs
+150,all,150,9,57,49,16,242,67
+150,none,112,8,36,40,8,166,58
+150,unique,11,0,10,1,0,22,1
+150,multiple,27,1,11,8,8,54,8
+150,phrase,1,0,0,0,1,2,0
+50,all,50,7,5,22,13,79,30
+50,none,34,4,3,16,5,47,23
+50,unique,9,3,0,4,5,18,5
+50,multiple,7,0,2,2,3,14,2
+50,phrase,0,0,0,0,0,0,0

@@ -1,0 +1,18 @@
+{
+  "2026-12-23-controls-200/controls.csv": "7934efb88c992d33bc50cd19a9ca220d5efd7523cb273d2ed3adc379712a736a",
+  "2026-12-23-controls-200/paths.csv": "c67d32608a18c9283b4559dd81ad096be1f31e47e8837611d7fcccb29aaf1a5b",
+  "2026-12-23-corpus-lexical/changes.csv": "798fb8d1c2648744392b8966507f97046db8f5b742a5dd71104f0bf8686eaa2a",
+  "dex.sql.gz": "d819bd45e972b90d35d09b0295fb770e765335d5d38d137e869928e17b5276ce",
+  "docs.csv": "adf61c77ac4aec333781acc12066aeb14baf222bed1faf2b44e6a25748cdd98d",
+  "examples.csv": "00a12cb3c3bd5cb59000b4f8941401c1457fc4d7675b77d3909c4379c264cf47",
+  "fineweb-2026-10-26/source/checkpoint.json": "7653bbc6aeef0f9e33499c7a466d1abab80a4c606e229b2abcaac4e6540b2804",
+  "fineweb-2026-10-26/source/concordances.csv": "4bc58a2faa75d5be50fdd801676fcc22113a023e14162da241658216dfc34eb1",
+  "fineweb-412-2026-12-22/source/checkpoint.json": "7bde00ee5be31bb65b6bdfc391b4286ec72b80648ba5a3d168446b056bf17356",
+  "fineweb-412-2026-12-22/source/concordances.csv": "9cc0d5ec136885f8726dee490b8a242467d8766cca0c6c8c6f2bb42f21328c22",
+  "fineweb-50-2026-12-18/source/checkpoint.json": "91e26b540704a290c9092c1fe9286cb1bd0618b6ec9ec4a7a583d278571df9ff",
+  "fineweb-50-2026-12-18/source/concordances.csv": "b743b2f19db2b87f6a5eab4cdcfa7eb22dc2fd9c4b0e7d98fd567af6e6b2dc49",
+  "hits.csv": "d0267e16702ae369fd0b6267938204872dd61ff60efe62d5055508728d764938",
+  "language.csv": "cd8f8d0fb074bf9acedc28d6bf0ee0641509720cdb2b1afb41066c28dac3f5c5",
+  "pos.csv": "1c4e7a2acd23955da32f01406ebe7729e032b6ba1e248f67ff979f8286a5e84d",
+  "recover-200-2026-12-23/docs.csv": "97775fed38687f4ab6f6aee3e6884f2697175ca9d99d79974456211dc98d837c"
+}

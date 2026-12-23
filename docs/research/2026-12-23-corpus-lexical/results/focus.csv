@@ -1,0 +1,15 @@
+word,hosts,ppm,support,unique,lexical,verbs,verbal,clean_pair,route,cohort,truth,eligible,rejected,unresolved
+adăpătoare,3,0.09721,False,False,True,,False,False,lexical,50,4,0,1,1
+descojit,2,0.02666,False,True,True,descoji,True,True,lexical,50,5,0,1,1
+fizioterapie,147,0.99567,True,True,True,,False,True,lexical,50,4,0,0,2
+ghemuit,65,1.54289,True,False,False,ghemui,False,True,corpus,50,2,0,2,0
+glandular,37,0.28067,True,True,True,,False,True,lexical,150,4,2,0,0
+instrumentație,4,0.93765,False,False,True,,False,True,lexical,150,4,2,0,0
+muls,55,1.12738,True,False,False,mulge,False,True,corpus,50,3,0,2,0
+praștie,9,0.2744,True,False,True,,False,True,lexical,50,3,0,0,2
+tifos,7,0.73695,True,False,True,,False,True,lexical,50,3,0,0,2
+utilizabil,40,0.58172,True,True,True,,False,True,lexical,50,2,0,1,1
+împovăra,10,0.15209,True,True,True,,False,True,lexical,50,3,0,0,2
+împrejurare,42,10.41607,True,True,True,,False,True,both,50,2,0,0,2
+învinețire,3,0.1223,False,True,True,,False,True,lexical,50,2,0,1,1
+înșurubare,3,0.22265,False,True,True,,False,True,lexical,50,3,0,0,2

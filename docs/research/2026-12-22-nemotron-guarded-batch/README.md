@@ -1,6 +1,6 @@
 # Nemotron guarded batch · 2026-12-22
 
-**Decision: retain the 55 flagged forms at their archived level 4. Policy accepted. Production blocked.**
+**Decision: retain the 55 flagged forms at their archived level 4. Policy accepted. Applied and [independently verified](production-verified.json) on December 22.**
 
 The private candidate uses the 2/5/5 policy with a level-2 floor and the
 guard3 conflict rule. This comparison starts from that frozen CSV. It
@@ -93,8 +93,8 @@ the hosted pooler, actual grants, schema or external DDL activity.
   RLS, policy, trigger, prior receipt and extra-column drift. RLS drift
   also blocked rollback. A late prior-receipt mutation during ledger insert
   aborted both score and ledger writes.
-- Next step is a read-only comparison on the restored deployment with
-  the expanded checks, before requesting a separate operational decision.
+- [Extended read-only preflight](extended-preflight.json) passed after PR #140.
+  The owner subsequently authorized one apply. Both operations are disabled again.
   Administrative changes must remain quiescent during execution. Table
   locks do not serialize every role or grant change.
 

@@ -1,0 +1,6 @@
+word,document,offset,pos,lemma,morph,anchor,whole,local,quality,part,after_de,candidate_ids
+muls,02fc36ec9e582ce8f999f1e5e603a7abaacaec62f4fa8ee4a9c9e336f3b43968,164,NOUN,muls,Definite=Ind|Gender=Masc|Number=Sing,lingere,ro,ro,,0,1,
+muls,aa9ab458fd254b8388353e7c98b5d575e94a872f601747f245979a01f8e486bd,31,ADJ,muls,Definite=Ind|Degree=Pos|Gender=Masc|Number=Sing,mulge,ro,?,,0,1,
+muls,d01155e3017232b2165f3e2334b209f7267290a0c4b4aae834fe313f647de92c,46,ADJ,muls,Definite=Ind|Degree=Pos|Gender=Masc|Number=Sing,nutreț,ro,ro,,0,1,301316
+muls,bde1d6369b4fdce01da9b5d7ba2cf5647af414365294c48f6d84d295c0685513,143,VERB,mulde,Gender=Masc|Number=Sing|VerbForm=Part,ștersătură,ro,ro,,1,0,
+ghemuit,8e6b82d046ff2bb560c4076021905d31740b908cf850c94694ed23034837f2f3,30,VERB,ghemui,Gender=Masc|Number=Sing|VerbForm=Part,lar,ro,?,,1,0,

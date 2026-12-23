@@ -1,0 +1,8 @@
+signal,exposed,n150,severe150,exact150,fixed150,added150,exact_after150,n50,severe50,exact50,fixed50,added50,exact_after50
+level4_both,9819,3,0,2,0,0,1,18,5,3,5,1,9
+level4_both_1pm,618,0,0,0,0,0,0,3,2,0,2,0,1
+level4_co_only,23561,18,0,9,0,3,6,16,1,6,1,3,6
+wordfreq_alt,690,15,3,9,2,2,1,1,1,0,0,0,0
+wordfreq_10x,74,2,2,0,1,0,0,1,1,0,0,0,0
+wordfreq_alt10,19,2,2,0,1,0,0,1,1,0,0,0,0
+fw_co10,1122,6,2,3,,,,1,1,0,,,
