@@ -1070,3 +1070,9 @@ exact spelling. Keep protected scores out of accuracy estimates.
 Only a true 5 can become a new severe error under 4→3. None of the
 15 distinct controls selected across nine frequency variants was a
 true 5. Report this blind spot alongside zero observed regressions.
+
+## 2026-12-23 · Count families and missing scores separately
+
+Dictionary was routed after minimal=4. Of 39 Nemotron alerts on the
+FineWeb subset, 35 appear only there. Prompt variants are correlated.
+Three true fives on separate controls had minimal=3 and bypassed that gate.

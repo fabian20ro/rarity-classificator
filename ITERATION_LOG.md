@@ -2725,3 +2725,10 @@ Replayed the global snapshot and nine 4→3 variants on both baselines.
 FineWeb ≥1 ppm removed three severe errors on 50, none on 150.
 1,605 exposed after holds. CSV replay identical, lint clean.
 No new ratings, model calls or database operations.
+
+## 2026-12-23 · FineWeb 1,605 archived level-5 risk
+
+428 forms covered, 45 alerts, 1,177 unknown. Verified 556 archived
+Nemotron responses plus GPT/D1 comparisons. Six of 15 true fives missed
+in the separate 60-control replay. Five CSVs reproduced identically.
+No new evaluations, inference or database access.
