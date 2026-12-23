@@ -2746,3 +2746,22 @@ Built 1,000 + 500 exact spellings in separate private packs. Audited
 33 historical sources. Replayed byte-identically with a different
 Python hash seed. Four protocol tests and 1,788 suite tests passed,
 85 skipped, 479 subtests. No inference, human ratings or DB access.
+
+## 2026-12-23 · Independent panel executor and minimal review
+
+TDD at the agreed execution and browser boundaries. GPT catalog/login
+checked. Muse installed, Qwen missing. Synthetic interruption and replay
+passed after fixing completed campaign reopens. Chromium 360×640 passed.
+12 focused tests, 1,788 suite tests, 479 subtests passed, 85 skipped.
+No model inference, loading, database access or deployment.
+
+### 2026-12-23 · Panel v1.1
+Replaced missing Qwen before collection. Verified local catalog and login.
+TDD for native Nemotron score and separate GPT–Muse agreement. 14 focused
+tests passed. Replayed 3,000 synthetic votes across interruption. No DB or inference.
+
+### 2026-12-23 · GPT selection history
+Checked local catalog and historical reports. Sol 6.1 scored rarity, Luna 6 tested sense compatibility. No direct comparison found. Config unchanged.
+
+### 2026-12-23 · Panel v1.2
+Cost constraint. Configured GPT-6 Luna low only. Offline CLI regression red then green. 15 focused tests and catalog check passed. No inference or DB.

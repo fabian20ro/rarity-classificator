@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raritate</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f7f1;color:#142e2b;font:16px system-ui;min-height:100svh;display:grid;place-items:center}
+main{width:min(92vw,410px);padding:16px 0}
+header,button{display:flex;align-items:center;justify-content:space-between}
+header,p{color:#576963}
+button{color:inherit;border:0;background:none;cursor:pointer;font:inherit;min-height:44px;touch-action:manipulation}
+header button{font-size:26px;width:44px}
+button:disabled{opacity:.3}
+h1{text-align:center;font:500 clamp(30px,10vw,46px) Georgia;margin:4vh 0 4px;overflow-wrap:anywhere}
+p{text-align:center;margin:0 0 4vh}
+section{display:grid;gap:7px}
+section button{width:100%;padding:0 16px;min-height:clamp(44px,8svh,56px);background:white;border:1px solid #dfe5df;border-radius:13px;font-weight:550}
+section button b{font-variant-numeric:tabular-nums;color:#577770}
+section button[aria-pressed=true],section button:active{background:#15584e;color:white}
+section button[aria-pressed=true] b{color:white}
+#unknown{margin:6px auto 0;color:#526960;padding:0 22px}
+#unknown[aria-pressed=true]{text-decoration:underline}
+[hidden]{display:none}
+</style>
+<main><header><button aria-label="Înapoi" id="back">←</button><span id="count"></span></header>
+<h1></h1><p></p><section></section><button id="unknown" hidden>Neclar</button><output role="alert"></output></main>
+<script>
+const $=s=>document.querySelector(s), labels=['De bază','Comun','Moderat','Rar','Foarte obscur']
+let cards,answers,pack,index,busy=true
+function render(){
+ const card=cards[index]
+ $('#count').textContent=Math.min(index+1,cards.length)+' / '+cards.length
+ $('#back').disabled=!index
+ $('h1').textContent=card?.word??'Gata'
+ $('p').textContent=card?.valid_pos??''
+ $('section').replaceChildren()
+ $('#unknown').hidden=!card
+ if(!card)return
+ labels.forEach((text,i)=>{
+   const b=document.createElement('button'), num=document.createElement('b')
+   b.textContent=text;num.textContent=i+1;b.append(num)
+   b.setAttribute('aria-pressed',answers[card.item]===i+1)
+   b.onclick=()=>save(i+1);$('section').append(b)
+ })
+ $('#unknown').setAttribute('aria-pressed',answers[card.item]==='?')
+}
+async function save(value){
+ if(busy||!cards[index])return
+ busy=true
+ const item=cards[index].item
+ try{
+  const res=await fetch('/answer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({item,value,pack,previous:answers[item]})})
+  if(!res.ok)throw Error()
+  answers[item]=value;index++;render()
+  $('output').textContent=''
+ }catch{$('output').textContent='Nesalvat. Reîncarcă pagina.'}
+ finally{busy=false}
+}
+$('#back').onclick=()=>{if(!busy&&index){index--;render()}}
+$('#unknown').onclick=()=>save('?')
+document.onkeydown=e=>{if(e.repeat||busy)return;if(/^[1-5]$/.test(e.key))save(+e.key);if(e.key==='ArrowLeft')$('#back').click()}
+fetch('/state').then(r=>r.json()).then(data=>{
+ ;({cards,answers,pack}=data)
+ index=cards.findIndex(c=>!(c.item in answers));if(index<0)index=cards.length
+ render();busy=false
+}).catch(()=>$('output').textContent='Reîncarcă pagina.')
+</script></html>
