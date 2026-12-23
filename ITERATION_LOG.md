@@ -2696,3 +2696,10 @@ LLM or database operations.
 13/3 eligible vs prose. Isolated conflict removed one false on 50.
 38 focused tests passed. Byte-identical 761, 200, five-form, agreement
 and new syntax replays. No new judgments, LLM or database operations.
+
+## 2026-12-23 · Agreement conflicts on 1,800 forms
+
+Replayed 3,679 archived occurrences. Lexical pairs 755 → 740, prose
+514 → 503. All losses on recovered adjectives and nouns. No new
+judgments, LLM or database operations. 38 focused tests passed,
+inventory extraction and paired replay byte-identical.

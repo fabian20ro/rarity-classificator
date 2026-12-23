@@ -1045,3 +1045,9 @@ from comma lists. Two hosts for ghemuit can also support different POS.
 Removing the coordination ban from strict syntax changed zero of 321
 decisions. Explicit adjective agreement or nominal role already excluded
 those cases. Compare each gate both before and after positive evidence.
+
+## 2026-12-23 · Report the participle denominator before exclusions
+
+123 forms overlap between 151 dictionary participles and 168 observed
+participles. Ten dictionary forms have paired lexical evidence and zero
+observed forms do. Zero losses in the latter group cannot establish safety.

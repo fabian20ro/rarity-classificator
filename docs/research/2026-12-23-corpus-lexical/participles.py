@@ -1,12 +1,25 @@
-"""Read participles for the full pinned control list from the private archive."""
+"""Read participles for the pinned controls or inventory from the private archive."""
 
 import csv
 import gzip
+import sys
+from pathlib import Path
 
-from extract import archive, controls, pattern, words, work
+from extract import archive, controls, pattern, pool, words, work
 
-if not controls:
-    raise ValueError("use --controls")
+from classificator.evaluation.dataset import _sha256
+
+if sys.argv[2:3] == ["--inventory"] and len(sys.argv) == 4:
+    if (
+        _sha256(pool)
+        != "bfeca15bda1be53dfa2be334c8741218c628416063559d6bd258d7104acd9ef4"
+    ):
+        raise ValueError(pool)
+    with pool.open() as f:
+        words = {r["word"] for r in csv.DictReader(f)}
+    work = Path(sys.argv[3])
+elif not controls:
+    raise ValueError("use --controls or --inventory OUTPUT_DIR")
 
 
 def rows(table, n):
