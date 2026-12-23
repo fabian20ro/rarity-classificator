@@ -2739,3 +2739,10 @@ Verified three protected fives in the applied snapshot. Replayed
 19 candidates at 10×, tested 5× and 20×. The +2 option introduces
 a severe error on as at 5×. Local CSV replays identical. Offline
 suite 1,788 passed, 85 skipped, 479 subtests. No DB or model calls.
+
+## 2026-12-23 · Freeze development and holdout packs
+
+Built 1,000 + 500 exact spellings in separate private packs. Audited
+33 historical sources. Replayed byte-identically with a different
+Python hash seed. Four protocol tests and 1,788 suite tests passed,
+85 skipped, 479 subtests. No inference, human ratings or DB access.

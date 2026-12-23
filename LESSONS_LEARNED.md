@@ -1076,3 +1076,10 @@ true 5. Report this blind spot alongside zero observed regressions.
 Dictionary was routed after minimal=4. Of 39 Nemotron alerts on the
 FineWeb subset, 35 appear only there. Prompt variants are correlated.
 Three true fives on separate controls had minimal=3 and bypassed that gate.
+
+## 2026-12-23 · Check holdout support after family exclusions
+
+Legacy campaigns cover every spelling. Excluding all recent screens
+and predictions left only 24,967 current level-4 forms. Separate the
+screen-only stratum and disclose absent classes before interpreting
+a holdout. New blinded votes cannot undo historical selection bias.

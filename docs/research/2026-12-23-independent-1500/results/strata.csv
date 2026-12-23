@@ -1,0 +1,11 @@
+pack,stratum,pool,available_families,selected,L1,L2,L3,L4,L5
+dev,random,72365,71124,300,6,31,16,241,6
+final,fresh4,24967,24706,350,0,0,0,350,0
+final,screen1,602,591,50,50,0,0,0,0
+final,screen2,4539,4471,50,0,50,0,0,0
+final,screen3,3137,3115,50,0,0,50,0,0
+dev,gaps,1330,1306,100,0,0,0,100,0
+dev,common,872,837,150,19,131,0,0,0
+dev,ambiguous,3612,3306,100,2,15,11,69,3
+dev,frequent4,1559,1540,200,0,0,0,200,0
+dev,rare5,1507,1497,150,0,0,0,0,150
