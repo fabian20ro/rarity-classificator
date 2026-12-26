@@ -1094,3 +1094,11 @@ Keep review answers outside the vote receipt set.
 When a judge contributed to the current scores, preserve agreement and
 coverage for the remaining judges separately. Blind prompts alone cannot
 remove shared-model dependence.
+
+## 2026-12-26 · LOC6 insertion provenance
+
+Cohort membership survives scoring. An UPDATE then cohort registration in
+one transaction fooled a transaction-ID check. Capture actual inserted words
+via the V7 statement transition table and bind epoch plus revision. Verified
+on PostgreSQL 16. Rehearse on target storage before deployment. An unchanged
+4 still needs an application event to prevent repeated classification.

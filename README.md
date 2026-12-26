@@ -7,8 +7,11 @@ It reads words from Supabase PostgreSQL, writes intermediary CSV/JSONL artifacts
 
 ## Integration Boundary
 
+**LOC 6.0 only** — [incremental procedure and rehearsal](docs/LOC6.md).
+Use `public.loc_words` for current classifications and `public.words` for persistent identity and revisions.
+
 Downstream app `fabian20ro/propozitii-absurde` does not run classifier steps at runtime.
-It only consumes `words.rarity_level` via `minRarity`/`rarity` query parameters.
+It consumes `generation_words.rarity_level` via `minRarity`/`rarity` query parameters.
 
 Contract this repository must preserve:
 
@@ -21,7 +24,7 @@ Contract this repository must preserve:
 - Step A: export words from DB to CSV (`word_id,word,type`)
 - Step B: LM scoring to `rarity_level` CSV (resume-friendly, append + guarded rewrite)
 - Step C: multi-run comparator and outlier report (`final_level`)
-- Step D: upload final levels to DB (`partial` default) + upload markers
+- Step D: use the LOC6 partial executor for approved incremental changes
 - Step E: rebalance from one/two source levels to target level with strict local-id selection
 - Step E emits structured progress logs with per-batch picked words
 - Quality audit: L1 Jaccard + anchor-set precision/recall gates
@@ -35,7 +38,7 @@ Contract this repository must preserve:
 - Level semantics: lower number = more common.
 - Output levels are constrained to `1..5`.
 - Step5 selection ids are batch-local (`local_id` in `1..N`), unique, exact count, no `0`.
-- Upload mode default is `partial`; use `full-fallback` only intentionally.
+- LOC6 writes are partial only. The generic Step4 writer is disabled.
 
 ## Install
 
@@ -110,19 +113,10 @@ classificator l1-review-check \
   --min-reviewed 100 \
   --min-precision 0.90
 
-# D) Upload to DB (partial default)
-classificator step4-upload \
-  --final-csv build/rarity/runs/campaign_a.rebalanced.csv \
-  --reference-csv build/rarity/runs/reference.csv \
-  --anchor-l1-file docs/rarity-anchor-l1-ro.txt \
-  --min-l1-jaccard 0.80 \
-  --min-anchor-l1-precision 0.90 \
-  --min-anchor-l1-recall 0.70
 ```
 
-Upload always reruns all three quality gates before DB access. Both audit files
-are required; omitted thresholds default to `0.7` Jaccard, `0.8` anchor precision,
-and `0.8` anchor recall. Thresholds must be finite numbers in `0..1`.
+For LOC6 use the [snapshot-bound workflow](docs/LOC6.md). Earlier campaign files
+cannot authorize writes. Keep old exports for offline replay only.
 
 ### Input integrity and retries
 
@@ -130,13 +124,6 @@ Each named Step 3 run must exist and contain scores. Partial runs may complement
 each other. Every inventory ID needs at least one score and each matching row
 must agree with the inventory spelling and part of speech. Step 2 also checks
 existing scores before resuming. Use a fresh output path for a changed inventory.
-
-Step 4 uses the rows that passed the audit. Candidate and reference files need
-unique IDs and nonblank words. When both files supply a type, it must agree.
-The uploader checks each matched word against the live inventory. Each write
-requires the spelling, type and previous level read during planning. A conflict
-aborts the transaction across all chunks. Refresh the inputs and review the
-new plan before retrying.
 
 ## Docs
 
