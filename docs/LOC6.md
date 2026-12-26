@@ -160,3 +160,7 @@ mkdir -p build/loc6-export
 psql -X -q -v ON_ERROR_STOP=1 "$LOC6_DSN" -f scripts/loc/export.sql > build/loc6-export/source.csv &&
   python3 -B scripts/loc/export_consumers.py build/loc6-export/source.csv
 ```
+
+## Nemotron Decision experiment
+
+[Private staging and independent 4/5 protocol](research/2026-12-26-loc6-nemotron/README.md). No promotion path.

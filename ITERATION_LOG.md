@@ -2773,3 +2773,10 @@ partial approval and rollback. Rebuilt 77,698 saved IDs on disposable PG16.
 No old-row drift. 9,641 added, 228 retired, 941 observed frequencies, 8,700
 fallback 4s. Both quality audits block. See docs/LOC6.md. 1,799 passed and
 85 conditional tests skipped locally. No live DB or inference.
+
+## 2026-12-26 · Nemotron LOC6 offline preparation
+
+Nine TDD cases. Verified 9,641 native Score payloads, max 296 tokens.
+Blind panel 251 IDs, zero folded overlap with the guarded archive.
+Disposable simulated interruption after 1,000 then complete replay identical.
+Local check 1,797 passed, 96 optional skips. No model calls or database access.
