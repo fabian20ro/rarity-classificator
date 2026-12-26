@@ -1102,3 +1102,9 @@ one transaction fooled a transaction-ID check. Capture actual inserted words
 via the V7 statement transition table and bind epoch plus revision. Verified
 on PostgreSQL 16. Rehearse on target storage before deployment. An unchanged
 4 still needs an application event to prevent repeated classification.
+
+## 2026-12-26 · LOC6 receipt identity
+
+A checksum over the response alone survives copying to a different ID with
+the same native payload. Include the queue fingerprint and ID in the receipt
+key and checksum. Keep diacritic folding restricted to leakage screening.

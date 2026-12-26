@@ -1,0 +1,34 @@
+{
+  "forms": 9597,
+  "ids": 9641,
+  "inputs": {
+    "docs/research/2026-12-18-nemotron-strict-run/run.py": "82774c8c4750e90120ccf3f6023f82e021bea8975c2adc183b5e2a8d2a303dd1",
+    "docs/research/2026-12-20-nemotron-serial/run.py": "237daf81b059a53b3a65592cba2499060040c859ed994c102d24e54447009fa1",
+    "inventory.csv": "45423028219c5254d3cf24c6f9a5cd21a539f1c357e71cc63de7cef2d266cf2c",
+    "pending.csv": "8b38474e45465f9f7fea2f275ff3b58ecf51994d0b74faa88898fbaa0ac4eab2",
+    "scored/scores.csv": "27e7176c7bfcdf2b4ab26ab93680a235303d10d8e231c8242cb90c329446bec9",
+    "src/classificator/loc6_nemotron.py": "bb652356754563a4db23d25317ca8177632e147f49e1ae8a7f9dd9def44f486f"
+  },
+  "max_tokens": 296,
+  "model": "nvidia-nemotron-3.5-decision-8b",
+  "overlap_ids": 2194,
+  "panel": {
+    "missing": {
+      "families": 6997,
+      "ids": 201,
+      "sample": 200
+    },
+    "observed": {
+      "families": 393,
+      "ids": 50,
+      "sample": 50
+    }
+  },
+  "prompt": "b8d2711b672b1d3ccfe29c2e6cd4047474a329a18d3a262eba71ece9dd900ded",
+  "sha256": {
+    "blind.csv": "f33b00c7a9da8b8a93386381f47cd6b9aa6b143b89be53b125ae6d2e45157925",
+    "ledger.csv": "f6ab65f135b6a91a1ca38bd6e7ff9fe204d1b90fc50a27c4ae48adf93e8b9f45",
+    "requests.jsonl": "8f7149afedc916feb6a94c0232d743569cb22452587aa51ee8de6ddbc3ce9247"
+  },
+  "upload_allowed": false
+}
