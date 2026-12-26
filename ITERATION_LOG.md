@@ -2765,3 +2765,11 @@ Checked local catalog and historical reports. Sol 6.1 scored rarity, Luna 6 test
 
 ### 2026-12-23 · Panel v1.2
 Cost constraint. Configured GPT-6 Luna low only. Offline CLI regression red then green. 15 focused tests and catalog check passed. No inference or DB.
+
+## 2026-12-26 · LOC6 incremental rehearsal
+
+TDD on active export, insertion provenance, CSV resumption, quality refusal,
+partial approval and rollback. Rebuilt 77,698 saved IDs on disposable PG16.
+No old-row drift. 9,641 added, 228 retired, 941 observed frequencies, 8,700
+fallback 4s. Both quality audits block. See docs/LOC6.md. 1,799 passed and
+85 conditional tests skipped locally. No live DB or inference.
