@@ -1,5 +1,5 @@
 {
-  "gpt": {"key":"gpt-6-luna","effort":"low","cli":"0.179.0"},
+  "gpt": {"key":"gpt-6-luna","effort":"medium","cli":"0.179.0"},
   "nemotron": {"key":"nvidia-nemotron-3.5-decision-8b","architecture":"mistral3","format":"gguf","quantization":"Q8_0","size_bytes":9532190592,"context":4096,"type":"decision"},
   "muse": {"type":"llm","key":"meta/muse-glimmer-1.5","architecture":"muse_glimmer","format":"mlx","quantization":"4bit","size_bytes":17405063072,"context":4096,"effort":"low"}
 }

@@ -253,13 +253,13 @@ def test_separate_gpt_muse_from_nemotron(tmp_path):
         ]
 
 
-def test_panel_requests_luna_low_explicitly(monkeypatch):
+def test_panel_requests_luna_medium_explicitly(monkeypatch):
     from panel_adapters import gpt_vote
     from panel_cli import config
 
     def capture(args, **kwargs):
         assert args[args.index("--model") + 1] == "gpt-6-luna"
-        assert 'model_reasoning_effort="low"' in args
+        assert 'model_reasoning_effort="medium"' in args
         raise TimeoutError
 
     monkeypatch.setattr("panel_adapters.subprocess.run", capture)

@@ -6,7 +6,7 @@ Lotul final nu este deschis de executor.
 
 ## Stare la 23 decembrie 2026
 
-- GPT-6 Luna low figurează în catalogul local Codex 0.179.0.
+- GPT-6 Luna medium figurează în catalogul local Codex 0.179.0.
   Autentificare ChatGPT prezentă. Nicio atestare a versiunii din server.
 - NVIDIA Nemotron 3.5 Decision 8B GGUF Q8_0 și Meta Muse Glimmer
   1.5 30B MLX 4bit instalate, neîncărcate. Muse configurat low.
@@ -14,9 +14,9 @@ Lotul final nu este deschis de executor.
   Verificăm memoria, versiunile, formatul și acceptarea parametrilor.
   Nicio descărcare, încărcare sau inferență în acest PR.
 
-## Amendament v1.2 înainte de rezultate
+## Amendament v1.3 înainte de rezultate
 
-GPT-6 Luna low este singura opțiune GPT, fără fallback la Sol.
+GPT-6 Luna medium este singura opțiune GPT, fără fallback la Sol.
 Nemotron Decision înlocuiește Qwen în ambele loturi. Păstrăm fișierele
 v1, eșantionul, promptul și ordinea de selecție. Adaptorul transmite
 același mesaj în state.prompt la /v1/systemone. Întrebarea ro_score

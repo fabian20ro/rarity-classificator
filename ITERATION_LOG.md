@@ -2765,3 +2765,8 @@ Checked local catalog and historical reports. Sol 6.1 scored rarity, Luna 6 test
 
 ### 2026-12-23 · Panel v1.2
 Cost constraint. Configured GPT-6 Luna low only. Offline CLI regression red then green. 15 focused tests and catalog check passed. No inference or DB.
+
+### 2026-12-23 · Panel v1.3
+Luna medium requested. CLI argument regression failed on hardcoded low.
+Read configured effort instead. 15 focused tests, Ruff and catalog check passed.
+Muse stays low. No inference or DB.
