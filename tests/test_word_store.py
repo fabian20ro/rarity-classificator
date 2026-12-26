@@ -46,39 +46,6 @@ class _FakeConnection:
 
 
 class WordStoreTest(unittest.TestCase):
-    def test_update_rarity_levels_chunked_updates_only_rarity_column(self):
-        store = WordStore(db_url="postgresql://example.invalid/db", db_user="u", db_password="p")
-        fake_cursor = _FakeCursor()
-        fake_conn = _FakeConnection(fake_cursor)
-        store._connect = MagicMock(return_value=fake_conn)
-
-        updates = {
-            101: 2,
-            102: 5,
-            103: 1,
-        }
-        store.update_rarity_levels_chunked(updates, chunk_size=2)
-
-        self.assertEqual(fake_conn.commit_calls, 1)
-        self.assertEqual(len(fake_cursor.executemany_calls), 2)
-        self.assertEqual(
-            fake_cursor.executemany_calls[0],
-            (
-                "UPDATE words SET rarity_level = %s WHERE id = %s",
-                [(2, 101), (5, 102)],
-            ),
-        )
-        self.assertEqual(
-            fake_cursor.executemany_calls[1],
-            (
-                "UPDATE words SET rarity_level = %s WHERE id = %s",
-                [(1, 103)],
-            ),
-        )
-        for _, payload in fake_cursor.executemany_calls:
-            for item in payload:
-                self.assertEqual(len(item), 2)
-
     def test_update_rarity_levels_chunked_empty_updates_does_not_connect(self):
         store = WordStore(db_url="postgresql://example.invalid/db", db_user="u", db_password="p")
         store._connect = MagicMock()
@@ -86,22 +53,6 @@ class WordStoreTest(unittest.TestCase):
         store.update_rarity_levels_chunked({}, chunk_size=2)
 
         store._connect.assert_not_called()
-
-    def test_update_rarity_levels_non_chunked_sends_single_batch(self):
-        store = WordStore(db_url="postgresql://example.invalid/db", db_user="u", db_password="p")
-        fake_cursor = _FakeCursor()
-        fake_conn = _FakeConnection(fake_cursor)
-        store._connect = MagicMock(return_value=fake_conn)
-
-        updates = {10: 3, 20: 1}
-        store.update_rarity_levels(updates)
-
-        self.assertEqual(len(fake_cursor.executemany_calls), 1)
-        sql, payload = fake_cursor.executemany_calls[0]
-        self.assertEqual(sql, "UPDATE words SET rarity_level = %s WHERE id = %s")
-        # Items iteration order is insertion-ordered in modern CPython; accept any ordering.
-        self.assertEqual(set(payload), {(3, 10), (1, 20)})
-        self.assertEqual(fake_conn.commit_calls, 1)
 
     def test_update_rarity_levels_chunked_invalid_chunk_size_raises(self):
         store = WordStore(db_url="postgresql://example.invalid/db", db_user="u", db_password="p")
@@ -269,25 +220,12 @@ if __name__ == "__main__":
     unittest.main()
 
 
-def test_guarded_update_aborts_on_stale_second_chunk():
+def test_unapproved_uploads_refused_before_any_chunks():
     import pytest
-    from classificator.models import WordLevel
-
-    cursor = _FakeCursor()
-    connection = _FakeConnection(cursor)
     store = WordStore()
-    store._connect = MagicMock(return_value=connection)
-    expected = {1: WordLevel(1, 3, "om", "N"), 2: WordLevel(2, 4, "casă", "N")}
-
-    def execute(sql, payload):
-        assert "rarity_level IS NOT DISTINCT FROM %s" in sql
-        assert "word = %s" in sql and "type IS NOT DISTINCT FROM %s" in sql
-        cursor.executemany_calls.append((sql, payload))
-        cursor.rowcount = 1 if payload == [(1, 1, 3, "om", "N")] else 0
-
-    cursor.executemany = execute
-    with pytest.raises(RuntimeError, match="changed"):
-        store.update_rarity_levels_chunked({1: 1, 2: 2}, chunk_size=1, expected=expected)
-    assert len(cursor.executemany_calls) == 2
-    assert cursor.executemany_calls[1][1] == [(2, 2, 4, "casă", "N")]
-    assert connection.commit_calls == 0
+    store._connect = MagicMock()
+    with pytest.raises(RuntimeError, match="LOC6"):
+        store.update_rarity_levels({1: 4})
+    with pytest.raises(RuntimeError, match="LOC6"):
+        store.update_rarity_levels_chunked({1: 2, 2: 5}, chunk_size=1)
+    store._connect.assert_not_called()

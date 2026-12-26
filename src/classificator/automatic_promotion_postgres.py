@@ -74,29 +74,7 @@ class _Transaction:
         return None if row is None else row[0]
 
     def update(self, changes):
-        result = self.conn.execute(
-            """UPDATE public.words AS w SET rarity_level=c.target_level
-            FROM unnest(%s::bigint[], %s::text[], %s::text[], %s::integer[],
-                        %s::bigint[], %s::integer[])
-                AS c(id, word, type, expected_level, expected_version, target_level)
-            WHERE w.id=c.id AND w.word=c.word AND w.type=c.type
-              AND w.rarity_level=c.expected_level
-              AND w.classificator_revision=c.expected_version
-            RETURNING w.id::text""",
-            (
-                [int(r["live_word_id"]) for r in changes],
-                [r["word"] for r in changes],
-                [r["type"] for r in changes],
-                [int(r["expected_level"]) for r in changes],
-                [int(r["expected_version"]) for r in changes],
-                [int(r["target_level"]) for r in changes],
-            ),
-        ).fetchall()
-        ids = [r[0] for r in result]
-        if sorted(ids) != sorted(r["live_word_id"] for r in changes):
-            raise ValueError("Concurrent row change or affected-row mismatch")
-        self.conn.execute("SET CONSTRAINTS ALL IMMEDIATE")
-        return ids
+        return update_levels(self.conn, changes)
 
     def save_receipt(self, package_id, receipt, *, replace=False):
         if replace:
@@ -113,3 +91,30 @@ class _Transaction:
         if cursor.rowcount != 1:
             raise ValueError("Durable receipt affected-row mismatch")
         self.conn.execute("SET CONSTRAINTS ALL IMMEDIATE")
+
+
+
+def update_levels(conn, changes):
+    result = conn.execute(
+        """UPDATE public.words AS w SET rarity_level=c.target_level
+        FROM unnest(%s::bigint[], %s::text[], %s::text[], %s::integer[],
+                    %s::bigint[], %s::integer[])
+            AS c(id, word, type, expected_level, expected_version, target_level)
+        WHERE w.id=c.id AND w.word=c.word AND w.type=c.type
+          AND w.rarity_level=c.expected_level
+          AND w.classificator_revision=c.expected_version
+        RETURNING w.id::text""",
+        (
+            [int(r["live_word_id"]) for r in changes],
+            [r["word"] for r in changes],
+            [r["type"] for r in changes],
+            [int(r["expected_level"]) for r in changes],
+            [int(r["expected_version"]) for r in changes],
+            [int(r["target_level"]) for r in changes],
+        ),
+    ).fetchall()
+    ids = [r[0] for r in result]
+    if sorted(ids) != sorted(r["live_word_id"] for r in changes):
+        raise ValueError("Concurrent row change or affected-row mismatch")
+    conn.execute("SET CONSTRAINTS ALL IMMEDIATE")
+    return ids
