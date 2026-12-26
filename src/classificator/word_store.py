@@ -27,13 +27,13 @@ class WordStore:
 
     def fetch_all_words(self) -> list[BaseWordRow]:
         with self._connect() as conn, conn.cursor() as cur:
-            cur.execute("SELECT id, word, type FROM public.loc_words ORDER BY id")
+            cur.execute("SELECT id, word, type FROM words ORDER BY id")
             rows = cur.fetchall()
         return [BaseWordRow(word_id=r[0], word=r[1], type=r[2]) for r in rows]
 
     def fetch_all_word_levels(self) -> list[WordLevel]:
         with self._connect() as conn, conn.cursor() as cur:
-            cur.execute("SELECT id, rarity_level, word, type FROM public.loc_words ORDER BY id")
+            cur.execute("SELECT id, rarity_level, word, type FROM words ORDER BY id")
             rows = cur.fetchall()
         return [WordLevel(*r) for r in rows]
 
@@ -49,8 +49,12 @@ class WordStore:
 
     def update_rarity_levels(self, updates: dict[int, int]) -> None:
         self._validate_update_payload(updates)
-        if updates:
-            raise RuntimeError("LOC6 requires a snapshot-bound partial approval. Use classificator.loc6")
+        if not updates:
+            return
+        with self._connect() as conn, conn.cursor() as cur:
+            payload = [(level, word_id) for word_id, level in updates.items()]
+            cur.executemany("UPDATE words SET rarity_level = %s WHERE id = %s", payload)
+            conn.commit()
 
     def update_rarity_levels_chunked(
         self, updates: dict[int, int], chunk_size: int = 5000, *,
@@ -58,4 +62,31 @@ class WordStore:
     ) -> None:
         if chunk_size <= 0:
             raise ValueError("chunk_size must be positive")
-        self.update_rarity_levels(updates)
+        self._validate_update_payload(updates)
+        if not updates:
+            return
+        items = list(updates.items())
+        with self._connect() as conn, conn.cursor() as cur:
+            for i in range(0, len(items), chunk_size):
+                chunk = items[i : i + chunk_size]
+                if expected is None:
+                    cur.executemany(
+                        "UPDATE words SET rarity_level = %s WHERE id = %s",
+                        [(level, wid) for wid, level in chunk],
+                    )
+                    continue
+
+                payload = [
+                    (level, wid, expected[wid].rarity_level, expected[wid].word, expected[wid].type)
+                    for wid, level in chunk
+                ]
+                cur.executemany(
+                    "UPDATE words SET rarity_level = %s WHERE id = %s "
+                    "AND rarity_level IS NOT DISTINCT FROM %s "
+                    "AND word = %s AND type IS NOT DISTINCT FROM %s",
+                    payload,
+                )
+                if cur.rowcount != len(chunk):
+                    # Raising inside the connection context rolls back earlier chunks too.
+                    raise RuntimeError("Word identity or level changed during upload")
+            conn.commit()
